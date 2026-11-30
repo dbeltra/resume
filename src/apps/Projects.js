@@ -28,6 +28,18 @@ import SitgesShot from "../assets/images/sitges/schedule.jpg";
 import SitgesPlan from "../assets/images/sitges/plan.jpg";
 import BbfShot from "../assets/images/bbf/rating.jpg";
 import BbfFilter from "../assets/images/bbf/filter.jpg";
+import BuilderTex from "../assets/textures/builder.jpg";
+import ProcurementTex from "../assets/textures/procurement.jpg";
+import MqTex from "../assets/textures/mq.jpg";
+import AutopractikTex from "../assets/textures/autopractik.jpg";
+import SitgesTex from "../assets/textures/sitges.jpg";
+import HubTex from "../assets/textures/hub.jpg";
+import CliTex from "../assets/textures/cli.jpg";
+import SitesTex from "../assets/textures/sites.jpg";
+import LearningsTex from "../assets/textures/learnings.jpg";
+import ShopTex from "../assets/textures/shop.jpg";
+import BbfTex from "../assets/textures/bbf.jpg";
+import SprintTex from "../assets/textures/sprint.jpg";
 import { brand } from "./projects/ui";
 
 // Case studies of past work. That code is closed source, so the snippets are
@@ -69,7 +81,8 @@ const TAGS = {
 export const CASES = [
   {
     id: "sprint",
-    glow: ["#1f1a17", "#ff6a2b", "#f2b8c6"],
+    glow: ["#9b540e", "#ff6a2b", "#f2b8c6"],
+    tex: SprintTex,
     props: { start: 3 },
     look: { w: 560, zoom: 0.7 },
     copy: sprintCopy,
@@ -86,7 +99,8 @@ export const CASES = [
   },
   {
     id: "builder",
-    glow: ["#1b261d", "#5f8f4e", "#c9d8a8"],
+    glow: ["#3e473d", "#5f8f4e", "#c9d8a8"],
+    tex: BuilderTex,
     props: { slip: true },
     look: { w: 560, zoom: 0.7 },
     copy: builderCopy,
@@ -99,7 +113,8 @@ export const CASES = [
   },
   {
     id: "learnings",
-    glow: ["#e6ecf1", "#93c2e4", "#f3d3b5"],
+    glow: ["#7ccbdc", "#93c2e4", "#f3d3b5"],
+    tex: LearningsTex,
     props: { start: 3 },
     look: { w: 560, zoom: 0.72 },
     copy: learningsCopy,
@@ -116,7 +131,8 @@ export const CASES = [
   },
   {
     id: "procurement",
-    glow: ["#241d33", "#8b6cd9", "#f0a3c0"],
+    glow: ["#959da8", "#8b6cd9", "#f0a3c0"],
+    tex: ProcurementTex,
     props: {},
     look: { w: 700, zoom: 0.7, pad: 16 },
     copy: procurementCopy,
@@ -129,7 +145,8 @@ export const CASES = [
   },
   {
     id: "hub",
-    glow: ["#17132a", "#a868e8", "#5ab0ff"],
+    glow: ["#506158", "#a868e8", "#5ab0ff"],
+    tex: HubTex,
     props: {},
     look: { w: 640, zoom: 0.85 },
     copy: hubCopy,
@@ -142,7 +159,8 @@ export const CASES = [
   },
   {
     id: "cli",
-    glow: ["#0d241a", "#03aa4b", "#9be3b5"],
+    glow: ["#6a6845", "#03aa4b", "#9be3b5"],
+    tex: CliTex,
     props: {},
     look: { w: 560, zoom: 0.62 },
     copy: cliCopy,
@@ -159,7 +177,8 @@ export const CASES = [
   },
   {
     id: "mq",
-    glow: ["#e4e9ee", "#7fb7d9", "#5d7c99"],
+    glow: ["#7b818c", "#7fb7d9", "#5d7c99"],
+    tex: MqTex,
     props: {},
     look: { w: 640, zoom: 0.85 },
     copy: mqCopy,
@@ -176,7 +195,8 @@ export const CASES = [
   },
   {
     id: "shop",
-    glow: ["#260d10", "#d6453d", "#f5a07a"],
+    glow: ["#ac7156", "#d6453d", "#f5a07a"],
+    tex: ShopTex,
     copy: shopCopy,
     tags: ["back", "front"],
     co: "pep",
@@ -191,7 +211,8 @@ export const CASES = [
   },
   {
     id: "sites",
-    glow: ["#ebeee7", "#4cc27c", "#c3e6cf"],
+    glow: ["#869b90", "#4cc27c", "#c3e6cf"],
+    tex: SitesTex,
     copy: sitesCopy,
     tags: ["front"],
     co: "pep",
@@ -206,7 +227,8 @@ export const CASES = [
   },
   {
     id: "autopractik",
-    glow: ["#0e1729", "#297ffa", "#8fd0ff"],
+    glow: ["#874926", "#297ffa", "#8fd0ff"],
+    tex: AutopractikTex,
     props: {},
     look: { w: 390, zoom: 0.72 },
     copy: autopractikCopy,
@@ -224,7 +246,8 @@ export const CASES = [
   // side projects, after the work, newest first
   {
     id: "sitges",
-    glow: ["#f3e4d1", "#f0a35e", "#f6c7d0"],
+    glow: ["#936c51", "#f0a35e", "#f6c7d0"],
+    tex: SitgesTex,
     copy: sitgesCopy,
     tags: ["front"],
     co: "side",
@@ -240,7 +263,8 @@ export const CASES = [
   },
   {
     id: "bbf",
-    glow: ["#24170a", "#e0a21b", "#f4d58d"],
+    glow: ["#58360a", "#e0a21b", "#f4d58d"],
+    tex: BbfTex,
     copy: bbfCopy,
     tags: ["front"],
     co: "side",
@@ -260,8 +284,12 @@ const label = (o, lang) => o[lang] || o.en;
 
 // a case's glow of colours: behind its card's preview, and alone as the
 // band across the top of its page
-const glow = ([base, a, b]) => ({
-  background: `radial-gradient(60% 70% at 18% 22%, ${a}, transparent 72%), radial-gradient(55% 65% at 85% 85%, ${b}, transparent 70%), ${base}`,
+// ponytail: a texture, when a case has one, replaces the gradients; the base
+// colour stays behind it while it loads
+const glow = ([base, a, b], tex) => ({
+  background: tex
+    ? `url(${tex}) center / cover no-repeat, ${base}`
+    : `radial-gradient(60% 70% at 18% 22%, ${a}, transparent 72%), radial-gradient(55% 65% at 85% 85%, ${b}, transparent 70%), ${base}`,
 });
 
 // a case's preview on the cover: its mock, screenshot or phones floating
@@ -284,7 +312,7 @@ const Art = ({ c, wide }) => {
   }, [c.look]);
   return (
     <div
-      style={glow(c.glow)}
+      style={glow(c.glow, c.tex)}
       ref={frame}
       className={`art relative flex items-center justify-center overflow-hidden rounded-[20px] ring-p-fg/80 ring-offset-2 ring-offset-[#f4f2ee] [container-type:size] group-has-[:focus-visible]:ring-2 ${wide ? "aspect-[16/10]" : "aspect-[4/5]"}`}
     >
@@ -499,7 +527,7 @@ const Projects = ({ win, tab }) => {
               isn't stretched */}
           <div className="relative h-[180px] overflow-hidden sm:h-[320px]">
             <div
-              style={glow(open.glow)}
+              style={glow(open.glow, open.tex)}
               className="absolute inset-x-0 top-1/2 aspect-[16/10] -translate-y-1/2"
             />
           </div>
