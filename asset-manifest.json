@@ -1,8 +1,8 @@
 {
   "files": {
     "main.css": "/static/css/main.e7895453.css",
-    "main.js": "/static/js/main.33432981.js",
-    "static/js/453.f19e9853.chunk.js": "/static/js/453.f19e9853.chunk.js",
+    "main.js": "/static/js/main.44ed01fe.js",
+    "static/js/453.90c38bfe.chunk.js": "/static/js/453.90c38bfe.chunk.js",
     "static/media/shore.jpg": "/static/media/shore.7821c11cd7e56209aca0.jpg",
     "static/media/forest.jpg": "/static/media/forest.744466f8dbbdba140ec5.jpg",
     "static/media/stars.jpg": "/static/media/stars.822d7efac88b8d3b6a58.jpg",
@@ -17,18 +17,30 @@
     "static/media/changes.jpg": "/static/media/changes.ce393124d31a1ee34128.jpg",
     "static/media/avatar_base.png": "/static/media/avatar_base.ddc9049f516ef4a4246a.png",
     "static/media/foam.jpg": "/static/media/foam.45e3454698a7e3c2157c.jpg",
+    "static/media/sites.jpg": "/static/media/sites.bb3379b775d8be8af6dc.jpg",
     "static/media/pep-2019.jpg": "/static/media/pep-2019.26fcce9763e92532a2bf.jpg",
     "static/media/schedule.jpg": "/static/media/schedule.c10752304d1d62f3b94d.jpg",
     "static/media/planck-2023.jpg": "/static/media/planck-2023.152a4dded9be37c09d65.jpg",
     "static/media/plan.jpg": "/static/media/plan.d28cbdb4caec9871da79.jpg",
+    "static/media/learnings.jpg": "/static/media/learnings.f3bd7ca76cf284191eac.jpg",
     "static/media/shop-2020.jpg": "/static/media/shop-2020.cec96129aed7cb7f6df9.jpg",
+    "static/media/hub.jpg": "/static/media/hub.358fa8ac2bc4009a6847.jpg",
     "static/media/pep-2018.jpg": "/static/media/pep-2018.9cdad37a17568bdac108.jpg",
     "static/media/donate-2020.jpg": "/static/media/donate-2020.3495d503ca322926790f.jpg",
     "static/media/films.jpg": "/static/media/films.d25908f0977b9e807b45.jpg",
     "static/media/film.jpg": "/static/media/film.e84c8f2f0f15f3ad2668.jpg",
+    "static/media/procurement.jpg": "/static/media/procurement.8b09fb3ab0b7aeab663a.jpg",
+    "static/media/mq.jpg": "/static/media/mq.d9f29131a9d08e2af4dd.jpg",
+    "static/media/sprint.jpg": "/static/media/sprint.8fb8e79d65cc0ec67db0.jpg",
+    "static/media/autopractik.jpg": "/static/media/autopractik.c19352273d5fd7f68795.jpg",
+    "static/media/builder.jpg": "/static/media/builder.9b8dfefc4d8f026d24ad.jpg",
+    "static/media/shop.jpg": "/static/media/shop.8161c31359e2bdca6b08.jpg",
+    "static/media/bbf.jpg": "/static/media/bbf.86594f255f1a7fd2d3e6.jpg",
     "static/media/list.jpg": "/static/media/list.93faaab2423900b10411.jpg",
     "static/media/rating.jpg": "/static/media/rating.069ce2600269035490ef.jpg",
     "static/media/filter.jpg": "/static/media/filter.f464dee735141bd1e9a2.jpg",
+    "static/media/cli.jpg": "/static/media/cli.ad4c0d72bce4f6bad08d.jpg",
+    "static/media/sitges.jpg": "/static/media/sitges.fcd6fa1cccf2a77d7f8f.jpg",
     "static/media/case.png": "/static/media/case.93d9d811884a329878af.png",
     "static/media/spotify.png": "/static/media/spotify.85ded5affd3ece67e3dc.png",
     "static/media/claude.png": "/static/media/claude.12f31736474092f83a62.png",
@@ -46,11 +58,11 @@
     "static/media/doc-pdf.svg": "/static/media/doc-pdf.9f27d30bf423c9140a156d0689ef1cb7.svg",
     "static/media/icon-d.svg": "/static/media/icon-d.defa5c7a62b98606991729cd54f81dc0.svg",
     "main.e7895453.css.map": "/static/css/main.e7895453.css.map",
-    "main.33432981.js.map": "/static/js/main.33432981.js.map",
-    "453.f19e9853.chunk.js.map": "/static/js/453.f19e9853.chunk.js.map"
+    "main.44ed01fe.js.map": "/static/js/main.44ed01fe.js.map",
+    "453.90c38bfe.chunk.js.map": "/static/js/453.90c38bfe.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.e7895453.css",
-    "static/js/main.33432981.js"
+    "static/js/main.44ed01fe.js"
   ]
 }
