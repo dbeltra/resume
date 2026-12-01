@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.f79dd317.css",
-    "main.js": "/static/js/main.ff51c29f.js",
+    "main.js": "/static/js/main.aef7f504.js",
     "static/js/453.90c38bfe.chunk.js": "/static/js/453.90c38bfe.chunk.js",
     "static/media/shore.jpg": "/static/media/shore.7821c11cd7e56209aca0.jpg",
     "static/media/forest.jpg": "/static/media/forest.744466f8dbbdba140ec5.jpg",
@@ -58,11 +58,11 @@
     "static/media/doc-pdf.svg": "/static/media/doc-pdf.9f27d30bf423c9140a156d0689ef1cb7.svg",
     "static/media/icon-d.svg": "/static/media/icon-d.defa5c7a62b98606991729cd54f81dc0.svg",
     "main.f79dd317.css.map": "/static/css/main.f79dd317.css.map",
-    "main.ff51c29f.js.map": "/static/js/main.ff51c29f.js.map",
+    "main.aef7f504.js.map": "/static/js/main.aef7f504.js.map",
     "453.90c38bfe.chunk.js.map": "/static/js/453.90c38bfe.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.f79dd317.css",
-    "static/js/main.ff51c29f.js"
+    "static/js/main.aef7f504.js"
   ]
 }
