@@ -326,41 +326,7 @@ const Desktop = ({ phone }) => {
     document
       .elementsFromPoint(x, y)
       .some((el) => el.closest('[data-dock="trash"]'));
-  // Photos and Shelf sit on the right, under the widgets, when the widgets
-  // show (wide screens); otherwise they join the left column.
-  const widgets = useRef(null);
-  const [aside, setAside] = useState(null); // { right, bottom } of the widgets
-  useEffect(() => {
-    const el = widgets.current;
-    if (!el) return;
-    const measure = () => {
-      const r = el.getBoundingClientRect();
-      setAside(
-        r.height ? { left: r.left, right: r.right, bottom: r.bottom } : null,
-      );
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    window.addEventListener("resize", measure);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, []);
-  // one column, like the left one, its right edge on the widgets'
-  const RIGHT = ["photos", "shelf"];
-  const rightSpots = aside
-    ? Object.fromEntries(
-        RIGHT.map((id, k) => [
-          id,
-          { x: aside.right - 96, y: aside.bottom + 16 + k * 90 },
-        ]),
-      )
-    : {};
-
   const icons = useIconDrag({
-    defaults: rightSpots,
     onHover: (id, x, y) => setOverTrash(id === "cv" && onTrash(x, y)),
     onDrop: (id, x, y) => {
       setOverTrash(false);
@@ -630,16 +596,12 @@ const Desktop = ({ phone }) => {
 
       <nav aria-label={t("desktop.labels.files")} className="contents">
         {files.map((f, i) => {
-          // the left column counts only the icons that live in it
-          const col = aside
-            ? files.slice(0, i).filter((g) => !rightSpots[g.id]).length
-            : i;
-          const { x, y } = icons.spot(f.id, col);
+          const { x, y } = icons.spot(f.id, i);
           return (
             <button
               key={f.id}
               type="button"
-              {...icons.bind(f.id, col, f.act)}
+              {...icons.bind(f.id, i, f.act)}
               style={{ left: x, top: y }}
               className="absolute flex w-24 touch-none select-none flex-col items-center gap-1.5 rounded-lg py-1.5 text-white hover:bg-white/10 active:bg-white/15"
             >
@@ -667,7 +629,6 @@ const Desktop = ({ phone }) => {
       </nav>
 
       <div
-        ref={widgets}
         className="absolute right-[22px] top-[52px] hidden w-[260px] flex-col gap-3 min-[1400px]:flex"
       >
         <aside
