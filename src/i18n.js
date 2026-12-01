@@ -442,8 +442,8 @@ const resources = {
           recent: "Recently played",
           topWeek: "Top tracks this week",
           loading: "Loading…",
-          error: "Couldn't reach Last.fm right now.",
-          source: "Scrobbled on Last.fm · last.fm/user/dbeltra",
+          error: "Couldn't reach ListenBrainz right now.",
+          source: "Listens on ListenBrainz · listenbrainz.org/user/dbeltra",
         },
         mail: {
           hiSubject: "Hi from your terminal",
@@ -907,8 +907,8 @@ const resources = {
           recent: "Escuchado recientemente",
           topWeek: "Lo más escuchado esta semana",
           loading: "Cargando…",
-          error: "Ahora mismo no se puede conectar con Last.fm.",
-          source: "Scrobbles en Last.fm · last.fm/user/dbeltra",
+          error: "Ahora mismo no se puede conectar con ListenBrainz.",
+          source: "Escuchas en ListenBrainz · listenbrainz.org/user/dbeltra",
         },
         mail: {
           hiSubject: "Hola desde tu terminal",
@@ -1373,8 +1373,8 @@ const resources = {
           recent: "Escoltat recentment",
           topWeek: "El més escoltat aquesta setmana",
           loading: "Carregant…",
-          error: "Ara mateix no es pot connectar amb Last.fm.",
-          source: "Scrobbles a Last.fm · last.fm/user/dbeltra",
+          error: "Ara mateix no es pot connectar amb ListenBrainz.",
+          source: "Escoltes a ListenBrainz · listenbrainz.org/user/dbeltra",
         },
         mail: {
           hiSubject: "Hola des del teu terminal",

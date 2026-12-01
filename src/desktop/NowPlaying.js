@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { enabled, findPreview, getRecentSongs, spotify } from "./lastfm";
+import { findPreview, getRecentSongs, spotify } from "./listenbrainz";
 import { ago, Cover, Eq } from "../apps/Spotify";
 
 const REFRESH_MS = 60000;
@@ -32,7 +32,7 @@ const Ctl = ({ label, icon, play, active, ...p }) => (
   </button>
 );
 
-// Desktop widget under status.json: David's Last.fm songs, newest first.
+// Desktop widget under status.json: David's ListenBrainz songs, newest first.
 // ‹ › step through them, ▶ plays a 30 s Apple preview, ↗ searches it on
 // Spotify, the title opens the Spotify app.
 const NowPlaying = ({ onOpen }) => {
@@ -46,7 +46,6 @@ const NowPlaying = ({ onOpen }) => {
   const audio = useRef(null);
 
   useEffect(() => {
-    if (!enabled) return;
     let alive = true;
     const load = () =>
       document.visibilityState === "visible" &&
@@ -101,10 +100,10 @@ const NowPlaying = ({ onOpen }) => {
     );
   };
 
-  // until Last.fm answers, a placeholder of the same size holds the spot so
-  // nothing below jumps; it goes away if there's nothing to show
+  // until ListenBrainz answers, a placeholder of the same size holds the spot
+  // so nothing below jumps; it goes away if there's nothing to show
   if (!song)
-    return enabled && !failed ? (
+    return !failed ? (
       <div
         aria-hidden="true"
         className="flex h-[140px] overflow-hidden rounded-xl border border-[#2a2f3b] bg-ink-800"

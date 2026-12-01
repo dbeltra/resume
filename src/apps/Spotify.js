@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Window from "../components/Window";
-import { enabled, getLibrary, spotify, USER } from "../desktop/lastfm";
+import { getLibrary, spotify, USER } from "../desktop/listenbrainz";
 
 const REFRESH_MS = 60000;
 
@@ -18,17 +18,11 @@ export const ago = (ms, lang) => {
   return rtf.format(0, "minute");
 };
 
-// Last.fm's newer image host (lastfm-img.…) now and then answers 404 for a
-// cover, and the same song keeps the same URL, so a failed cover would stick.
-// On error: retry once after a beat from the other host, then show ♫.
-const otherHost = (u) =>
-  u.includes("//lastfm-img.")
-    ? u.replace("//lastfm-img.", "//lastfm.")
-    : u.replace("//lastfm.", "//lastfm-img.");
+// a cover that fails to load shows ♫
 export const Cover = ({ src, className }) => {
-  const [tries, setTries] = useState(0);
-  useEffect(() => setTries(0), [src]);
-  if (!src || tries > 1)
+  const [bad, setBad] = useState(false);
+  useEffect(() => setBad(false), [src]);
+  if (!src || bad)
     return (
       <span
         aria-hidden="true"
@@ -39,9 +33,9 @@ export const Cover = ({ src, className }) => {
     );
   return (
     <img
-      src={tries ? otherHost(src) : src}
+      src={src}
       alt=""
-      onError={() => setTimeout(() => setTries((n) => n + 1), 1500)}
+      onError={() => setBad(true)}
       className={`object-cover ${className}`}
     />
   );
@@ -59,15 +53,14 @@ export const Eq = () => (
   </span>
 );
 
-// Spotify-style window fed by David's Last.fm scrobbles
+// Spotify-style window fed by David's ListenBrainz listens
 const Spotify = ({ win }) => {
   const { t, i18n } = useTranslation();
   const lang = i18n.resolvedLanguage || i18n.language;
   const [lib, setLib] = useState(null);
-  const [failed, setFailed] = useState(!enabled);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    if (!enabled) return;
     let alive = true;
     const load = () =>
       document.visibilityState === "visible" &&
@@ -187,7 +180,7 @@ const Spotify = ({ win }) => {
                 </h2>
                 <ol>
                   {lib.top.map((m, i) => (
-                    <li key={m.url}>
+                    <li key={`${m.name}-${m.artist}`}>
                       <a
                         href={spotify(m)}
                         target="_blank"
@@ -211,7 +204,7 @@ const Spotify = ({ win }) => {
               </section>
             )}
             <a
-              href={`https://www.last.fm/user/${USER}`}
+              href={`https://listenbrainz.org/user/${USER}/`}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-auto px-2 text-[11px] text-[#7a7a7a] hover:text-white"

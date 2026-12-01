@@ -126,7 +126,7 @@ const PhoneHome = ({ onOpen, onGo, page, hasPhotos }) => {
         </div>
       </section>
 
-      {/* same Last.fm player as the desktop's; tapping the song opens Spotify */}
+      {/* same ListenBrainz player as the desktop's; tapping the song opens Spotify */}
       <div className="mt-3">
         <NowPlaying onOpen={() => onOpen("spotify")} />
       </div>
