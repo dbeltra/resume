@@ -19,6 +19,11 @@ export const toSong = (l) => {
     name: m.track_name,
     artist: m.artist_name,
     art: cover(m.mbid_mapping?.caa_release_mbid),
+    track: m.additional_info?.origin_url?.startsWith(
+      "https://open.spotify.com/",
+    )
+      ? m.additional_info.origin_url
+      : null,
     live: !!l.playing_now,
     at: l.listened_at ? l.listened_at * 1000 : null,
   };
@@ -51,11 +56,19 @@ const lookup = (song) => {
 };
 export const findPreview = (song) =>
   lookup(song).then((r) => r?.previewUrl || null);
+// Spotify listens carry the track URL, and Spotify's oEmbed (keyless, CORS
+// open) answers with its album cover
+const oembed = (url) =>
+  fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(url)}`)
+    .then((r) => r.json())
+    .then((d) => d.thumbnail_url || null)
+    .catch(() => null);
 const fillArt = async (song) => {
-  if (song && !song.art)
-    song.art =
-      (await lookup(song))?.artworkUrl100?.replace("100x100bb", "600x600bb") ||
-      null;
+  if (!song || song.art) return;
+  song.art =
+    (song.track && (await oembed(song.track))) ||
+    (await lookup(song))?.artworkUrl100?.replace("100x100bb", "600x600bb") ||
+    null;
 };
 
 // playing-now first, then the latest listens, without back-to-back repeats
@@ -96,4 +109,5 @@ export async function getLibrary() {
 }
 
 export const spotify = (m) =>
+  m.track ||
   `https://open.spotify.com/search/${encodeURIComponent(`${m.artist} ${m.name}`)}`;

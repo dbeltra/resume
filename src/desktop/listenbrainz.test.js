@@ -15,6 +15,7 @@ test("a listen maps to a song with a Cover Art Archive cover", () => {
     name: "DESTINO",
     artist: "Lori Meyers",
     art: "https://coverartarchive.org/release/rel-1/front-250",
+    track: null,
     live: false,
     at: 1794308261000,
   });
@@ -49,7 +50,9 @@ test("playing-now goes first, takes an iTunes cover, repeats collapse", async ()
         ],
       },
     },
-    "/listens": { payload: { listens: [listen("A"), listen("A"), listen("B")] } },
+    "/listens": {
+      payload: { listens: [listen("A"), listen("A"), listen("B")] },
+    },
     "itunes.apple.com": {
       results: [{ artworkUrl100: "https://x/100x100bb.jpg", previewUrl: "p" }],
     },
@@ -60,6 +63,32 @@ test("playing-now goes first, takes an iTunes cover, repeats collapse", async ()
     live: true,
     art: "https://x/600x600bb.jpg",
   });
+});
+
+test("a Spotify listen takes its cover from Spotify's oEmbed", async () => {
+  serve({
+    "playing-now": {
+      payload: {
+        listens: [
+          {
+            playing_now: true,
+            track_metadata: {
+              track_name: "En Valmy",
+              artist_name: "Alcalá Norte",
+              additional_info: {
+                origin_url: "https://open.spotify.com/track/4Ry",
+              },
+            },
+          },
+        ],
+      },
+    },
+    "/listens": { payload: { listens: [] } },
+    "open.spotify.com/oembed": { thumbnail_url: "https://cdn/cover.jpg" },
+  });
+  const [song] = await getRecentSongs();
+  expect(song.art).toBe("https://cdn/cover.jpg");
+  expect(song.track).toBe("https://open.spotify.com/track/4Ry");
 });
 
 test("library hero is the week's top track when nothing is playing", async () => {
