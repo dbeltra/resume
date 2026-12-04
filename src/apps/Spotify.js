@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Window from "../components/Window";
-import { getLibrary, spotify, USER } from "../desktop/listenbrainz";
+import { getLibrary, spotify, USER } from "../desktop/statsfm";
 
 const REFRESH_MS = 60000;
 
@@ -53,7 +53,7 @@ export const Eq = () => (
   </span>
 );
 
-// Spotify-style window fed by David's ListenBrainz listens
+// Spotify-style window fed by David's stats.fm streams
 const Spotify = ({ win }) => {
   const { t, i18n } = useTranslation();
   const lang = i18n.resolvedLanguage || i18n.language;
@@ -124,6 +124,7 @@ const Spotify = ({ win }) => {
                 <div className="text-[14px] text-[#a7a7a7]">
                   {hero.artist}
                   {!hero.live &&
+                    hero.plays != null &&
                     ` · ${t("desktop.spotify.plays", { count: hero.plays })}`}
                 </div>
               </div>
@@ -194,9 +195,11 @@ const Spotify = ({ win }) => {
                           {m.name}{" "}
                           <span className="text-[#a7a7a7]">· {m.artist}</span>
                         </span>
-                        <span className="flex-none text-[12px] text-[#a7a7a7]">
-                          {t("desktop.spotify.plays", { count: m.plays })}
-                        </span>
+                        {m.plays != null && (
+                          <span className="flex-none text-[12px] text-[#a7a7a7]">
+                            {t("desktop.spotify.plays", { count: m.plays })}
+                          </span>
+                        )}
                       </a>
                     </li>
                   ))}
@@ -204,7 +207,7 @@ const Spotify = ({ win }) => {
               </section>
             )}
             <a
-              href={`https://listenbrainz.org/user/${USER}/`}
+              href={`https://stats.fm/${USER}`}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-auto px-2 text-[11px] text-[#7a7a7a] hover:text-white"

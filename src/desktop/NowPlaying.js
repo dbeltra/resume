@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { findPreview, getRecentSongs, spotify } from "./listenbrainz";
+import { findPreview, getRecentSongs, spotify } from "./statsfm";
 import { ago, Cover, Eq } from "../apps/Spotify";
 
 const REFRESH_MS = 60000;
