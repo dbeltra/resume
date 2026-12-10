@@ -1,6 +1,21 @@
 {
- "updated": "2026-12-09T11:30:53.405Z",
+ "updated": "2026-12-10T03:09:09.922Z",
  "items": [
+  {
+   "kind": "show",
+   "title": "The Lord of the Rings: The Rings of Power",
+   "year": 2022,
+   "by": "S3 · E8",
+   "at": "2026-12-09",
+   "about": "Beginning in a time of relative peace, we follow an ensemble cast of characters as they confront the re-emergence of evil to Middle-earth. From the darkest depths of the Misty Mountains, to the majestic forests of Lindon, to the breathtaking island kingdom of Númenor, to the furthest reaches of the map, these kingdoms and characters will carve out legacies that live on long after they are gone.",
+   "genres": [
+    "fantasy",
+    "action",
+    "adventure"
+   ],
+   "url": "https://trakt.tv/shows/the-lord-of-the-rings-the-rings-of-power",
+   "src": "feeds/shelf/00.webp"
+  },
   {
    "kind": "film",
    "title": "Moon Garden",
@@ -9,22 +24,7 @@
    "at": "2026-12-07",
    "url": "https://letterboxd.com/dbeltra/film/moon-garden/",
    "about": "Moon Garden is a 2022 American dark fantasy horror film written and directed by Ryan Stevens Harris, and starring Haven Lee Harris in her feature film debut, Augie Duke, Brionne Davis, Maria Olsen, Timothy Lee DePriest, Philip E. Walker, and Morgana Ignis.",
-   "src": "feeds/shelf/00.jpg"
-  },
-  {
-   "kind": "show",
-   "title": "The Lord of the Rings: The Rings of Power",
-   "year": 2022,
-   "by": "S3 · E7",
-   "at": "2026-12-07",
-   "about": "Beginning in a time of relative peace, we follow an ensemble cast of characters as they confront the re-emergence of evil to Middle-earth. From the darkest depths of the Misty Mountains, to the majestic forests of Lindon, to the breathtaking island kingdom of Númenor, to the furthest reaches of the map, these kingdoms and characters will carve out legacies that live on long after they are gone.",
-   "genres": [
-    "fantasy",
-    "action",
-    "adventure"
-   ],
-   "url": "https://trakt.tv/shows/the-lord-of-the-rings-the-rings-of-power",
-   "src": "feeds/shelf/01.webp"
+   "src": "feeds/shelf/01.jpg"
   },
   {
    "kind": "film",
@@ -68,21 +68,6 @@
   },
   {
    "kind": "show",
-   "title": "VisionQuest",
-   "year": 2026,
-   "by": "S1 · E1",
-   "at": "2026-11-22",
-   "about": "With a bounty on his head, Vision must confront his nature and resist Ultron's influence to survive.",
-   "genres": [
-    "fantasy",
-    "science-fiction",
-    "drama"
-   ],
-   "url": "https://trakt.tv/shows/visionquest",
-   "src": "feeds/shelf/06.webp"
-  },
-  {
-   "kind": "show",
    "title": "American Horror Story",
    "year": 2011,
    "by": "S13 · E13",
@@ -94,6 +79,21 @@
     "fantasy"
    ],
    "url": "https://trakt.tv/shows/american-horror-story",
+   "src": "feeds/shelf/06.webp"
+  },
+  {
+   "kind": "show",
+   "title": "VisionQuest",
+   "year": 2026,
+   "by": "S1 · E1",
+   "at": "2026-11-22",
+   "about": "With a bounty on his head, Vision must confront his nature and resist Ultron's influence to survive.",
+   "genres": [
+    "fantasy",
+    "science-fiction",
+    "drama"
+   ],
+   "url": "https://trakt.tv/shows/visionquest",
    "src": "feeds/shelf/07.webp"
   },
   {
@@ -183,20 +183,6 @@
   },
   {
    "kind": "show",
-   "title": "Ricky Gervais Alley Cats",
-   "year": 2026,
-   "by": "S1 · E4",
-   "at": "2026-11-01",
-   "about": "Outrageous misadventures run wild as feral cats cause chaos on the streets in this no-holds-barred animated comedy from Ricky Gervais.",
-   "genres": [
-    "animation",
-    "comedy"
-   ],
-   "url": "https://trakt.tv/shows/ricky-gervais-alley-cats",
-   "src": "feeds/shelf/15.webp"
-  },
-  {
-   "kind": "show",
    "title": "THE GHOST IN THE SHELL",
    "year": 2026,
    "by": "S1 · E5",
@@ -208,34 +194,50 @@
     "science-fiction"
    ],
    "url": "https://trakt.tv/shows/the-ghost-in-the-shell",
+   "src": "feeds/shelf/15.webp"
+  },
+  {
+   "kind": "show",
+   "title": "Taskmaster",
+   "year": 2015,
+   "by": "S22 · E4",
+   "at": "2026-11-01",
+   "about": "Greg Davies is the Taskmaster, and with the help of his ever-loyal assistant Alex Horne, they will set out to test the wiles, wit, wisdom and skills of five hyper-competitive comedians. Who will be crowned the Taskmaster champion?",
+   "genres": [
+    "comedy",
+    "game-show"
+   ],
+   "url": "https://trakt.tv/shows/taskmaster",
    "src": "feeds/shelf/16.webp"
   },
   {
    "kind": "show",
-   "title": "Jury Duty Presents: Company Retreat",
-   "year": 2026,
-   "by": "S1 · E8",
+   "title": "X-Men '97",
+   "year": 2024,
+   "by": "S2 · E3",
    "at": "2026-11-01",
-   "about": "Anthony, a real temp, is hired at Rockin' Grandma's Hot Sauce (a fake company) for its annual retreat - the final one for the company's CEO Doug before retirement. Doug's son Dougie Jr. struggles to prove his leadership abilities while a polished private-equity team courts the company for acquisition.",
+   "about": "The X-Men, a band of mutants who use their uncanny gifts to protect a world that hates and fears them, are challenged like never before, forced to face a dangerous and unexpected new future.",
    "genres": [
-    "comedy"
+    "animation",
+    "action",
+    "adventure"
    ],
-   "url": "https://trakt.tv/shows/jury-duty-presents-company-retreat",
+   "url": "https://trakt.tv/shows/x-men-97",
    "src": "feeds/shelf/17.webp"
   },
   {
    "kind": "show",
-   "title": "Stranger Things",
-   "year": 2016,
-   "by": "S5 · E8",
+   "title": "Devil May Cry",
+   "year": 2025,
+   "by": "S2 · E8",
    "at": "2026-11-01",
-   "about": "When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces, and one strange little girl.",
+   "about": "In this epic battle of good vs. evil, the lines are blurry as hell. But a devilishly handsome demon hunter could be the world's best hope for salvation.",
    "genres": [
-    "fantasy",
-    "science-fiction",
-    "mystery"
+    "animation",
+    "action",
+    "adventure"
    ],
-   "url": "https://trakt.tv/shows/stranger-things",
+   "url": "https://trakt.tv/shows/devil-may-cry-2025",
    "src": "feeds/shelf/18.webp"
   },
   {
