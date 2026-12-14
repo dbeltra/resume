@@ -272,7 +272,8 @@ const Experience = ({ onOpenProject }) => {
         title={t("experienceTitle")}
       />
       <section className="px-5 pb-16 sm:px-10">
-        <div className="flex flex-wrap gap-x-10 gap-y-2 border-b border-[#d9d4e0] py-3.5 text-[#6b6775]">
+        {/* column heads only where the columns sit side by side */}
+        <div className="hidden flex-wrap gap-x-10 gap-y-2 border-b border-[#d9d4e0] py-3.5 text-[#6b6775] sm:flex">
           {["years", "role", "stack"].map((k, i) => (
             <Mono key={k} className={cols[i]}>
               {t(`desktop.site.${k}`)}
@@ -308,10 +309,16 @@ const Experience = ({ onOpenProject }) => {
               <CaseLinks ids={j.cases} onOpenProject={onOpenProject} />
             </div>
             <ul
-              className={`${cols[2]} min-w-0 pt-0.5 font-mono text-[13px] leading-[1.8]`}
+              className={`${cols[2]} flex min-w-0 flex-wrap gap-1.5 pt-0.5 font-mono text-[12.5px] leading-[1.8] sm:block sm:text-[13px]`}
             >
+              {/* chips on phones, a plain column beside the role on wider screens */}
               {j.stack.map((s) => (
-                <li key={s}>{s}</li>
+                <li
+                  key={s}
+                  className="rounded-full bg-[#f2f0f5] px-2.5 sm:rounded-none sm:bg-transparent sm:px-0"
+                >
+                  {s}
+                </li>
               ))}
             </ul>
           </article>
