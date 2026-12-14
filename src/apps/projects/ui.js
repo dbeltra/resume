@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { highlightLines } from "../Code";
 
@@ -204,103 +204,66 @@ export const Bullets = ({ items, className = "" }) => (
   </ul>
 );
 
-// real screenshots, side by side, scrolling sideways when they don't fit:
-// [[image, caption, link?], ...]. Phone frames by default; `wide` for pages
-// shot in a desktop browser.
-// The row slides sideways as the page scrolls past it: it starts as it comes
-// up from the bottom and reaches its last shot as it nears the top, so the
-// page never stops scrolling. Dragging or swiping the row still works.
-const useScrollLinked = () => {
-  const ref = useRef(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const page = el.closest(".proj") || window;
-    // fade the right edge while there's more to see
-    const fade = () =>
-      (el.dataset.more = el.scrollLeft < el.scrollWidth - el.clientWidth - 2);
-    const update = () => {
-      const max = el.scrollWidth - el.clientWidth;
-      const top = page.getBoundingClientRect?.().top ?? 0;
-      const h = page.clientHeight ?? window.innerHeight;
-      const y = (el.getBoundingClientRect().top - top) / h; // 1 = bottom edge
-      const t = Math.min(1, Math.max(0, (0.85 - y) / 0.6)); // 85% → 25%
-      if (max > 0) el.scrollLeft = t * max;
-      fade();
-    };
-    update();
-    page.addEventListener("scroll", update, { passive: true });
-    el.addEventListener("scroll", fade, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      page.removeEventListener("scroll", update);
-      el.removeEventListener("scroll", fade);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-  return ref;
-};
-
-export const Shots = ({ items, wide }) => {
-  const ref = useScrollLinked();
-  return (
-    <div
-      ref={ref}
-      className="-mx-4 flex gap-4 overflow-x-auto px-4 pb-4 pt-1 data-[more=true]:[mask-image:linear-gradient(to_right,#000_calc(100%_-_96px),transparent)]"
-    >
-      {items.map(([src, caption, href]) => (
-        <figure
+// real screenshots as a carousel: [[image, caption, link?], ...]. Phone
+// shots by default, framed in the middle of the slide; `wide` for pages shot
+// in a desktop browser.
+export const Shots = ({ items, wide }) => (
+  <Carousel
+    phone={!wide}
+    shots={items.map(([src]) => src)}
+    caps={items.map(([src, caption, href]) =>
+      href ? (
+        <a
           key={src}
-          className={`${wide ? "w-[300px]" : "w-[170px]"} flex-none snap-start`}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline decoration-p-fg/20 underline-offset-2 hover:text-p-fg"
         >
-          <img
-            src={src}
-            alt={caption}
-            loading="lazy"
-            className={`w-full bg-p-sunk object-cover object-top shadow-[0_1px_3px_rgba(0,0,0,0.08),0_4px_12px_rgba(0,0,0,0.1)] ${wide ? "aspect-[16/10] rounded-md border border-p-line" : "aspect-[390/844] rounded-[18px] border-[3px] border-p-line"}`}
-          />
-          <figcaption className="mt-3 text-[11px] leading-snug text-p-muted">
-            {href ? (
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-p-fg/20 underline-offset-2 hover:text-p-fg"
-              >
-                {caption} ↗
-              </a>
-            ) : (
-              caption
-            )}
-          </figcaption>
-        </figure>
-      ))}
-    </div>
-  );
-};
+          {caption} ↗
+        </a>
+      ) : (
+        caption
+      ),
+    )}
+    alts={items.map(([, caption]) => caption)}
+  />
+);
 
 // one screenshot at a time, with arrows and dots
-export const Carousel = ({ shots, caps }) => {
+export const Carousel = ({ shots, caps, alts = caps, phone }) => {
   const [i, setI] = useState(0);
   const go = (d) => setI((i + d + shots.length) % shots.length);
   const arrow =
-    "absolute top-1/2 -translate-y-1/2 rounded-full bg-black/55 px-2.5 py-1 text-[16px] text-white transition-colors hover:bg-black/75";
+    "group/arrow absolute top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full bg-black/20 pb-px text-[15px] text-white/80 backdrop-blur-sm transition-[opacity,transform,background-color] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:bg-black/40 hover:text-white active:scale-90 active:duration-100 [@media(hover:hover)]:scale-50 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-x-0 [@media(hover:hover)]:group-hover:scale-100 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:focus-visible:translate-x-0 [@media(hover:hover)]:focus-visible:scale-100 [@media(hover:hover)]:focus-visible:opacity-100";
+  // the glyph leans the way it points while the arrow is hovered
+  const glyph =
+    "transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]";
   return (
     <figure>
-      <div className="relative">
+      <div className="group relative">
         <div className="overflow-hidden rounded-lg border border-p-line shadow-[0_1px_3px_rgba(0,0,0,0.08),0_6px_16px_rgba(0,0,0,0.1)]">
           <div
             style={{ transform: `translateX(-${i * 100}%)` }}
             className="flex transition-transform duration-700 ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none"
           >
             {shots.map((src, k) => (
-              <img
+              <div
                 key={src}
-                src={src}
-                alt={caps[k]}
                 aria-hidden={k !== i}
-                className={`aspect-[14/9] w-full flex-none object-cover transition-opacity duration-700 ${k === i ? "" : "opacity-40"}`}
-              />
+                className={`aspect-[14/9] w-full flex-none transition-opacity duration-700 ${phone ? "bg-p-sunk py-4" : ""} ${k === i ? "" : "opacity-40"}`}
+              >
+                <img
+                  src={src}
+                  alt={alts[k]}
+                  loading="lazy"
+                  className={
+                    phone
+                      ? "mx-auto h-full rounded-[14px] border-[3px] border-p-line"
+                      : "size-full object-cover object-top"
+                  }
+                />
+              </div>
             ))}
           </div>
         </div>
@@ -310,17 +273,21 @@ export const Carousel = ({ shots, caps }) => {
               type="button"
               aria-label="Previous"
               onClick={() => go(-1)}
-              className={`${arrow} left-2`}
+              className={`${arrow} left-2 [@media(hover:hover)]:-translate-x-6`}
             >
-              ‹
+              <span className={`${glyph} group-hover/arrow:-translate-x-0.5`}>
+                ‹
+              </span>
             </button>
             <button
               type="button"
               aria-label="Next"
               onClick={() => go(1)}
-              className={`${arrow} right-2`}
+              className={`${arrow} right-2 delay-75 [@media(hover:hover)]:translate-x-6`}
             >
-              ›
+              <span className={`${glyph} group-hover/arrow:translate-x-0.5`}>
+                ›
+              </span>
             </button>
           </>
         )}
