@@ -36,7 +36,7 @@ import PdfIcon from "./assets/icons/apps/doc-pdf.svg";
 import FolderIcon from "./assets/icons/apps/folder.png";
 import CaseIcon from "./assets/icons/apps/case.png";
 import FileIcon from "./assets/icons/apps/doc-md.svg";
-import TrashIcon from "./assets/icons/apps/trash.png";
+import TrashIcon from "./assets/icons/apps/trash.png"; // drawn full: the Trash always holds a few things
 import PhotosIcon from "./assets/icons/apps/photos.png";
 import BooksIcon from "./assets/icons/apps/books.png";
 import BarcelonaWall from "./assets/wallpapers/barcelona.jpg";
@@ -565,7 +565,9 @@ const Desktop = ({ phone }) => {
     >
       {/* the page's heading for screen readers and search engines; the menu
           bar shows the name, but as a menu, not a heading */}
-      <h1 className="sr-only">David Beltrà, full stack developer in Barcelona</h1>
+      <h1 className="sr-only">
+        David Beltrà, full stack developer in Barcelona
+      </h1>
       {crash && crash !== "glitch" && (
         <Crash phase={crash} offText={t("desktop.off")} onWake={restart} />
       )}
@@ -628,9 +630,7 @@ const Desktop = ({ phone }) => {
         })}
       </nav>
 
-      <div
-        className="absolute right-[22px] top-[52px] hidden w-[260px] flex-col gap-3 min-[1400px]:flex"
-      >
+      <div className="absolute right-[22px] top-[52px] hidden w-[260px] flex-col gap-3 min-[1400px]:flex">
         <aside
           aria-label={t("desktop.labels.status")}
           className="flex flex-col gap-2 rounded-xl border border-[#2a2f3b] bg-ink-800/90 p-4 text-[13px]"
