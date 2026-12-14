@@ -28,19 +28,8 @@ import SitgesShot from "../assets/images/sitges/schedule.jpg";
 import SitgesPlan from "../assets/images/sitges/plan.jpg";
 import BbfShot from "../assets/images/bbf/rating.jpg";
 import BbfFilter from "../assets/images/bbf/filter.jpg";
-import BuilderTex from "../assets/textures/builder.jpg";
-import ProcurementTex from "../assets/textures/procurement.jpg";
-import MqTex from "../assets/textures/mq.jpg";
-import AutopractikTex from "../assets/textures/autopractik.jpg";
-import SitgesTex from "../assets/textures/sitges.jpg";
-import HubTex from "../assets/textures/hub.jpg";
-import CliTex from "../assets/textures/cli.jpg";
-import SitesTex from "../assets/textures/sites.jpg";
-import LearningsTex from "../assets/textures/learnings.jpg";
-import ShopTex from "../assets/textures/shop.jpg";
-import BbfTex from "../assets/textures/bbf.jpg";
-import SprintTex from "../assets/textures/sprint.jpg";
 import { brand } from "./projects/ui";
+import { pattern } from "./projects/pattern";
 
 // Case studies of past work. That code is closed source, so the snippets are
 // rewritten and simplified for this page, never copied from the real repos.
@@ -82,7 +71,6 @@ export const CASES = [
   {
     id: "sprint",
     glow: ["#9b540e", "#ff6a2b", "#f2b8c6"],
-    tex: SprintTex,
     props: { start: 3 },
     look: { w: 560, zoom: 0.7 },
     copy: sprintCopy,
@@ -100,7 +88,6 @@ export const CASES = [
   {
     id: "builder",
     glow: ["#3e473d", "#5f8f4e", "#c9d8a8"],
-    tex: BuilderTex,
     props: { slip: true },
     look: { w: 560, zoom: 0.7 },
     copy: builderCopy,
@@ -114,7 +101,6 @@ export const CASES = [
   {
     id: "learnings",
     glow: ["#7ccbdc", "#93c2e4", "#f3d3b5"],
-    tex: LearningsTex,
     props: { start: 3 },
     look: { w: 560, zoom: 0.72 },
     copy: learningsCopy,
@@ -132,7 +118,6 @@ export const CASES = [
   {
     id: "procurement",
     glow: ["#959da8", "#8b6cd9", "#f0a3c0"],
-    tex: ProcurementTex,
     props: {},
     look: { w: 700, zoom: 0.7, pad: 16 },
     copy: procurementCopy,
@@ -146,7 +131,6 @@ export const CASES = [
   {
     id: "hub",
     glow: ["#506158", "#a868e8", "#5ab0ff"],
-    tex: HubTex,
     props: {},
     look: { w: 640, zoom: 0.85 },
     copy: hubCopy,
@@ -160,7 +144,6 @@ export const CASES = [
   {
     id: "cli",
     glow: ["#6a6845", "#03aa4b", "#9be3b5"],
-    tex: CliTex,
     props: {},
     look: { w: 560, zoom: 0.62 },
     copy: cliCopy,
@@ -178,7 +161,6 @@ export const CASES = [
   {
     id: "mq",
     glow: ["#7b818c", "#7fb7d9", "#5d7c99"],
-    tex: MqTex,
     props: {},
     look: { w: 640, zoom: 0.85 },
     copy: mqCopy,
@@ -196,7 +178,6 @@ export const CASES = [
   {
     id: "shop",
     glow: ["#ac7156", "#d6453d", "#f5a07a"],
-    tex: ShopTex,
     copy: shopCopy,
     tags: ["back", "front"],
     co: "pep",
@@ -212,7 +193,6 @@ export const CASES = [
   {
     id: "sites",
     glow: ["#869b90", "#4cc27c", "#c3e6cf"],
-    tex: SitesTex,
     copy: sitesCopy,
     tags: ["front"],
     co: "pep",
@@ -228,7 +208,6 @@ export const CASES = [
   {
     id: "autopractik",
     glow: ["#874926", "#297ffa", "#8fd0ff"],
-    tex: AutopractikTex,
     props: {},
     look: { w: 390, zoom: 0.72 },
     copy: autopractikCopy,
@@ -247,7 +226,6 @@ export const CASES = [
   {
     id: "sitges",
     glow: ["#936c51", "#f0a35e", "#f6c7d0"],
-    tex: SitgesTex,
     copy: sitgesCopy,
     tags: ["front"],
     co: "side",
@@ -264,7 +242,6 @@ export const CASES = [
   {
     id: "bbf",
     glow: ["#58360a", "#e0a21b", "#f4d58d"],
-    tex: BbfTex,
     copy: bbfCopy,
     tags: ["front"],
     co: "side",
@@ -282,15 +259,18 @@ export const CASES = [
 
 const label = (o, lang) => o[lang] || o.en;
 
-// a case's glow of colours: behind its card's preview, and alone as the
-// band across the top of its page
-// ponytail: a texture, when a case has one, replaces the gradients; the base
-// colour stays behind it while it loads
-const glow = ([base, a, b], tex) => ({
-  background: tex
-    ? `url(${tex}) center / cover no-repeat, ${base}`
-    : `radial-gradient(60% 70% at 18% 22%, ${a}, transparent 72%), radial-gradient(55% 65% at 85% 85%, ${b}, transparent 70%), ${base}`,
-});
+// a case's art, drawn from its id and colours: behind its preview, and alone
+// as the band across the top of its page. Its pixels stay crisp when scaled
+// up (image-rendering: pixelated where it’s used); the base colour shows while
+// it paints or where it can't
+const glow = (c) => {
+  const art = pattern(c.id, c.glow);
+  return {
+    background: art
+      ? `${art} center / cover no-repeat, ${c.glow[0]}`
+      : c.glow[0],
+  };
+};
 
 // a case's preview on the cover: its mock, screenshot or phones floating
 // on its glow
@@ -303,18 +283,16 @@ const Art = ({ c, wide }) => {
     const el = frame.current;
     if (!c.look || !el || !window.ResizeObserver) return;
     const ro = new ResizeObserver(() =>
-      setFit(
-        Math.min(c.look.zoom, (el.clientWidth * 0.86) / c.look.w),
-      ),
+      setFit(Math.min(c.look.zoom, (el.clientWidth * 0.86) / c.look.w)),
     );
     ro.observe(el);
     return () => ro.disconnect();
   }, [c.look]);
   return (
     <div
-      style={glow(c.glow, c.tex)}
+      style={glow(c)}
       ref={frame}
-      className={`art relative flex items-center justify-center overflow-hidden rounded-[20px] ring-p-fg/80 ring-offset-2 ring-offset-[#f4f2ee] [container-type:size] group-has-[:focus-visible]:ring-2 ${wide ? "aspect-[16/10]" : "aspect-[4/5]"}`}
+      className={`relative flex items-center justify-center overflow-hidden rounded-[20px] ring-p-fg/80 ring-offset-2 ring-offset-[#f4f2ee] [container-type:size] [image-rendering:pixelated] group-has-[:focus-visible]:ring-2 ${wide ? "aspect-[16/10]" : "aspect-[4/5]"}`}
     >
       <div className="flex max-w-[86%] justify-center transition duration-700 [transition-timing-function:var(--ease-out)] group-hover:scale-[1.035]">
         {c.phones ? (
@@ -359,48 +337,85 @@ const Art = ({ c, wide }) => {
   );
 };
 
-const VIEW = { en: "View", es: "Ver", ca: "Veure" };
+// the cover's table: its heading and columns
+const HEAD = {
+  en: "Ten years of work, newest first",
+  es: "Diez años de trabajo, lo más reciente primero",
+  ca: "Deu anys de feina, el més recent primer",
+};
+const COLS = {
+  years: { en: "Years", es: "Años", ca: "Anys" },
+  project: { en: "Project", es: "Proyecto", ca: "Projecte" },
+  made: { en: "Made at", es: "Hecho en", ca: "Fet a" },
+  stack: { en: "Built with", es: "Hecho con", ca: "Fet amb" },
+};
+const SIDE = { en: "Side project", es: "Personal", ca: "Personal" };
 
-// a case on the cover, the way a portfolio shows one: a light title with a
-// one-line pitch under it, the case's mock, screenshot or phones floating
-// on a soft glow of colours, and under it what and when, and "View"
-const Card = ({ c, lang, wide, onOpen }) => {
-  const copy = c.copy[lang] || c.copy.en;
-  // the pitch's first sentence is the line beside the title
-  const line = copy.pitch.split(/(?<=[.!?])\s/)[0];
+// "p≡p · Django · 2019–22" is company, stack, years; a side project's sub
+// has no company
+const facts = (c, lang) => {
+  const parts = c.sub.split(" · ");
+  const years = parts.pop();
+  const stack = parts.pop();
+  return { years, stack, co: c.side ? label(SIDE, lang) : parts[0] };
+};
+
+// one project as a row of the index, like a CV's table of work: years,
+// name, where and with what. The rows not hovered fade back
+const Row = ({ c, n, lang, dim, onOpen, onHot }) => {
+  const f = facts(c, lang);
   return (
-    <div className="card group relative">
-      <div className="mb-4 px-0.5">
-        {/* the title's click area covers the whole card; a card can't be one
-            button since the mocks inside have buttons of their own */}
-        <button
-          type="button"
-          onClick={onOpen}
-          style={{ "--d": "250ms" }}
-          className="rise block text-left text-[26px] font-light leading-[1.05] tracking-tight text-p-fg outline-none after:absolute after:inset-0 after:z-10 sm:text-[30px]"
-        >
+    <button
+      type="button"
+      onClick={onOpen}
+      onMouseEnter={onHot}
+      onFocus={onHot}
+      className={`group grid w-full grid-cols-[4.5rem_1fr_1.5rem] items-center gap-x-3 border-b border-p-fg/10 py-2.5 text-left outline-none transition-opacity duration-300 focus-visible:bg-white/60 md:h-11 md:grid-cols-[2rem_5.5rem_1fr_8rem_9rem_1.5rem] md:py-0 ${dim ? "opacity-40" : ""}`}
+    >
+      <span className="hidden font-mono text-[11px] text-p-muted md:block">
+        {String(n).padStart(2, "0")}
+      </span>
+      <span className="font-mono text-[12px] text-p-body">{f.years}</span>
+      <span className="min-w-0">
+        <span className="block truncate text-[19px] font-light tracking-tight text-p-fg">
           {label(c.title, lang)}
-        </button>
-        <p
-          style={{ "--d": "310ms" }}
-          className="rise mt-1.5 line-clamp-2 max-w-[520px] text-[13px] leading-snug text-p-muted"
-        >
-          {line}
-        </p>
-      </div>
-      <Art c={c} wide={wide} />
-      <div
-        style={{ "--d": "370ms" }}
-        className="rise mt-3 flex justify-between gap-4 px-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-p-fg"
-      >
-        <span>{brand(c.sub)}</span>
-        <span className="flex-none">
-          {label(VIEW, lang)}{" "}
-          <span className="inline-block transition-transform duration-300 [transition-timing-function:var(--ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-            ↗
-          </span>
         </span>
-      </div>
+        {/* on a phone the where and with what go under the name */}
+        <span className="block text-[11px] text-p-muted md:hidden">
+          {brand(`${f.co} · ${f.stack}`)}
+        </span>
+      </span>
+      <span className="hidden items-center gap-2 text-[12px] text-p-body md:flex">
+        <span
+          className="size-[7px] flex-none rounded-full"
+          style={{ background: ACCENT[c.co] }}
+        />
+        {brand(f.co)}
+      </span>
+      <span className="hidden text-[12px] text-p-muted md:block">
+        {f.stack}
+      </span>
+      <span className="text-p-fg opacity-0 transition duration-300 [transition-timing-function:var(--ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-visible:opacity-100">
+        ↗
+      </span>
+    </button>
+  );
+};
+
+// the hovered project's live mock, following the pointer beside its row,
+// with the pitch's first sentence under it
+const Peek = ({ c, at, lang }) => {
+  const copy = c.copy[lang] || c.copy.en;
+  return (
+    <div
+      aria-hidden="true"
+      style={{ transform: `translate3d(${at.x}px, ${at.y}px, 0)` }}
+      className="pointer-events-none absolute left-0 top-0 z-[5] hidden w-[340px] rounded-[24px] bg-white p-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.25)] transition-transform duration-200 ease-out md:block"
+    >
+      <Art key={c.id} c={c} wide />
+      <p className="mx-2 mb-1.5 mt-2 line-clamp-2 text-[12px] leading-snug text-p-body">
+        {copy.pitch.split(/(?<=[.!?])\s/)[0]}
+      </p>
     </div>
   );
 };
@@ -426,28 +441,28 @@ const Projects = ({ win, tab }) => {
     else if (CASES.some((c) => c.id === tab)) setId(tab);
   }, [tab]);
   const open = CASES.find((c) => c.id === id);
-  // cover cards build in (index.css .card) the first time they scroll into
-  // view; keyed on the filter, so changing it plays them again
-  const cover = useRef(null);
-  useEffect(() => {
-    const root = cover.current;
-    if (!root) return;
-    const cards = root.querySelectorAll(".card:not(.in)");
-    // jsdom has no IntersectionObserver
-    if (!window.IntersectionObserver)
-      return cards.forEach((el) => el.classList.add("in"));
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (!e.isIntersecting) return;
-          e.target.classList.add("in");
-          io.unobserve(e.target);
-        }),
-      { root, rootMargin: "0px 0px -6% 0px" },
-    );
-    cards.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [filter, id]);
+  // the project under the pointer (or keyboard focus) and where its
+  // preview sits, kept inside the table
+  const [hot, setHot] = useState(null);
+  const [spot, setSpot] = useState({ x: 0, y: 0 });
+  const table = useRef(null);
+  const row = useRef(null);
+  // the preview follows the pointer across, but sits under the hot row (over
+  // it near the bottom) so the row itself is never hidden, and
+  // never over the heading
+  // ponytail: 280 is the preview's height at 340 wide, measure it if it changes
+  const place = (x) => {
+    const r = row.current;
+    if (!r) return;
+    const below = r.offsetTop + r.offsetHeight + 8;
+    setSpot({
+      x: Math.min(Math.max(0, x - 170), table.current.clientWidth - 340),
+      y:
+        below + 280 > table.current.clientHeight && r.offsetTop >= 288
+          ? r.offsetTop - 288
+          : below,
+    });
+  };
   const at = CASES.indexOf(open);
   const next = open && CASES[(at + 1) % CASES.length];
   const prev = open && CASES[(at - 1 + CASES.length) % CASES.length];
@@ -466,29 +481,60 @@ const Projects = ({ win, tab }) => {
       }
     >
       {!open ? (
-        <div
-          ref={cover}
-          className="proj min-h-0 flex-1 overflow-y-auto bg-[#f4f2ee] px-5 pt-4 text-p-fg sm:px-8"
-        >
-          {/* pairs of a narrow and a wide card, swapping sides each row, the
-              second of each pair set lower */}
-          <div className="mx-auto grid max-w-[1200px] gap-x-10 gap-y-14 pb-6 pt-4 md:grid-cols-12">
-            {shown.map((c, i) => {
-              const wide = (i % 2 === 1) === (Math.floor(i / 2) % 2 === 0);
-              return (
-                <div
-                  key={filter + c.id}
-                  className={`min-w-0 ${wide ? "md:col-span-7" : "md:col-span-5"} ${i % 2 ? "md:mt-28" : ""}`}
-                >
-                  <Card
-                    c={c}
-                    lang={lang}
-                    wide={wide}
-                    onOpen={() => setId(c.id)}
-                  />
-                </div>
-              );
-            })}
+        <div className="proj min-h-0 flex-1 overflow-y-auto bg-[#f4f2ee] px-5 pt-4 text-p-fg sm:px-8">
+          <div className="mx-auto max-w-[1000px] pb-6 pt-4">
+            <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h2 className="text-[28px] font-light leading-tight tracking-tight sm:text-[34px]">
+                {label(HEAD, lang)}
+              </h2>
+              <span className="font-mono text-[11px] text-p-muted">
+                {shown.length} · 2016–2026
+              </span>
+            </div>
+            <div
+              ref={table}
+              className="relative"
+              onMouseMove={(e) => {
+                const r = table.current.getBoundingClientRect();
+                place(e.clientX - r.left);
+              }}
+              onMouseLeave={() => setHot(null)}
+              onBlur={(e) =>
+                !e.currentTarget.contains(e.relatedTarget) && setHot(null)
+              }
+            >
+              <div className="hidden grid-cols-[2rem_5.5rem_1fr_8rem_9rem_1.5rem] gap-x-3 border-b border-p-fg pb-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-p-muted md:grid">
+                <span>№</span>
+                <span>{label(COLS.years, lang)}</span>
+                <span>{label(COLS.project, lang)}</span>
+                <span>{label(COLS.made, lang)}</span>
+                <span>{label(COLS.stack, lang)}</span>
+              </div>
+              {shown.map((c, i) => (
+                <Row
+                  key={c.id}
+                  c={c}
+                  n={i + 1}
+                  lang={lang}
+                  dim={hot && hot !== c.id}
+                  onOpen={() => setId(c.id)}
+                  onHot={(e) => {
+                    setHot(c.id);
+                    row.current = e.currentTarget;
+                    // keyboard focus has no pointer: sit mid-row
+                    if (!e.currentTarget.matches(":hover"))
+                      place(e.currentTarget.clientWidth * 0.5);
+                  }}
+                />
+              ))}
+              {hot && (
+                <Peek
+                  c={CASES.find((c) => c.id === hot)}
+                  at={spot}
+                  lang={lang}
+                />
+              )}
+            </div>
           </div>
           {/* floating filters, like the wall's own menu */}
           <div className="sticky bottom-4 z-10 mx-auto mb-4 mt-2 flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-xl bg-white p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.18)] sm:flex-nowrap">
@@ -527,8 +573,8 @@ const Projects = ({ win, tab }) => {
               isn't stretched */}
           <div className="relative h-[180px] overflow-hidden sm:h-[320px]">
             <div
-              style={glow(open.glow, open.tex)}
-              className="absolute inset-x-0 top-1/2 aspect-[16/10] -translate-y-1/2"
+              style={glow(open)}
+              className="absolute inset-x-0 top-1/2 aspect-[16/10] -translate-y-1/2 [image-rendering:pixelated]"
             />
           </div>
           <div className="relative mx-auto -mt-20 max-w-[880px] rounded-t-[24px] bg-[#f4f2ee] sm:-mt-48">
