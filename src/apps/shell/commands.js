@@ -9,7 +9,7 @@ export const HELP = [
   [
     "files",
     [
-      ["ls", "list David's files"],
+      ["ls", "list my files"],
       ["cat <file>", "print one, e.g. cat Agents.md"],
       ["open <file|app>", "open CV.pdf, spotify, claude…"],
     ],
@@ -17,16 +17,16 @@ export const HELP = [
   [
     "about",
     [
-      ["neofetch", "David at a glance"],
+      ["neofetch", "me at a glance"],
       ["git log", "career history"],
-      ["claude", "ask an agent about David"],
+      ["claude", "ask an agent about me"],
     ],
   ],
   [
     "try it",
     [
       ["sudo say-hi", "say hello the fast way"],
-      ["npm install david", "add him to your project"],
+      ["npm install david", "add me to your project"],
       ["rm -rf /", "go on, it's not your machine"],
     ],
   ],
