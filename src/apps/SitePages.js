@@ -2,7 +2,7 @@ import React, { useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { JOB_CASES, JOB_LOGOS, JOB_STACKS, SKILLS } from "../data";
 import { CASES } from "./Projects";
-import Foam from "../assets/textures/foam.jpg";
+import { pattern } from "./projects/pattern";
 
 // The website shown inside the Browser app (and on phones). A spec sheet:
 // a dark band in the desktop's own dark, then a white sheet of numbered
@@ -21,18 +21,22 @@ const Mono = ({ className = "", children }) => (
   </span>
 );
 
-// the dark top of every page: "02 / Experience" over a big title
-// acoustic foam (Niek Doup / Unsplash) under a dark wash, so the band has
-// texture without hurting contrast; the wash fades a little towards the right
-const BAND_BG = {
-  backgroundColor: "#111318",
-  backgroundImage: `linear-gradient(100deg, rgba(17,19,24,0.82), rgba(17,19,24,0.55)), url(${Foam})`,
-  backgroundSize: "cover",
-  backgroundPosition: "center 40%",
+// the dark top of every page: "02 / Experience" over a big title, on the
+// same dithered art as the Projects window, in the site's lilac; each page
+// draws its own. A wash fading to the right keeps the title readable
+const bandBg = (page) => {
+  const art = pattern(`site-${page}`, ["#111318", ACCENT, "#ead7ea"]);
+  return {
+    backgroundColor: "#111318",
+    backgroundImage: `linear-gradient(100deg, rgba(17,19,24,0.85), rgba(17,19,24,0.5))${art ? `, ${art}` : ""}`,
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    imageRendering: "pixelated",
+  };
 };
 
-const Band = ({ eyebrow, title, children }) => (
-  <header style={BAND_BG} className="px-5 text-white sm:px-10">
+const Band = ({ page, eyebrow, title, children }) => (
+  <header style={bandBg(page)} className="px-5 text-white sm:px-10">
     <div className="reveal pb-11 pt-12 sm:pt-14">
       {eyebrow && <Mono className="text-xs text-[#8b8f98]">{eyebrow}</Mono>}
       <h1
@@ -141,6 +145,7 @@ const About = ({ onOpenProject }) => {
   return (
     <>
       <Band
+        page="about"
         title={
           // a self-closing tag; screen readers just get the name. Neopixel
           // has no < >, so both brackets are set in JetBrains Mono.
@@ -161,7 +166,9 @@ const About = ({ onOpenProject }) => {
           </span>
         }
       >
-        <dl className="mt-11 grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] border-t border-white/10">
+        {/* the facts on a solid strip to the band's edges and bottom, so the
+            dithered art behind the name never runs under small text */}
+        <dl className="-mx-5 -mb-11 mt-11 grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] border-t border-white/10 bg-[#111318] px-5 sm:-mx-10 sm:px-10">
           {facts.map(([k, v], i) => (
             <div
               key={k}
@@ -182,7 +189,7 @@ const About = ({ onOpenProject }) => {
                       style={{ background: ACCENT }}
                     />
                     <span
-                      className="relative h-full w-full rounded-full"
+                      className="relative size-full rounded-full"
                       style={{ background: ACCENT }}
                     />
                   </span>
@@ -194,7 +201,7 @@ const About = ({ onOpenProject }) => {
         </dl>
       </Band>
       <Section label={`01 / ${t("desktop.pages.about")}`}>
-        <div className="max-w-[640px]">
+        <div className="max-w-screen-sm">
           {paragraphs.map((p, i) => (
             <p
               key={i}
@@ -243,12 +250,18 @@ const CaseLinks = ({ ids, onOpenProject }) => {
 const Experience = ({ onOpenProject }) => {
   const { t } = useTranslation();
   const jobs = t("experienceExperiences", { returnObjects: true })
-    .map((job, i) => ({ ...job, stack: JOB_STACKS[i], cases: JOB_CASES[i], logo: JOB_LOGOS[i] }))
+    .map((job, i) => ({
+      ...job,
+      stack: JOB_STACKS[i],
+      cases: JOB_CASES[i],
+      logo: JOB_LOGOS[i],
+    }))
     .reverse(); // newest first
   const cols = ["flex-[1_1_130px]", "flex-[4_1_420px]", "flex-[1.4_1_150px]"];
   return (
     <>
       <Band
+        page="experience"
         eyebrow={`02 / ${t("desktop.pages.experience")}`}
         title={t("experienceTitle")}
       />
@@ -307,6 +320,7 @@ const Skills = () => {
   return (
     <>
       <Band
+        page="skills"
         eyebrow={`03 / ${t("desktop.pages.skills")}`}
         title={t("skillsTitle")}
       />
@@ -356,6 +370,7 @@ const Contact = ({ onOpenCv, onOpenMail }) => {
   return (
     <>
       <Band
+        page="contact"
         eyebrow={`04 / ${t("desktop.pages.contact")}`}
         title={t("contactTitle")}
       >
