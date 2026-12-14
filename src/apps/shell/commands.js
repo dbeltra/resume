@@ -190,7 +190,7 @@ export const parse = (raw) => {
         ? text(
             "DAVID(1)                 User Commands                 DAVID(1)",
             "NAME",
-            "    david - full stack developer, Barcelona",
+            "    david - product engineer, Barcelona",
             "SYNOPSIS",
             "    sudo say-hi [--loud] [--with-emoji]",
             "DESCRIPTION",

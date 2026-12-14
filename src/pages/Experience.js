@@ -7,7 +7,7 @@ import AncoraImg from "../assets/images/ancora.png";
 import O11hImg from "../assets/images/011h.png";
 
 const Code = `{
-  title: "Full Stack developer",
+  title: "Product Engineer",
   company: "011h",
   dates: "2025 - Present",
   responsibilities: [

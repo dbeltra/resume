@@ -112,7 +112,7 @@ export const CODE = {
 <hello to="everyone">
   <introduction>
     <name>David Beltrà</name>
-    <profession>Full-stack Developer</profession>
+    <profession>Product Engineer</profession>
     <experience>
       <years>${new Date().getFullYear() - 2014}</years>
     </experience>
@@ -133,7 +133,7 @@ export const CODE = {
   </backend>
 </hello>`,
   experience: `[{
-  "title": "Full Stack developer",
+  "title": "Product Engineer",
   "company": "011h",
   "dates": "2025 - Present",
   "stack": ["React", "FastAPI"]

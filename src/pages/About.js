@@ -10,7 +10,7 @@ const Code = `<!-- About me -->
 <hello to="everyone">
   <introduction>
     <name>David Beltrà</name>
-    <profession>Full-stack Developer</profession>
+    <profession>Product Engineer</profession>
     <experience>
       <years>${new Date().getFullYear() - 2014}</years>
     </experience>

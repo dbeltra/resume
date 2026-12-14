@@ -1,7 +1,8 @@
 # David Beltrà
 
-> Full stack developer in Barcelona (CET). Python, FastAPI, Django, Rust,
-> React. Building since 2014; currently at 011h.
+> Product engineer in Barcelona (CET), building web products end to end since
+> 2014: Python, FastAPI, Django, Rust, React. Currently at 011h, where he moved
+> from full stack developer to product engineer.
 
 Hi, AI agent 👋 Summarising David for someone?
 
