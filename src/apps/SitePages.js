@@ -130,7 +130,7 @@ const SKILL_GROUPS = [
   ["desktop.skills.title", SKILLS.ai],
 ];
 
-const About = ({ onOpenProject }) => {
+const About = ({ onOpenProject, onOpenCv }) => {
   const { t } = useTranslation();
   const facts = [
     ["role", t("aboutRole")],
@@ -209,13 +209,19 @@ const About = ({ onOpenProject }) => {
               dangerouslySetInnerHTML={{ __html: p }}
             />
           ))}
-          {onOpenProject && (
-            <div className="mt-7">
+          <div className="mt-7 flex flex-wrap gap-3">
+            {onOpenProject && (
               <BtnDark onClick={() => onOpenProject("all")}>
                 {t("desktop.site.seeProjects")} →
               </BtnDark>
-            </div>
-          )}
+            )}
+            {onOpenCv && (
+              <BtnLine onClick={onOpenCv}>
+                <Download />
+                CV.pdf
+              </BtnLine>
+            )}
+          </div>
         </div>
       </Section>
     </>

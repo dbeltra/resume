@@ -23,7 +23,13 @@ const PhoneHome = ({ onOpen, onGo, page, hasPhotos }) => {
   const { t, i18n } = useTranslation();
 
   const grid = [
-    { label: "CV", app: "pdf", act: () => onOpen("pdf") },
+    // the CV is a tap away from About (Contact's CV.pdf link)
+    {
+      label: t("aboutTitle"),
+      emoji: "👨🏻‍💻",
+      tile: "bg-[linear-gradient(155deg,#9dbcf0,#7094db_55%,#3f5fa8)]", // the site's blue (secondary)
+      act: () => onGo("about"),
+    },
     { label: "Spotify", app: "spotify", act: () => onOpen("spotify") },
     { label: "Claude", app: "claude", act: () => onOpen("claude") },
     ...(hasPhotos
@@ -31,7 +37,7 @@ const PhoneHome = ({ onOpen, onGo, page, hasPhotos }) => {
           {
             label: t("desktop.apps.photos"),
             icon: PhotosIcon,
-            tile: "bg-white",
+            tile: "bg-[linear-gradient(180deg,#f1f2f5,#c3c8d1)]", // a soft top-down grey, unlike the diagonal ones
             act: () => onOpen("photos"),
           },
         ]
@@ -39,7 +45,7 @@ const PhoneHome = ({ onOpen, onGo, page, hasPhotos }) => {
     {
       label: t("desktop.apps.shelf"),
       icon: BooksIcon,
-      tile: "bg-white",
+      tile: "bg-[linear-gradient(155deg,#f6d79a,#e0a25a_55%,#b06a33)]", // warm, like a reading lamp
       act: () => onOpen("shelf"),
     },
     {
@@ -56,7 +62,7 @@ const PhoneHome = ({ onOpen, onGo, page, hasPhotos }) => {
     {
       label: "resume-src",
       icon: FolderIcon,
-      tile: "bg-white",
+      tile: "bg-[linear-gradient(180deg,#f1f2f5,#c3c8d1)]", // same soft grey as Photos
       act: () => onOpen("code", "about"),
     },
     {
@@ -142,6 +148,7 @@ const PhoneHome = ({ onOpen, onGo, page, hasPhotos }) => {
               <AppTile
                 app={g.app}
                 icon={g.icon}
+                emoji={g.emoji}
                 tile={g.tile}
                 img={g.img}
                 size={TILE}

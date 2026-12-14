@@ -33,13 +33,26 @@ export const APPS = {
 };
 
 // size: tailwind classes for the tile box, e.g. "h-12 w-12 rounded-[11px]"
-const AppTile = ({ app, size, tile = "", icon, img = "h-[70%] w-[70%]" }) => {
+const AppTile = ({
+  app,
+  size,
+  tile = "",
+  icon,
+  emoji,
+  img = "h-[70%] w-[70%]",
+}) => {
   const a = APPS[app] || { icon, tile, img };
   return (
     <span
       className={`flex flex-none items-center justify-center overflow-hidden shadow-[0_2px_6px_rgba(0,0,0,0.25),inset_0_0_0_0.5px_rgba(0,0,0,0.12)] ${size} ${a.tile}`}
     >
-      <img src={a.icon} alt="" className={`object-contain ${a.img}`} />
+      {emoji ? (
+        <span aria-hidden="true" className="text-[34px] leading-none">
+          {emoji}
+        </span>
+      ) : (
+        <img src={a.icon} alt="" className={`object-contain ${a.img}`} />
+      )}
     </span>
   );
 };
