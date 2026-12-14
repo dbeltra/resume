@@ -311,7 +311,7 @@ const resources = {
           specs: [
             {
               k: "Chip",
-              v: "Coffee-powered, {{years}} cores (one per year)",
+              v: "Curiosity-powered, {{years}} cores (one per year)",
             },
             {
               k: "Memory",
@@ -776,7 +776,7 @@ const resources = {
           specs: [
             {
               k: "Chip",
-              v: "Funciona con café, {{years}} núcleos (uno por año)",
+              v: "Funciona con curiosidad, {{years}} núcleos (uno por año)",
             },
             {
               k: "Memoria",
@@ -1242,7 +1242,7 @@ const resources = {
           specs: [
             {
               k: "Xip",
-              v: "Funciona amb cafè, {{years}} nuclis (un per any)",
+              v: "Funciona amb curiositat, {{years}} nuclis (un per any)",
             },
             {
               k: "Memòria",

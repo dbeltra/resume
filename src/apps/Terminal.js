@@ -64,7 +64,7 @@ const FETCH = [
   ["Languages", "Python, JavaScript, Rust"],
   ["Frameworks", "React, FastAPI, Django"],
   ["Editor", "VS Code, Claude Code"],
-  ["Packages", "coffee, curiosity, git"],
+  ["Packages", "curiosity, git, headphones"],
   ["Contact", "dbeltra@gmail.com"],
 ];
 const Neofetch = () => (

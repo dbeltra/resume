@@ -94,7 +94,7 @@ const APPS = {
 };
 
 export const NPM_STEPS = [
-  "resolving dependencies: coffee@^4.0.0, curiosity@latest",
+  "resolving dependencies: headphones@^4.0.0, curiosity@latest",
   `fetching ${new Date().getFullYear() - 2014} years of experience`,
   "linking python, rust, javascript",
   "building react@18 frontend",
@@ -103,7 +103,6 @@ export const NPM_STEPS = [
 ];
 
 export const RM_LINES = [
-  "removed '/usr/bin/coffee'",
   "removed '/System/Library/Fonts/ComicSans.ttf'",
   "removed '/home/david/node_modules' (4.2 GB)",
   "removed '/home/david/.secret_side_projects'",
@@ -176,7 +175,7 @@ export const parse = (raw) => {
       return text(new Date().toString());
     case "uptime":
       return text(
-        `up ${YEARS} years (since 2014), 1 user, load average: coffee, coffee, coffee`,
+        `up ${YEARS} years (since 2014), 1 user, load average: music, music, music`,
       );
     case "neofetch":
     case "fastfetch":
@@ -193,7 +192,7 @@ export const parse = (raw) => {
             "NAME",
             "    david - full stack developer, Barcelona",
             "SYNOPSIS",
-            "    sudo say-hi [--loud] [--with-coffee]",
+            "    sudo say-hi [--loud] [--with-emoji]",
             "DESCRIPTION",
             "    Builds React frontends and Python/Rust backends. Ships",
             "    small diffs, reads the MR before approving it.",
@@ -292,7 +291,7 @@ const ARGS = {
   git: ["log"],
   npm: ["install david"],
   sudo: ["say-hi"],
-  make: ["coffee"],
+  make: ["sense"],
   ping: ["david"],
 };
 export const complete = (raw) => {
