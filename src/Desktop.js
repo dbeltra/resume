@@ -26,8 +26,7 @@ import Notifications from "./desktop/Notifications";
 import Spotlight from "./desktop/Spotlight";
 import NowPlaying from "./desktop/NowPlaying";
 import TrashDialog from "./desktop/TrashDialog";
-import SantaHat from "./desktop/SantaHat";
-import { isChristmas } from "./season";
+import { isChristmas, isSpooky } from "./season";
 import Alert from "./desktop/Alert";
 import { useIconDrag } from "./desktop/useIconDrag";
 import ContextMenu from "./desktop/ContextMenu";
@@ -439,7 +438,8 @@ const Desktop = ({ phone }) => {
     {
       id: "about",
       label: "about-me.html",
-      emoji: "👨🏻‍💻",
+      // seasonal costumes keep the laptop: see the cropped 👨🏻‍💻 below
+      emoji: isChristmas() ? "🎅🏻" : isSpooky() ? "🧛🏻‍♂️" : "👨🏻‍💻",
       act: () => go("about"),
     },
     {
@@ -619,8 +619,11 @@ const Desktop = ({ phone }) => {
                   className="pointer-events-none relative flex h-10 w-10 items-center justify-center text-[40px] leading-none drop-shadow-[0_4px_8px_rgba(40,20,60,0.3)]"
                 >
                   {f.emoji}
-                  {f.id === "about" && isChristmas() && (
-                    <SantaHat className="-top-[7px] left-[7px] w-[26px] -rotate-[10deg]" />
+                  {f.id === "about" && (isSpooky() || isChristmas()) && (
+                    // the laptop is 👨🏻‍💻's own, cropped, so it matches on every system
+                    <span className="absolute inset-0 flex items-center justify-center [clip-path:inset(52%_17%_0_17%)]">
+                      👨🏻‍💻
+                    </span>
                   )}
                 </span>
               ) : (

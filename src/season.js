@@ -7,3 +7,8 @@ export const today = () => {
 // Christmas in Catalonia runs to Reis
 export const isChristmas = (d = today()) =>
   d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
+
+// Halloween through Castanyada and Tots Sants (Nov 1)
+export const isSpooky = (d = today()) =>
+  (d.getMonth() === 9 && d.getDate() >= 24) ||
+  (d.getMonth() === 10 && d.getDate() === 1);
