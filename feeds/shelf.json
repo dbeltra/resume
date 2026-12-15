@@ -1,12 +1,149 @@
 {
- "updated": "2026-11-21T09:22:58.007Z",
+ "updated": "2026-12-15T06:53:13.177Z",
  "items": [
+  {
+   "kind": "film",
+   "title": "Feels Like Home",
+   "year": 2025,
+   "rating": 4,
+   "at": "2026-12-13",
+   "url": "https://letterboxd.com/dbeltra/film/feels-like-home-2025/",
+   "about": "What It Feels Like for a Girl is a British coming of age television series that is adapted by Paris Lees from her memoir of the same name. The series premiered on 3 June 2025 on BBC Three. It received five nominations at the 2026 TV BAFTAs, including Best Limited Drama, Leading Actor for Ellis Howard and Best Writer, Drama for Paris Lees.",
+   "src": "feeds/shelf/00.jpg"
+  },
+  {
+   "kind": "book",
+   "title": "The Butcher's Masquerade",
+   "by": "Matt Dinniman",
+   "year": 2022,
+   "reading": true,
+   "at": "2026-12-13",
+   "about": "A lush jungle teeming with danger. Savage dinosaurs seeking blood. A fallen princess intent on vengeance. A mysterious, end-of-floor celebration for the top crawlers, dubbed “The Butcher's Masquerade.” The sixth floor. The Hunting Grounds. As the remaining crawlers battle for their lives, a new, terrible threat looms. Outside tourists are finally allowed to enter the game, and they are here and ready to hunt.",
+   "pages": 707,
+   "url": "https://hardcover.app/books/the-butchers-masquerade",
+   "src": "feeds/shelf/01.jpeg"
+  },
+  {
+   "kind": "book",
+   "title": "The Gate of the Feral Gods",
+   "by": "Matt Dinniman",
+   "year": 2021,
+   "rating": 4.5,
+   "reading": false,
+   "at": "2026-12-13",
+   "about": "New Achievement! Total, Utter Failure. You failed a quest less than five minutes after you received it. Now that’s talent. A floating fortress occupied by warrior gnomes. A castle made of sand. A derelict submarine guarded by malfunctioning machines. A haunted crypt surrounded by lethal traps. It was supposed to be easy. One bubble. Four castles. Fifteen days. Capture each one, and the stairwell is unlocked.",
+   "pages": 589,
+   "url": "https://hardcover.app/books/the-gate-of-the-feral-gods",
+   "src": "feeds/shelf/02.jpg"
+  },
+  {
+   "kind": "book",
+   "title": "The Dungeon Anarchist's Cookbook",
+   "by": "Matt Dinniman",
+   "year": 2021,
+   "rating": 4.5,
+   "reading": false,
+   "at": "2026-12-13",
+   "about": "The top ten list is populated. The sponsorship program is open. The difficulty is ramping up. The first three floors were nothing compared to what Carl and Donut now face. The Iron Tangle. An impossibly-complicated subway system built out of the world's subterranean railway systems, all combined and then tied together into a knot. Up is down. Down is up. Close is far.",
+   "pages": 532,
+   "url": "https://hardcover.app/books/the-dungeon-anarchists-cookbook",
+   "src": "feeds/shelf/03.jpg"
+  },
+  {
+   "kind": "film",
+   "title": "Mag Mag",
+   "year": 2025,
+   "rating": 3.5,
+   "at": "2026-12-12",
+   "url": "https://letterboxd.com/dbeltra/film/mag-mag/",
+   "about": "The .44 Auto Mag pistol (AMP) is a large caliber semi-automatic pistol. It was designed between 1966 and 1971 by the Auto Mag Corporation to make a semi-automatic pistol chambered in .44 AMP. The pistol's reputation and looks have made it popular in cinema and novels. Several versions are listed as \"Curios and Relics\" by the ATF.",
+   "src": "feeds/shelf/04.jpg"
+  },
+  {
+   "kind": "show",
+   "title": "Blade Runner 2099",
+   "year": 2026,
+   "by": "S1 · E2",
+   "at": "2026-12-11",
+   "about": "Fifty years after the events of Blade Runner 2049, Los Angeles has been reborn, just not by humanity. Cora, a fugitive in a final bid to stop running, takes on one last identity: a Blade Runner. Forced to partner with Olwen, a Replicant days from dying, she hunts down a runaway hiding a truth that could collapse their fragile city.",
+   "genres": [
+    "fantasy",
+    "science-fiction"
+   ],
+   "url": "https://trakt.tv/shows/blade-runner-2099",
+   "src": "feeds/shelf/05.webp"
+  },
+  {
+   "kind": "show",
+   "title": "The Lord of the Rings: The Rings of Power",
+   "year": 2022,
+   "by": "S3 · E8",
+   "at": "2026-12-09",
+   "about": "Beginning in a time of relative peace, we follow an ensemble cast of characters as they confront the re-emergence of evil to Middle-earth. From the darkest depths of the Misty Mountains, to the majestic forests of Lindon, to the breathtaking island kingdom of Númenor, to the furthest reaches of the map, these kingdoms and characters will carve out legacies that live on long after they are gone.",
+   "genres": [
+    "fantasy",
+    "action",
+    "adventure"
+   ],
+   "url": "https://trakt.tv/shows/the-lord-of-the-rings-the-rings-of-power",
+   "src": "feeds/shelf/06.webp"
+  },
+  {
+   "kind": "film",
+   "title": "Moon Garden",
+   "year": 2022,
+   "rating": 2.5,
+   "at": "2026-12-07",
+   "url": "https://letterboxd.com/dbeltra/film/moon-garden/",
+   "about": "Moon Garden is a 2022 American dark fantasy horror film written and directed by Ryan Stevens Harris, and starring Haven Lee Harris in her feature film debut, Augie Duke, Brionne Davis, Maria Olsen, Timothy Lee DePriest, Philip E. Walker, and Morgana Ignis.",
+   "src": "feeds/shelf/07.jpg"
+  },
+  {
+   "kind": "film",
+   "title": "Disclosure Day",
+   "year": 2026,
+   "rating": 3.5,
+   "at": "2026-12-06",
+   "url": "https://letterboxd.com/dbeltra/film/disclosure-day/",
+   "about": "Disclosure Day is a 2026 American science fiction thriller film directed and produced by Steven Spielberg from a screenplay by David Koepp, based on a story by Spielberg. It stars an ensemble cast, including Emily Blunt, Josh O'Connor, Colin Firth, Eve Hewson, and Colman Domingo.",
+   "src": "feeds/shelf/08.jpg"
+  },
+  {
+   "kind": "film",
+   "title": "28 Years Later: The Bone Temple",
+   "year": 2026,
+   "rating": 4,
+   "at": "2026-12-04",
+   "url": "https://letterboxd.com/dbeltra/film/28-years-later-the-bone-temple/",
+   "about": "28 Years Later: The Bone Temple is a 2026 post-apocalyptic horror film directed by Nia DaCosta and written by Alex Garland. It is the direct sequel to 28 Years Later (2025) and the fourth instalment in the 28 Days Later film series. It stars Ralph Fiennes, Jack O'Connell, Alfie Williams, Erin Kellyman, and Chi Lewis-Parry.",
+   "src": "feeds/shelf/09.jpg"
+  },
+  {
+   "kind": "film",
+   "title": "Deadstream",
+   "year": 2022,
+   "rating": 3.5,
+   "at": "2026-11-28",
+   "url": "https://letterboxd.com/dbeltra/film/deadstream/",
+   "about": "Deadstream is a 2022 American supernatural horror comedy film directed, written, produced and edited by married filmmakers Vanessa and Joseph Winter in their feature directorial debut, with Joseph also starring and composing the film's music.",
+   "src": "feeds/shelf/10.jpg"
+  },
+  {
+   "kind": "film",
+   "title": "Flow",
+   "year": 2024,
+   "rating": 4,
+   "at": "2026-11-28",
+   "url": "https://letterboxd.com/dbeltra/film/flow-2024/",
+   "about": "Flow (Latvian: Straume) is a 2024 independent animated dystopian adventure film directed by Gints Zilbalodis, written and produced by Zilbalodis and Matīss Kaža. A Latvian, French, and Belgian co-production, it features no dialogue and follows a cat trying to survive along with other animals in a seemingly post-apocalyptic world as the water level dramatically rises.",
+   "src": "feeds/shelf/11.jpg"
+  },
   {
    "kind": "show",
    "title": "American Horror Story",
    "year": 2011,
-   "by": "S13 · E12",
-   "at": "2026-11-17",
+   "by": "S13 · E13",
+   "at": "2026-11-22",
    "about": "An anthology horror drama series centering on different characters and locations, including a house with a murderous past, an asylum, a witch coven, a freak show, a hotel, a farmhouse in Roanoke, a cult, the apocalypse and a summer camp.",
    "genres": [
     "drama",
@@ -14,7 +151,22 @@
     "fantasy"
    ],
    "url": "https://trakt.tv/shows/american-horror-story",
-   "src": "feeds/shelf/00.webp"
+   "src": "feeds/shelf/12.webp"
+  },
+  {
+   "kind": "show",
+   "title": "VisionQuest",
+   "year": 2026,
+   "by": "S1 · E1",
+   "at": "2026-11-22",
+   "about": "With a bounty on his head, Vision must confront his nature and resist Ultron's influence to survive.",
+   "genres": [
+    "fantasy",
+    "science-fiction",
+    "drama"
+   ],
+   "url": "https://trakt.tv/shows/visionquest",
+   "src": "feeds/shelf/13.webp"
   },
   {
    "kind": "film",
@@ -24,7 +176,7 @@
    "at": "2026-11-15",
    "url": "https://letterboxd.com/dbeltra/film/perfect-blue/",
    "about": "Perfect Blue (Japanese: パーフェクトブルー, Hepburn: Pāfekuto Burū) is a 1997 Japanese animated psychological thriller film directed by Satoshi Kon. It is loosely based on the novel Perfect Blue: Complete Metamorphosis (パーフェクトブルー：完全変態, Pāfekuto Burū: Kanzen Hentai) by Yoshikazu Takeuchi, with a screenplay by Sadayuki Murai.",
-   "src": "feeds/shelf/01.jpg"
+   "src": "feeds/shelf/14.jpg"
   },
   {
    "kind": "film",
@@ -34,7 +186,7 @@
    "at": "2026-11-14",
    "url": "https://letterboxd.com/dbeltra/film/28-years-later/",
    "about": "28 Years Later is a 2025 post-apocalyptic coming-of-age horror film produced and directed by Danny Boyle, and written by Alex Garland. The third instalment in the 28 Days Later film series, it stars Jodie Comer, Aaron Taylor-Johnson, Jack O'Connell, Alfie Williams, and Ralph Fiennes.",
-   "src": "feeds/shelf/02.jpg"
+   "src": "feeds/shelf/15.jpg"
   },
   {
    "kind": "show",
@@ -49,7 +201,7 @@
     "drama"
    ],
    "url": "https://trakt.tv/shows/severance",
-   "src": "feeds/shelf/03.webp"
+   "src": "feeds/shelf/16.webp"
   },
   {
    "kind": "film",
@@ -59,7 +211,7 @@
    "at": "2026-11-13",
    "url": "https://letterboxd.com/dbeltra/film/resident-evil-2026/",
    "about": "Resident Evil is a 2026 horror film directed by Zach Cregger and written by Cregger and Shay Hatten. It is the eighth live-action film in the Resident Evil film series, based on the video game series by Capcom. Austin Abrams stars as Bryan Hodukavich, a medical courier who must fight through an outbreak of infected monsters in Raccoon City. Zach Cherry, Kali Reis, and Paul Walter Hauser feature in supporting roles.",
-   "src": "feeds/shelf/04.jpg"
+   "src": "feeds/shelf/17.jpg"
   },
   {
    "kind": "show",
@@ -74,129 +226,7 @@
     "drama"
    ],
    "url": "https://trakt.tv/shows/carrie",
-   "src": "feeds/shelf/05.webp"
-  },
-  {
-   "kind": "film",
-   "title": "Humanist Vampire Seeking Consenting Suicidal Person",
-   "year": 2023,
-   "rating": 3.5,
-   "at": "2026-11-08",
-   "url": "https://letterboxd.com/dbeltra/film/humanist-vampire-seeking-consenting-suicidal-person/",
-   "about": "Humanist Vampire Seeking Consenting Suicidal Person (French: Vampire humaniste cherche suicidaire consentant), also released as Humanist Vampire Too Sensitive to Kill, is a 2023 French-language Canadian vampire comedy drama film co-written and directed by Ariane Louis-Seize. It stars Sara Montpetit as Sasha, a teenage vampire who befriends Paul (Félix-Antoine Bénard), a boy with suicidal tendencies.",
-   "src": "feeds/shelf/06.jpg"
-  },
-  {
-   "kind": "show",
-   "title": "President Curtis",
-   "year": 2026,
-   "by": "S1 · E3",
-   "at": "2026-11-01",
-   "about": "Follow the Commander-in-Chief and his eccentric staff as they tackle the kind of crises that Rick Sanchez could never be bothered with - from interdimensional diplomacy to paranormal investigations and unexplained phenomena.",
-   "genres": [
-    "animation",
-    "comedy",
-    "fantasy"
-   ],
-   "url": "https://trakt.tv/shows/president-curtis",
-   "src": "feeds/shelf/07.webp"
-  },
-  {
-   "kind": "show",
-   "title": "Ricky Gervais Alley Cats",
-   "year": 2026,
-   "by": "S1 · E4",
-   "at": "2026-11-01",
-   "about": "Outrageous misadventures run wild as feral cats cause chaos on the streets in this no-holds-barred animated comedy from Ricky Gervais.",
-   "genres": [
-    "animation",
-    "comedy"
-   ],
-   "url": "https://trakt.tv/shows/ricky-gervais-alley-cats",
-   "src": "feeds/shelf/08.webp"
-  },
-  {
-   "kind": "show",
-   "title": "THE GHOST IN THE SHELL",
-   "year": 2026,
-   "by": "S1 · E5",
-   "at": "2026-11-01",
-   "about": "2029, a near-future Japan. The full cyborg Motoko Kusanagi envisions a task force that preemptively strikes emerging threats. She and her team are scouted by Daisuke Aramaki as Public Security Section 9, AKA the \"Shell Squad.\" An international conspiracy hints at a hacker known as The \"Puppet Master.\" What fate awaits Kusanagi? What is the hacker's endgame?",
-   "genres": [
-    "anime",
-    "fantasy",
-    "science-fiction"
-   ],
-   "url": "https://trakt.tv/shows/the-ghost-in-the-shell",
-   "src": "feeds/shelf/09.webp"
-  },
-  {
-   "kind": "show",
-   "title": "Jury Duty Presents: Company Retreat",
-   "year": 2026,
-   "by": "S1 · E8",
-   "at": "2026-11-01",
-   "about": "Anthony, a real temp, is hired at Rockin' Grandma's Hot Sauce (a fake company) for its annual retreat - the final one for the company's CEO Doug before retirement. Doug's son Dougie Jr. struggles to prove his leadership abilities while a polished private-equity team courts the company for acquisition.",
-   "genres": [
-    "comedy"
-   ],
-   "url": "https://trakt.tv/shows/jury-duty-presents-company-retreat",
-   "src": "feeds/shelf/10.webp"
-  },
-  {
-   "kind": "show",
-   "title": "Stranger Things",
-   "year": 2016,
-   "by": "S5 · E8",
-   "at": "2026-11-01",
-   "about": "When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces, and one strange little girl.",
-   "genres": [
-    "fantasy",
-    "science-fiction",
-    "mystery"
-   ],
-   "url": "https://trakt.tv/shows/stranger-things",
-   "src": "feeds/shelf/11.webp"
-  },
-  {
-   "kind": "show",
-   "title": "Departament Amades",
-   "year": 2026,
-   "by": "S1 · E6",
-   "at": "2026-11-01",
-   "about": "A seemingly useless office hides a secret mission: to control Catalan mythological beings.",
-   "genres": [
-    "comedy"
-   ],
-   "url": "https://trakt.tv/shows/departament-amades",
-   "src": "feeds/shelf/12.webp"
-  },
-  {
-   "kind": "show",
-   "title": "Dorohedoro",
-   "year": 2020,
-   "by": "S0 · E7",
-   "at": "2026-11-01",
-   "about": "Amnesiac Caiman seeks to undo his lizard head curse by killing the sorcerer responsible, with his friend Nikaido's help. In the Hole, that's a threat.",
-   "genres": [
-    "anime",
-    "action",
-    "adventure"
-   ],
-   "url": "https://trakt.tv/shows/dorohedoro",
-   "src": "feeds/shelf/13.webp"
-  },
-  {
-   "kind": "book",
-   "title": "The Dungeon Anarchist's Cookbook",
-   "by": "Matt Dinniman",
-   "year": 2021,
-   "reading": true,
-   "at": "2026-10-04",
-   "about": "The top ten list is populated. The sponsorship program is open. The difficulty is ramping up. The first three floors were nothing compared to what Carl and Donut now face. The Iron Tangle. An impossibly-complicated subway system built out of the world's subterranean railway systems, all combined and then tied together into a knot. Up is down. Down is up. Close is far.",
-   "pages": 532,
-   "url": "https://hardcover.app/books/the-dungeon-anarchists-cookbook",
-   "src": "feeds/shelf/14.jpg"
+   "src": "feeds/shelf/18.webp"
   },
   {
    "kind": "book",
@@ -208,7 +238,7 @@
    "about": "Acting on behalf of his firm of solicitors, Jonathan Harker travels to the Carpathian Mountains to finalize the sale of England's Carfax Abbey to Transylvanian noble Count Dracula. Little does he realize that, in doing so, he endangers all that he loves. For Dracula is one of the Un-dead—a centuries-old vampire who sleeps by day and stalks by night, feasting on the blood of his helpless victims.",
    "pages": 408,
    "url": "https://hardcover.app/books/dracula",
-   "src": "feeds/shelf/15.jpg"
+   "src": "feeds/shelf/19.jpg"
   },
   {
    "kind": "book",
@@ -220,7 +250,7 @@
    "about": "As the shadow of Mordor grows across the land, the Companions of the Ring have become involved in separate adventures. Aragorn, revealed as the hidden heir of the ancient Kings of the West, has joined with the Riders of Rohan against the forces of Isengard and takes part in the desperate battle of the Hornburg. Merry and Pippin, captured by Orcs, escape into Fangorn Forest and there encounter the Ents.",
    "pages": 323,
    "url": "https://hardcover.app/books/the-return-of-the-king",
-   "src": "feeds/shelf/16.jpg"
+   "src": "feeds/shelf/20.jpg"
   },
   {
    "kind": "book",
@@ -232,7 +262,7 @@
    "about": "Frodo and his Companions of the Ring have been beset by danger during their quest to prevent the Ruling Ring from falling into the hands of the Dark Lord by destroying it in the Cracks of Doom. They lost the wizard Gandalf in the Mines of Moria. And Boromir, seduced by the power of the Ring, tried to seize it by force. While Frodo and Sam made their escape, the rest of the company was attacked by Orcs.",
    "pages": 323,
    "url": "https://hardcover.app/books/the-two-towers",
-   "src": "feeds/shelf/17.jpeg"
+   "src": "feeds/shelf/21.jpeg"
   },
   {
    "kind": "book",
@@ -244,7 +274,7 @@
    "about": "A pilot crashes in the Sahara Desert and encounters a strange young boy who calls himself the Little Prince. The Little Prince has traveled there from his home on a lonely, distant asteroid with a single rose. The story that follows is a beautiful and at times heartbreaking meditation on human nature.",
    "pages": 136,
    "url": "https://hardcover.app/books/the-little-prince",
-   "src": "feeds/shelf/18.jpg"
+   "src": "feeds/shelf/22.jpg"
   },
   {
    "kind": "book",
@@ -254,9 +284,9 @@
    "reading": false,
    "at": "2026-10-01",
    "about": "Mary Shelley (then Godwin) and Percy Bysshe Shelley were visiting their friend Lord Byron in Geneva one rainy summer. With the weather against them, they decided to spend their time writing ghost stories for each other. Frankenstein is Mary Shelley’s submission to their contest, later published anonymously in 1818.",
-   "pages": 352,
+   "pages": 303,
    "url": "https://hardcover.app/books/frankenstein",
-   "src": "feeds/shelf/19.jpg"
+   "src": "feeds/shelf/23.jpeg"
   },
   {
    "kind": "book",
@@ -268,7 +298,7 @@
    "about": "In ancient times the Rings of Power were crafted by the Elven-smiths, and Sauron, the Dark Lord, forged the One Ring, filling it with his own power so that he could rule all others. But the One Ring was taken from him, and though he sought it throughout Middle-earth, it remained lost to him. After many ages it fell into the hands of Bilbo Baggins, as told in The Hobbit.",
    "pages": 407,
    "url": "https://hardcover.app/books/the-fellowship-of-the-ring",
-   "src": "feeds/shelf/20.jpeg"
+   "src": "feeds/shelf/24.jpeg"
   },
   {
    "kind": "book",
@@ -280,39 +310,14 @@
    "about": "\"In a hole in the ground there lived a hobbit.\" So begins one of the most beloved and delightful tales in the English language. Set in the imaginary world of Middle-earth, at once a classic myth and a modern fairy tale, The Hobbit is one of literature's most enduring and well-loved high fantasy novels.",
    "pages": 320,
    "url": "https://hardcover.app/books/the-hobbit",
-   "src": "feeds/shelf/21.jpg"
-  },
-  {
-   "kind": "book",
-   "title": "The Lord of the Rings",
-   "by": "J.R.R. Tolkien",
-   "year": 1955,
-   "reading": false,
-   "at": "2026-10-01",
-   "about": "Originally published from 1954 through 1956, J.R.R. Tolkien's richly complex series ushered in a new age of epic adventure storytelling. A philologist and illustrator who took inspiration from his work, Tolkien invented the modern heroic quest novel from the ground up, creating not just a world, but a domain, not just a lexicon, but a language, that would spawn countless imitators and lead to the inception of the…",
-   "pages": 1178,
-   "url": "https://hardcover.app/books/the-lord-of-the-rings",
-   "src": "feeds/shelf/22.jpeg"
-  },
-  {
-   "kind": "book",
-   "title": "Carl's Doomsday Scenario",
-   "by": "Matt Dinniman",
-   "year": 2021,
-   "rating": 4,
-   "reading": false,
-   "at": "2026-09-22",
-   "about": "The ratings and views are off the chart. The fans just can't get enough. The dungeon gets more dangerous each day. But in a grinder designed to chew up and spit out crawlers by the millions, Carl and Princess Donut need to work harder than ever just to survive. They call it the Over City. A sprawling, once-thriving metropolis devastated by a mysterious calamity. But these streets are far from abandoned.",
-   "pages": 385,
-   "url": "https://hardcover.app/books/carls-doomsday-scenario",
-   "src": "feeds/shelf/23.jpg"
+   "src": "feeds/shelf/25.jpg"
   },
   {
    "kind": "game",
    "title": "The Legend of Zelda: Ocarina of Time",
    "by": "Nintendo Switch",
-   "about": "The Legend of Zelda: Ocarina of Time is a 2026 action-adventure game developed and published by Nintendo for the Nintendo Switch 2. It is a remake of the 1998 game released for the Nintendo 64. The player controls Link as he explores the kingdom of Hyrule on a quest to stop the evil Gerudo king Ganondorf.",
-   "src": "feeds/shelf/24.jpeg"
+   "about": "The Legend of Zelda: Ocarina of Time is a 2026 action-adventure game developed by Nintendo EPD for the Nintendo Switch 2. It is a remake of the 1998 game released for the Nintendo 64. As in the original, the player controls Link as he explores the kingdom of Hyrule on a quest to stop the evil Gerudo king Ganondorf. The remake features updated visuals, revised controls and an expanded story.",
+   "src": "feeds/shelf/26.jpeg"
   },
   {
    "kind": "game",
@@ -321,7 +326,7 @@
    "url": "https://store.steampowered.com/app/2909400",
    "about": "The Unknown Journey Continues... After escaping the city of Midgar, Cloud and his friends set out on a journey across the planet. New adventures await in a vibrant, expansive world in this standalone entry of the FFVII remake trilogy.",
    "year": 2025,
-   "src": "feeds/shelf/25.jpg"
+   "src": "feeds/shelf/27.jpg"
   },
   {
    "kind": "game",
@@ -330,7 +335,7 @@
    "url": "https://store.steampowered.com/app/1462040",
    "about": "Cloud Strife, an ex-SOLDIER operative, descends on the mako-powered city of Midgar. The world of the timeless classic FINAL FANTASY VII is reborn, using cutting-edge graphics technology, a new battle system and an additional adventure featuring Yuffie Kisaragi.",
    "year": 2022,
-   "src": "feeds/shelf/26.jpg"
+   "src": "feeds/shelf/28.jpg"
   },
   {
    "kind": "game",
@@ -339,7 +344,7 @@
    "url": "https://store.steampowered.com/app/1903340",
    "about": "Lead the members of Expedition 33 on their quest to destroy the Paintress so that she can never paint death again. Explore a world of wonders inspired by Belle Époque France and battle unique enemies in this turn-based RPG with real-time mechanics.",
    "year": 2025,
-   "src": "feeds/shelf/27.jpg"
+   "src": "feeds/shelf/29.jpg"
   },
   {
    "kind": "game",
@@ -348,21 +353,21 @@
    "url": "https://store.steampowered.com/app/2592160",
    "about": "Dispatch is a superhero workplace comedy where choices matter. Manage a dysfunctional team of misfit heroes and strategize who to send to emergencies around the city, all while balancing office politics, personal relationships, and your own quest to become a hero. All episodes out now!",
    "year": 2025,
-   "src": "feeds/shelf/28.jpg"
+   "src": "feeds/shelf/30.jpg"
   },
   {
    "kind": "game",
    "title": "Donkey Kong Bananza",
    "by": "Nintendo Switch",
    "about": "Donkey Kong Bananza is a 2025 platform game developed by Nintendo EPD for the Nintendo Switch 2. The player controls the gorilla Donkey Kong, who ventures to the planetary core with the teenage Pauline. Similar to EPD's Super Mario Odyssey (2017), the player explores sandbox-like levels while completing objectives, battling enemies, and collecting objects.",
-   "src": "feeds/shelf/29.png"
+   "src": "feeds/shelf/31.png"
   },
   {
    "kind": "game",
    "title": "Mario Kart World",
    "by": "Nintendo Switch",
-   "about": "Mario Kart World is a 2025 kart racing game developed and published by Nintendo for the Nintendo Switch 2. As in previous Mario Kart games, players control Mario series characters as they race against opponents. World introduces an open-world design and mode, off-roading techniques, an elimination rally mode, and unlockable costumes for the playable characters.",
-   "src": "feeds/shelf/30.png"
+   "about": "Mario Kart World is a 2025 kart racing game developed and published by Nintendo for the Nintendo Switch 2. As in previous Mario Kart games, players control Mario characters as they race against opponents. World introduces an open-world design and mode, off-roading techniques, an elimination rally mode, and unlockable costumes for the playable characters.",
+   "src": "feeds/shelf/32.png"
   },
   {
    "kind": "game",
@@ -371,7 +376,7 @@
    "url": "https://store.steampowered.com/app/2623190",
    "about": "Explore Cyrodiil like never before with stunning new visuals and refined gameplay in The Elder Scrolls IV: Oblivion™ Remastered.",
    "year": 2025,
-   "src": "feeds/shelf/31.jpg"
+   "src": "feeds/shelf/33.jpg"
   },
   {
    "kind": "game",
@@ -380,7 +385,7 @@
    "url": "https://store.steampowered.com/app/414340",
    "about": "From the makers of Heavenly Sword, Enslaved: Odyssey to the West, and DmC: Devil May Cry, comes a warrior’s brutal journey into myth and madness. Set in the Viking age, a broken Celtic warrior embarks on a haunting vision quest into Viking Hell to fight for the soul of her dead lover.",
    "year": 2017,
-   "src": "feeds/shelf/32.jpg"
+   "src": "feeds/shelf/34.jpg"
   }
  ]
 }
