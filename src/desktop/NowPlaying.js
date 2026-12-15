@@ -106,7 +106,7 @@ const NowPlaying = ({ onOpen }) => {
     return !failed ? (
       <div
         aria-hidden="true"
-        className="flex h-[140px] overflow-hidden rounded-xl border border-[#2a2f3b] bg-ink-800"
+        className="flex h-[140px] overflow-hidden rounded-xl bg-ink-800"
       >
         <span className="h-full w-[128px] flex-none bg-white/5 motion-safe:animate-pulse" />
         <span className="flex flex-1 flex-col gap-2 px-3.5 pt-3">
@@ -126,7 +126,7 @@ const NowPlaying = ({ onOpen }) => {
   return (
     <section
       aria-label={t("desktop.nowPlaying.title")}
-      className="relative flex h-[140px] overflow-hidden rounded-xl border border-[#2a2f3b] bg-ink-800 text-[13px]"
+      className="relative flex h-[140px] overflow-hidden rounded-xl bg-ink-800 text-[13px]"
     >
       {/* big cover on the left; the same cover, blurred and darkened, tints
           the controls side, like iOS's music widget */}

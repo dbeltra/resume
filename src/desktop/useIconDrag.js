@@ -22,7 +22,11 @@ const save = (pos) => {
   }
 };
 
-export const defaultSpot = (i) => ({ x: 20, y: 52 + i * SLOT });
+// a column down the right edge, like macOS (icons are w-24 = 96px)
+export const defaultSpot = (i) => ({
+  x: window.innerWidth - 96 - 20,
+  y: 52 + i * SLOT,
+});
 
 // onDrop(id, x, y) runs when a drag ends, with the pointer's screen point
 // (the Trash uses it); returning true leaves the icon where it started.

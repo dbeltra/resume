@@ -26,6 +26,8 @@ import Notifications from "./desktop/Notifications";
 import Spotlight from "./desktop/Spotlight";
 import NowPlaying from "./desktop/NowPlaying";
 import TrashDialog from "./desktop/TrashDialog";
+import SantaHat from "./desktop/SantaHat";
+import { isChristmas } from "./season";
 import Alert from "./desktop/Alert";
 import { useIconDrag } from "./desktop/useIconDrag";
 import ContextMenu from "./desktop/ContextMenu";
@@ -614,9 +616,12 @@ const Desktop = ({ phone }) => {
               {f.emoji ? (
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none flex h-10 w-10 items-center justify-center text-[40px] leading-none drop-shadow-[0_4px_8px_rgba(40,20,60,0.3)]"
+                  className="pointer-events-none relative flex h-10 w-10 items-center justify-center text-[40px] leading-none drop-shadow-[0_4px_8px_rgba(40,20,60,0.3)]"
                 >
                   {f.emoji}
+                  {f.id === "about" && isChristmas() && (
+                    <SantaHat className="-top-[7px] left-[7px] w-[26px] -rotate-[10deg]" />
+                  )}
                 </span>
               ) : (
                 <img
@@ -634,10 +639,10 @@ const Desktop = ({ phone }) => {
         })}
       </nav>
 
-      <div className="absolute right-[22px] top-[52px] hidden w-[260px] flex-col gap-3 min-[1400px]:flex">
+      <div className="absolute left-[22px] top-[52px] hidden w-[260px] flex-col gap-3 min-[1400px]:flex">
         <aside
           aria-label={t("desktop.labels.status")}
-          className="flex flex-col gap-2 rounded-xl border border-[#2a2f3b] bg-ink-800/90 p-4 text-[13px]"
+          className="flex flex-col gap-2 rounded-xl bg-ink-800/90 p-4 text-[13px]"
         >
           <div className="font-mono text-[11px] text-ink-muted">
             status.json
