@@ -305,6 +305,20 @@ const resources = {
           deniedBody:
             "This CV is too good to throw away. It has been backed up in 3 clouds.",
         },
+        trashAny: {
+          title: "Move “{{name}}” to the Trash?",
+          body: "It will leave a gap on the desktop.",
+          keep: "Keep",
+          delete: "Move to Trash",
+          denied: {
+            about: "You can't delete me from my own website.",
+            projects: "Two years of work. No.",
+            src: "rm: Operation not permitted. It's the code running this page.",
+            agents: "The agents would notice.",
+            photos: "Those are my memories.",
+            shelf: "I haven't finished these books yet.",
+          },
+        },
         off: "It's now safe to turn off your computer. (Click to turn it back on.)",
         aboutDev: {
           close: "Close",
@@ -771,6 +785,20 @@ const resources = {
           deniedTitle: "Permiso denegado",
           deniedBody:
             "Este CV es demasiado bueno para tirarlo. Tiene copia en 3 nubes.",
+        },
+        trashAny: {
+          title: "¿Mover «{{name}}» a la papelera?",
+          body: "Dejará un hueco en el escritorio.",
+          keep: "Conservar",
+          delete: "Mover a la papelera",
+          denied: {
+            about: "No puedes borrarme de mi propia web.",
+            projects: "Dos años de trabajo. No.",
+            src: "rm: Operación no permitida. Es el código que hace funcionar esta página.",
+            agents: "Los agentes se darían cuenta.",
+            photos: "Son mis recuerdos.",
+            shelf: "Aún no he terminado estos libros.",
+          },
         },
         off: "Ya puedes apagar el ordenador con seguridad. (Haz clic para encenderlo.)",
         aboutDev: {
@@ -1239,6 +1267,20 @@ const resources = {
           deniedTitle: "Permís denegat",
           deniedBody:
             "Aquest CV és massa bo per llençar-lo. Té còpia a 3 núvols.",
+        },
+        trashAny: {
+          title: "Vols moure «{{name}}» a la paperera?",
+          body: "Deixarà un forat a l'escriptori.",
+          keep: "Conservar",
+          delete: "Moure a la paperera",
+          denied: {
+            about: "No em pots esborrar de la meva pròpia web.",
+            projects: "Dos anys de feina. No.",
+            src: "rm: Operació no permesa. És el codi que fa funcionar aquesta pàgina.",
+            agents: "Els agents se n'adonarien.",
+            photos: "Són els meus records.",
+            shelf: "Encara no he acabat aquests llibres.",
+          },
         },
         off: "Ja pots apagar l'ordinador amb seguretat. (Fes clic per tornar-lo a encendre.)",
         aboutDev: {

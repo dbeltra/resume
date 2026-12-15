@@ -47,6 +47,7 @@ export function useIconDrag({ onHover, onDrop } = {}) {
       if (!d.moved && Math.hypot(dx, dy) < MOVE) return;
       d.moved = true;
       const el = e.currentTarget;
+      el.style.zIndex = 980; // over the Dock (950/970) while dragging, under alerts
       // keep it on screen and below the menu bar
       const x = Math.max(
         0,
@@ -62,6 +63,7 @@ export function useIconDrag({ onHover, onDrop } = {}) {
     onPointerUp: (e) => {
       const d = drag.current;
       drag.current = null;
+      e.currentTarget.style.zIndex = "";
       if (!d || d.id !== id) return;
       if (!d.moved) return act();
       if (onDrop?.(id, e.clientX, e.clientY))
@@ -72,7 +74,10 @@ export function useIconDrag({ onHover, onDrop } = {}) {
           return p;
         });
     },
-    onPointerCancel: () => (drag.current = null),
+    onPointerCancel: (e) => {
+      drag.current = null;
+      e.currentTarget.style.zIndex = "";
+    },
     // keyboard: Enter/Space still open it (pointer clicks go through pointerup)
     onClick: (e) => e.detail === 0 && act(),
   });

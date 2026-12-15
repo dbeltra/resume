@@ -2,7 +2,7 @@ import React from "react";
 
 // macOS-style alert. buttons: [{ label, act, primary? }]; the primary one
 // gets focus. Clicking outside or Esc closes it.
-const Alert = ({ icon, title, body, buttons, onClose }) => (
+const Alert = ({ icon, emoji, title, body, buttons, onClose }) => (
   <div
     className="fixed inset-0 z-[9000] flex items-start justify-center bg-black/20 pt-[18vh]"
     onClick={onClose}
@@ -15,7 +15,13 @@ const Alert = ({ icon, title, body, buttons, onClose }) => (
       onClick={(e) => e.stopPropagation()}
       className="flex w-[280px] animate-[app-open_0.2s_ease-out] flex-col items-center gap-3 rounded-xl border border-white/10 bg-[#2a2c33]/95 p-5 text-center text-white shadow-2xl backdrop-blur-xl"
     >
-      <img src={icon} alt="" className="h-14 w-14" />
+      {emoji ? (
+        <span aria-hidden="true" className="text-[48px] leading-none">
+          {emoji}
+        </span>
+      ) : (
+        <img src={icon} alt="" className="h-14 w-14" />
+      )}
       <h2 id="alert-title" className="text-[14px] font-semibold">
         {title}
       </h2>

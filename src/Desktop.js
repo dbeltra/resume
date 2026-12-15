@@ -178,7 +178,10 @@ const Desktop = ({ phone }) => {
       f.length >= 3 // ponytail: cap so the icon column never runs off screen
         ? f
         : f.concat(
-            t("desktop.ctx.untitled") + (f.length ? ` ${f.length + 1}` : ""),
+            // first free name, so deleting one never yields duplicates
+            [1, 2, 3]
+              .map((n) => t("desktop.ctx.untitled") + (n > 1 ? ` ${n}` : ""))
+              .find((name) => !f.includes(name)),
           ),
     );
   const [wall, setWall] = useState(() => {
@@ -318,8 +321,8 @@ const Desktop = ({ phone }) => {
     })),
   ];
 
-  // drag CV.pdf onto the Trash
-  const [trashCv, setTrashCv] = useState(false);
+  // drag any desktop item onto the Trash
+  const [trashed, setTrashed] = useState(null);
   const [overTrash, setOverTrash] = useState(false);
   // every layer under the pointer: the dragged icon itself is the top one
   const onTrash = (x, y) =>
@@ -327,12 +330,15 @@ const Desktop = ({ phone }) => {
       .elementsFromPoint(x, y)
       .some((el) => el.closest('[data-dock="trash"]'));
   const icons = useIconDrag({
-    onHover: (id, x, y) => setOverTrash(id === "cv" && onTrash(x, y)),
+    onHover: (id, x, y) => setOverTrash(onTrash(x, y)),
     onDrop: (id, x, y) => {
       setOverTrash(false);
-      if (id !== "cv" || !onTrash(x, y)) return false;
-      setTrashCv(true);
-      return true; // the CV hops back: it can't really be deleted
+      if (!onTrash(x, y)) return false;
+      // folders you made yourself really go; everything else is furniture
+      if (id.startsWith("folder:"))
+        setFolders((f) => f.filter((name) => `folder:${name}` !== id));
+      else setTrashed(id);
+      return true; // the item hops back: nothing can really be deleted
     },
   });
 
@@ -664,7 +670,12 @@ const Desktop = ({ phone }) => {
         />
       )}
       {apps}
-      {trashCv && <TrashDialog onClose={() => setTrashCv(false)} />}
+      {trashed && (
+        <TrashDialog
+          item={files.find((f) => f.id === trashed)}
+          onClose={() => setTrashed(null)}
+        />
+      )}
       {folderAlert && (
         <Alert
           icon={FolderIcon}

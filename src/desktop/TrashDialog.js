@@ -1,29 +1,36 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import PdfIcon from "../assets/icons/apps/doc-pdf.svg";
 import Alert from "./Alert";
 
-// Shown when CV.pdf is dropped on the Trash. Deleting it is refused.
-const TrashDialog = ({ onClose }) => {
+// the CV has its own lines; every other desktop item gets the generic ones
+const TrashDialog = ({ item, onClose }) => {
   const { t } = useTranslation();
   const [denied, setDenied] = useState(false);
+  const k = item.id === "cv" ? "desktop.trashCv" : "desktop.trashAny";
+  const say = (key) => t(`${k}.${key}`, { name: item.label });
   return denied ? (
     <Alert
       key="denied"
-      icon={PdfIcon}
+      icon={item.icon}
+      emoji={item.emoji}
       title={t("desktop.trashCv.deniedTitle")}
-      body={t("desktop.trashCv.deniedBody")}
+      body={
+        item.id === "cv"
+          ? say("deniedBody")
+          : t(`desktop.trashAny.denied.${item.id}`) // one line per item
+      }
       buttons={[{ label: "OK", act: onClose, primary: true }]}
       onClose={onClose}
     />
   ) : (
     <Alert
-      icon={PdfIcon}
-      title={t("desktop.trashCv.title")}
-      body={t("desktop.trashCv.body")}
+      icon={item.icon}
+      emoji={item.emoji}
+      title={say("title")}
+      body={say("body")}
       buttons={[
-        { label: t("desktop.trashCv.delete"), act: () => setDenied(true) },
-        { label: t("desktop.trashCv.keep"), act: onClose, primary: true },
+        { label: say("delete"), act: () => setDenied(true) },
+        { label: say("keep"), act: onClose, primary: true },
       ]}
       onClose={onClose}
     />
