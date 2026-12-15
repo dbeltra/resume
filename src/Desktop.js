@@ -26,6 +26,7 @@ import Notifications from "./desktop/Notifications";
 import Spotlight from "./desktop/Spotlight";
 import NowPlaying from "./desktop/NowPlaying";
 import TrashDialog from "./desktop/TrashDialog";
+import Sky from "./desktop/Sky";
 import { isChristmas, isSpooky } from "./season";
 import Alert from "./desktop/Alert";
 import { useIconDrag } from "./desktop/useIconDrag";
@@ -574,6 +575,7 @@ const Desktop = ({ phone }) => {
       {/* the page's heading for screen readers and search engines; the menu
           bar shows the name, but as a menu, not a heading */}
       <h1 className="sr-only">David Beltrà, product engineer in Barcelona</h1>
+      <Sky />
       {crash && crash !== "glitch" && (
         <Crash phase={crash} offText={t("desktop.off")} onWake={restart} />
       )}
