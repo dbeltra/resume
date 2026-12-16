@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.5ed36b01.css",
-    "main.js": "/static/js/main.8dcdee96.js",
+    "main.css": "/static/css/main.6d70b6d8.css",
+    "main.js": "/static/js/main.03408d85.js",
     "static/js/453.90c38bfe.chunk.js": "/static/js/453.90c38bfe.chunk.js",
     "static/media/shore.jpg": "/static/media/shore.7821c11cd7e56209aca0.jpg",
     "static/media/forest.jpg": "/static/media/forest.744466f8dbbdba140ec5.jpg",
@@ -33,8 +33,16 @@
     "static/media/spotify.png": "/static/media/spotify.85ded5affd3ece67e3dc.png",
     "static/media/claude.png": "/static/media/claude.12f31736474092f83a62.png",
     "static/media/adobe.png": "/static/media/adobe.27596779793046c19109.png",
+    "static/media/good.mp3": "/static/media/good.d155291c8930b2f5cb61.mp3",
+    "static/media/done.mp3": "/static/media/done.4808279a09d2fb7c7fb3.mp3",
+    "static/media/miss.mp3": "/static/media/miss.50eee8e5ebd7850b8ac8.mp3",
+    "static/media/lock.mp3": "/static/media/lock.8af8adb88678eb12ca91.mp3",
     "static/media/crawler.png": "/static/media/crawler.af13aad37a8141f68399.png",
+    "static/media/zoomOut.mp3": "/static/media/zoomOut.6c65750bb6bb7980b6ed.mp3",
+    "static/media/tick.mp3": "/static/media/tick.21442725b58413e82e5c.mp3",
     "static/media/typo.png": "/static/media/typo.383b9ee5e98d4191f7fe.png",
+    "static/media/grab.mp3": "/static/media/grab.81edd38ba17ae751a3da.mp3",
+    "static/media/ok.mp3": "/static/media/ok.81edd38ba17ae751a3da.mp3",
     "static/media/terminal.png": "/static/media/terminal.e927803eed8f5c2cd56b.png",
     "static/media/clock.png": "/static/media/clock.8e58d925d9989207f75c.png",
     "static/media/puzzle.png": "/static/media/puzzle.cb202ddd8ed2e5207e8a.png",
@@ -43,20 +51,23 @@
     "static/media/offbyone.png": "/static/media/offbyone.4bb27b840679620f8e34.png",
     "static/media/code.png": "/static/media/code.63789f1ba1190a27f111.png",
     "static/media/planck.png": "/static/media/planck.0c56106d26d77ee0cbfb.png",
+    "static/media/perfect.mp3": "/static/media/perfect.ac3b5e396fc7e02f4c42.mp3",
     "index.html": "/index.html",
+    "static/media/zoomIn.mp3": "/static/media/zoomIn.d0875d035a5d158c11ea.mp3",
     "static/media/bugs.svg": "/static/media/bugs.aaac3f1db0d8000e61eb53d771b442de.svg",
     "static/media/clawd.svg": "/static/media/clawd.96c4081d5c08bb0922497e8aa8ab02da.svg",
+    "static/media/pixel.svg": "/static/media/pixel.9e5bd4599eff41997fe5b71927a89371.svg",
     "static/media/code.svg": "/static/media/code.b41105e38b1454fff1e7eb4bd7e08919.svg",
     "static/media/doc-txt.svg": "/static/media/doc-txt.055efe5a85cd954bbe285e693a4bfdcd.svg",
     "static/media/doc-md.svg": "/static/media/doc-md.8f31c6b3422b87822b28d58a4be40ec2.svg",
     "static/media/doc-pdf.svg": "/static/media/doc-pdf.9f27d30bf423c9140a156d0689ef1cb7.svg",
     "static/media/icon-d.svg": "/static/media/icon-d.defa5c7a62b98606991729cd54f81dc0.svg",
-    "main.5ed36b01.css.map": "/static/css/main.5ed36b01.css.map",
-    "main.8dcdee96.js.map": "/static/js/main.8dcdee96.js.map",
+    "main.6d70b6d8.css.map": "/static/css/main.6d70b6d8.css.map",
+    "main.03408d85.js.map": "/static/js/main.03408d85.js.map",
     "453.90c38bfe.chunk.js.map": "/static/js/453.90c38bfe.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.5ed36b01.css",
-    "static/js/main.8dcdee96.js"
+    "static/css/main.6d70b6d8.css",
+    "static/js/main.03408d85.js"
   ]
 }
