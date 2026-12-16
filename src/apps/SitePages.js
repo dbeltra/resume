@@ -170,7 +170,7 @@ const About = ({ onOpenProject, onOpenCv }) => {
       >
         {/* the facts on a solid strip to the band's edges and bottom, so the
             dithered art behind the name never runs under small text */}
-        <dl className="-mx-5 -mb-11 mt-11 grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] border-t border-white/10 bg-[#111318] px-5 sm:-mx-10 sm:px-10">
+        <dl className="-mx-5 -mb-11 mt-11 grid grid-cols-2 border-t border-white/10 bg-[#111318] px-5 sm:-mx-10 sm:grid-cols-4 sm:px-10">
           {facts.map(([k, v], i) => (
             <div
               key={k}
@@ -482,7 +482,9 @@ export const SiteNav = ({ page, onGo }) => {
             className={`min-h-[44px] flex-none px-2 lowercase transition-colors duration-300 sm:px-2.5 ${p === page ? "text-white" : "text-[#a9adb6] hover:text-white"}`}
           >
             <span>
-              {num(p)} {t(`desktop.pages.${p}`)}
+              {/* phones drop the numbers so all four fit on one row */}
+              <span className="hidden sm:inline">{num(p)} </span>
+              {t(`desktop.pages.${p}`)}
             </span>
           </button>
         ))}
