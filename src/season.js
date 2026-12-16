@@ -23,7 +23,9 @@ export const AboutFace = () => {
   if (!costume) return "👨🏻‍💻";
   return (
     <span className="relative inline-flex">
-      {costume}
+      {/* clipped at the laptop's base: some platforms draw the body lower,
+          and it showed under the laptop */}
+      <span className="[clip-path:inset(0_0_4%_0)]">{costume}</span>
       <svg
         viewBox="0 0 100 50"
         aria-hidden="true"
