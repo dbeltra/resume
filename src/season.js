@@ -15,17 +15,24 @@ export const isSpooky = (d = today()) =>
   (d.getMonth() === 9 && d.getDate() >= 24) ||
   (d.getMonth() === 10 && d.getDate() === 1);
 
-// About me's face: 👨🏻‍💻, or a seasonal costume that keeps the laptop. The
-// laptop is 👨🏻‍💻's own, cropped, so it matches on every system.
+// About me's face: 👨🏻‍💻, or a seasonal costume behind a drawn laptop.
+// ponytail: the laptop is drawn, not cropped from 👨🏻‍💻, because each
+// platform (Apple, Samsung, Google) lays its emoji out differently.
 export const AboutFace = () => {
   const costume = isChristmas() ? "🎅🏻" : isSpooky() ? "🧛🏻‍♂️" : null;
   if (!costume) return "👨🏻‍💻";
   return (
-    <span className="relative inline-flex items-center justify-center">
+    <span className="relative inline-flex">
       {costume}
-      <span className="absolute inset-0 flex items-center justify-center [clip-path:inset(52%_17%_0_17%)]">
-        👨🏻‍💻
-      </span>
+      <svg
+        viewBox="0 0 100 50"
+        aria-hidden="true"
+        className="absolute inset-x-[16%] bottom-0 w-[68%]"
+      >
+        <rect x="4" width="92" height="44" rx="4" fill="#bcc0c6" />
+        <rect y="42" width="100" height="8" rx="3" fill="#7d828b" />
+        <circle cx="50" cy="21" r="5" fill="#fff" opacity=".7" />
+      </svg>
     </span>
   );
 };
