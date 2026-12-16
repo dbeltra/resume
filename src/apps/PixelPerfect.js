@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Window from "../components/Window";
 import { copy, seeded, useDaily } from "./daily/daily";
+import StreakIcon from "../assets/icons/streak.png";
 import grabSound from "../assets/sounds/pixel/grab.mp3";
 import tickSound from "../assets/sounds/pixel/tick.mp3";
 import lockSound from "../assets/sounds/pixel/lock.mp3";
@@ -60,8 +61,12 @@ export const allRounds = (n) => {
   const side = () => (r() < 0.5 ? -1 : 1);
   const fw = rnd(240, 400);
   const fh = rnd(150, 240);
-  const fx = rnd(20, W - fw - 20);
-  const fy = rnd(20, H - fh - 20);
+  // the frame's size and shape make the round hard, not where it sits: from
+  // day 2 it's centred (still drawn, so the rest of the day stays the same)
+  const fx0 = rnd(20, W - fw - 20);
+  const fy0 = rnd(20, H - fh - 20);
+  const fx = n < NEW_FROM ? fx0 : Math.round((W - fw) / 2);
+  const fy = n < NEW_FROM ? fy0 : Math.round((H - fh) / 2);
   const s = rnd(36, 64);
   const radius = rnd(6, 44);
   const y0 = rnd(150, 210);
@@ -72,11 +77,16 @@ export const allRounds = (n) => {
   const mid = (left + right + CARD.w) / 2;
   const h = rnd(100, 180);
   const R = rnd(30, 80);
-  const a = [rnd(40, 140), rnd(40, 260)];
-  const b = [rnd(380, 480), rnd(40, 260)];
+  const a0p = [rnd(40, 140), rnd(40, 260)];
+  const b0p = [rnd(380, 480), rnd(40, 260)];
+  // from day 2 the line keeps its length and angle but sits centred
+  const dx = n < NEW_FROM ? 0 : W / 2 - (a0p[0] + b0p[0]) / 2;
+  const dy = n < NEW_FROM ? 0 : H / 2 - (a0p[1] + b0p[1]) / 2;
+  const a = [a0p[0] + dx, a0p[1] + dy];
+  const b = [b0p[0] + dx, b0p[1] + dy];
   const half = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
   const x0 = rnd(60, 200);
-  return [
+  const first = [
     {
       kind: "center",
       frame: { x: fx, y: fy, width: fw, height: fh },
@@ -116,19 +126,47 @@ export const allRounds = (n) => {
     },
     { kind: "align", target: x0, start: x0 + side() * rnd(25, 60) },
   ];
+  // the four added on day 2; drawn only now, after every draw above, so the
+  // nine first rounds of earlier days keep their layout
+  const L = rnd(150, 250);
+  const RE = rnd(22, 34);
+  const LV = rnd(130, 190);
+  const hub = [rnd(170, 350), rnd(115, 185)];
+  const rr = rnd(60, 100);
+  const a0 = r() * 360;
+  return [
+    ...first,
+    // illusions: arrow fins, a crowd of circles, and tall beats wide
+    { kind: "arrows", target: L, start: L + side() * rnd(30, 60) },
+    {
+      kind: "crowd",
+      target: RE,
+      start: clamp(RE + side() * rnd(10, 18), 8, 56),
+    },
+    { kind: "tall", target: LV, start: LV + side() * rnd(25, 50) },
+    {
+      kind: "hub",
+      rr,
+      a0,
+      target: hub,
+      start: [hub[0] + side() * rnd(30, 50), hub[1] + side() * rnd(20, 40)],
+    },
+  ];
 };
 
 // today's four rounds, the same for everyone (seeded by the day number)
+export const NEW_FROM = 2; // the puzzle that first draws from all 13
 export const makeRounds = (n) => {
   const r = seeded(n * 104729);
   return allRounds(n)
+    .slice(0, n < NEW_FROM ? 9 : undefined)
     .map((round) => ({ round, k: r() }))
     .sort((x, y) => x.k - y.k)
     .slice(0, 4)
     .map((x) => x.round);
 };
 
-const POINT = ["center", "midpoint"];
+const POINT = ["center", "midpoint", "hub"];
 const errorOf = (round, v) => {
   if (POINT.includes(round.kind))
     return Math.hypot(v[0] - round.target[0], v[1] - round.target[1]);
@@ -145,7 +183,14 @@ const move = (round, v, dx, dy) => {
         clamp(v[1] + dy, 0, H - round.s),
       ];
     case "midpoint":
+    case "hub":
       return [clamp(v[0] + dx, 0, W), clamp(v[1] + dy, 0, H)];
+    case "arrows":
+      return clamp(v + dx, 40, W - 80);
+    case "crowd":
+      return clamp(v + dx / 2, 6, 60);
+    case "tall":
+      return clamp(v - dy, 30, 230);
     case "radius":
       return clamp(v + dx / 2, 0, 70);
     case "baseline":
@@ -175,7 +220,23 @@ const pins = (round, v) => {
         [tg[0], tg[1] + round.s / 2],
       ];
     case "midpoint":
+    case "hub":
       return [v, tg];
+    case "arrows": // the right end of your line
+      return [
+        [(W + v) / 2, 200],
+        [(W + tg) / 2, 200],
+      ];
+    case "crowd":
+      return [
+        [CROWD + v, H / 2],
+        [CROWD + tg, H / 2],
+      ];
+    case "tall":
+      return [
+        [W / 2, BASE - v],
+        [W / 2, BASE - tg],
+      ];
     case "radius":
       return [
         [290 + v * D45, 80 + v * D45],
@@ -304,8 +365,120 @@ const Para = ({ x, y, fill, widths }) =>
     />
   ));
 
+// a horizontal line with fins at both ends: "in" fins point back over the
+// line (>—<, looks longer), "out" ones are arrowheads (<—>, looks shorter)
+const FIN = 18;
+const Fins = ({ y, len, fins, stroke }) => {
+  const x1 = (W - len) / 2;
+  const x2 = (W + len) / 2;
+  const d = fins === "in" ? -FIN : FIN;
+  return (
+    <g stroke={stroke} strokeWidth="3" strokeLinecap="round" fill="none">
+      <line x1={x1} x2={x2} y1={y} y2={y} />
+      <path
+        d={`M${x1 + d} ${y - FIN} L${x1} ${y} L${x1 + d} ${y + FIN} M${x2 - d} ${y - FIN} L${x2} ${y} L${x2 - d} ${y + FIN}`}
+      />
+    </g>
+  );
+};
+// a circle ringed by others; the ring's spacing follows its radius
+const CROWD = 380; // your circle's centre x
+const Ring = ({ cx, r, n, size, gap, turn = 0, fill }) =>
+  Array.from({ length: n }, (_, k) => {
+    const a = ((turn + (360 / n) * k) * Math.PI) / 180;
+    return (
+      <circle
+        key={k}
+        cx={cx + (r + gap + size) * Math.cos(a)}
+        cy={H / 2 + (r + gap + size) * Math.sin(a)}
+        r={size}
+        fill={fill}
+      />
+    );
+  });
+const BASE = 255; // the tall round's base line
+
 const Scene = ({ round, v, locked }) => {
   const k = round.kind;
+  if (k === "arrows")
+    return (
+      <>
+        <Fins y={100} len={round.target} fins="in" stroke={B} />
+        <Fins y={200} len={v} fins="out" stroke={P} />
+        {locked && (
+          <line
+            x1={(W - round.target) / 2}
+            x2={(W + round.target) / 2}
+            y1="200"
+            y2="200"
+            {...GHOST}
+          />
+        )}
+      </>
+    );
+  if (k === "crowd")
+    return (
+      <>
+        <Ring cx={140} r={round.target} n={6} size={30} gap={14} fill={B} />
+        <circle cx="140" cy={H / 2} r={round.target} fill={B} />
+        <Ring cx={CROWD} r={v} n={8} size={8} gap={10} turn={22.5} fill={P} />
+        <circle cx={CROWD} cy={H / 2} r={v} fill={P} />
+        {locked && <circle cx={CROWD} cy={H / 2} r={round.target} {...GHOST} />}
+      </>
+    );
+  if (k === "tall")
+    return (
+      <>
+        <line
+          x1={(W - round.target) / 2}
+          x2={(W + round.target) / 2}
+          y1={BASE}
+          y2={BASE}
+          stroke={B}
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
+        <line
+          x1={W / 2}
+          x2={W / 2}
+          y1={BASE}
+          y2={BASE - v}
+          stroke={P}
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
+        {locked && (
+          <line
+            x1={W / 2 - 40}
+            x2={W / 2 + 40}
+            y1={BASE - round.target}
+            y2={BASE - round.target}
+            {...GHOST}
+          />
+        )}
+      </>
+    );
+  if (k === "hub") {
+    const { rr, a0, target } = round;
+    const at = (deg) => {
+      const a = (deg * Math.PI) / 180;
+      return `${target[0] + rr * Math.cos(a)} ${target[1] + rr * Math.sin(a)}`;
+    };
+    return (
+      <>
+        {/* 240° of the circle, so the centre has to be found, not seen */}
+        <path
+          d={`M${at(a0)} A${rr} ${rr} 0 1 1 ${at(a0 + 240)}`}
+          fill="none"
+          stroke={B}
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+        <circle cx={v[0]} cy={v[1]} r="7" fill={P} />
+        {locked && <circle cx={target[0]} cy={target[1]} r="10" {...GHOST} />}
+      </>
+    );
+  }
   if (k === "center") {
     const { frame, s, target } = round;
     return (
@@ -815,7 +988,10 @@ const PixelPerfect = ({ win }) => {
             <p className={`${label} flex justify-between`}>
               <span>{t("desktop.pixel.today")}</span>
               {streak > 0 && (
-                <span>{t("desktop.pixel.streak", { count: streak })}</span>
+                <span className="flex items-center gap-1.5">
+                  {t("desktop.pixel.streak", { count: streak })}
+                  <img src={StreakIcon} alt="" className="size-3.5" />
+                </span>
               )}
             </p>
             <h2 className="mt-3 text-[64px] font-bold leading-[0.95] tracking-[-0.04em]">
@@ -857,7 +1033,10 @@ const PixelPerfect = ({ win }) => {
             <p className={`${label} flex justify-between`}>
               <span>{t("desktop.pixel.offBy")}</span>
               {streak > 0 && (
-                <span>{t("desktop.pixel.streak", { count: streak })}</span>
+                <span className="flex items-center gap-1.5">
+                  {t("desktop.pixel.streak", { count: streak })}
+                  <img src={StreakIcon} alt="" className="size-3.5" />
+                </span>
               )}
             </p>
             <div className="mt-1 flex items-end justify-between">
