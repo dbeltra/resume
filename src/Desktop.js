@@ -15,6 +15,7 @@ import Projects from "./apps/Projects";
 import { useFeed } from "./desktop/feed";
 import Trash from "./apps/Trash";
 import Bugs from "./apps/Bugs";
+import PixelPerfect from "./apps/PixelPerfect";
 import BugCrawler from "./desktop/BugCrawler";
 import BugToast from "./desktop/BugToast";
 import { bounty, squash, useBugs } from "./bugs";
@@ -75,6 +76,7 @@ const LINK_APPS = {
   code: "code",
   trash: "trash",
   bugs: "bugs",
+  pixel: "pixel",
 };
 
 // the share pages in public/<slug>/ that carry each app's link preview
@@ -84,6 +86,7 @@ const SHARE = {
   shelf: "shelf",
   spotify: "music",
   bugs: "bugs",
+  pixel: "pixel",
   term: "terminal",
   claude: "claude",
 };
@@ -256,6 +259,7 @@ const Desktop = ({ phone }) => {
       "projects",
       "mail",
       "bugs",
+      "pixel",
       "trash",
     ].map((id) => ({
       id: `app-${id}`,
@@ -559,6 +563,12 @@ const Desktop = ({ phone }) => {
       {/* desktop only: phones have no Trash */}
       {!phone && state.open.trash && <Trash win={win("trash")} />}
       {!phone && state.open.bugs && <Bugs win={win("bugs")} />}
+      {!phone && state.open.pixel && (
+        // davidbeltra.com/pixel lands straight in the game, full size
+        <PixelPerfect
+          win={{ ...win("pixel"), startMaximized: linkedApp === "pixel" }}
+        />
+      )}
     </>
   );
 

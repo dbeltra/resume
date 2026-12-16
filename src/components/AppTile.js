@@ -8,6 +8,7 @@ import ClaudeIcon from "../assets/icons/apps/claude.png";
 import CaseIcon from "../assets/icons/apps/case.png";
 import SpotifyIcon from "../assets/icons/apps/spotify.png"; // Spotify brand asset
 import BugsIcon from "../assets/icons/apps/bugs.svg"; // drawn for the site
+import PixelIcon from "../assets/icons/apps/pixel.svg"; // drawn for the site
 
 // App icons: Flaticon, free licence with attribution (see the credit link).
 // Every app sits on the same rounded-square tile, like macOS/iOS.
@@ -36,6 +37,12 @@ export const APPS = {
     icon: BugsIcon,
     tile: "bg-[linear-gradient(155deg,#fbf5e8,#eadcbd_55%,#d4bd8e)]",
     img: "h-[94%] w-[94%]",
+  },
+  // the daily game, in its Swiss print look: a red square on its guides
+  pixel: {
+    icon: PixelIcon,
+    tile: "bg-[#f2efe8]",
+    img: "h-[92%] w-[92%]",
   },
 };
 

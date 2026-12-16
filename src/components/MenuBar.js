@@ -93,21 +93,6 @@ const MenuBar = ({
       })),
     },
     {
-      id: "agents",
-      items: [
-        {
-          label: t("desktop.menu.watchReplay"),
-          hint: "Terminal",
-          act: () => onOpen("term"),
-        },
-        {
-          label: t("desktop.menu.readAgentsMd"),
-          hint: "Code",
-          act: () => onOpen("code", "agents"),
-        },
-      ],
-    },
-    {
       id: "language",
       items: Object.entries(LANGS).map(([code, name]) => ({
         label: name,

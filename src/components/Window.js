@@ -25,6 +25,7 @@ const Window = ({
   onMinimize,
   rect,
   cascade = 0,
+  startMaximized = false, // opened from a link that wants it full size
   phone = false, // full-screen sheet with a "‹ Home" bar instead of a window
   phoneToolbar = null, // controls to keep in the phone header (e.g. Mail's Send)
   className = "",
@@ -37,7 +38,7 @@ const Window = ({
   const W = `min(${w}px, 100vw - 150px)`;
   const H = `min(${h}px, 100vh - 150px)`;
   const [offset, setOffset] = useState({ x: 0, y: 0 });
-  const [maximized, setMaximized] = useState(false);
+  const [maximized, setMaximized] = useState(startMaximized);
   useEffect(() => {
     if (phone) return;
     onMaximize?.(maximized);

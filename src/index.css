@@ -120,6 +120,19 @@ body {
   }
 }
 
+/* Pixel Perfect's reveal: the answer fades in, then the loupe pops up */
+@keyframes pp-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pp-loupe {
+  from {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+}
+
 @keyframes notify-in {
   from {
     transform: translateX(110%);
