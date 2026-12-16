@@ -92,5 +92,5 @@ export function useIconDrag({ onHover, onDrop } = {}) {
     save({});
   };
 
-  return { spot, bind, reset };
+  return { spot, bind, reset, saved: (id) => !!pos[id] };
 }

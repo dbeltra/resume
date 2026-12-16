@@ -1,6 +1,7 @@
 // Fake shell for the Terminal app. Output is plain English on purpose:
 // it's a shell, shells speak English.
 import { CODE, SOURCES } from "../../data";
+import { found } from "../../bugs";
 
 export const HINT = "type `help` to see what you can try";
 
@@ -73,7 +74,7 @@ const FILES = [
   ...SOURCES.map((s) => ({ id: s.id, file: s.file, body: CODE[s.id] })),
   { file: "CV.pdf", pdf: true, size: 84213 },
 ];
-const HIDDEN = [".", "..", ".git", ".secret_side_projects"];
+const HIDDEN = [".", "..", ".bug", ".git", ".secret_side_projects"];
 // `cat about`, `cat ./About.xml` and `cat about.xml` all find About.xml
 const findFile = (arg) => {
   const a = arg.replace(/^\.\//, "").toLowerCase();
@@ -125,14 +126,18 @@ export const parse = (raw) => {
   switch (name) {
     case "ls": {
       const all = /(^| )-\w*a/.test(arg);
-      const names = [...(all ? HIDDEN : []), ...FILES.map((f) => f.file)];
+      // once caught, .bug is gone from the filesystem
+      const hidden = found().includes("terminal")
+        ? HIDDEN.filter((n) => n !== ".bug")
+        : HIDDEN;
+      const names = [...(all ? hidden : []), ...FILES.map((f) => f.file)];
       if (!/(^| )-\w*l/.test(arg)) return text(names.join("  "));
       return text(
         `total ${names.length}`,
         ...names.map((n) => {
           const f = FILES.find((x) => x.file === n);
           const size = String(f?.size ?? f?.body.length ?? 4096).padStart(6);
-          return `${f ? "-rw-r--r--" : "drwx------"}  david  staff ${size}  ${n}`;
+          return `${f || n === ".bug" ? "-rw-r--r--" : "drwx------"}  david  staff ${size}  ${n}`;
         }),
       );
     }
@@ -140,6 +145,12 @@ export const parse = (raw) => {
     case "less":
     case "more":
       if (!arg) return text(`usage: ${name} <file>   (try: ls)`);
+      // bug bounty: Terminal.js reports the find
+      if (arg === ".bug" && !found().includes("terminal"))
+        return {
+          ...text("🐛 a bug was living in the filesystem.", "squashed."),
+          bug: "terminal",
+        };
       if (/^\.secret/.test(arg))
         return text(
           "a CLI that names variables for you (abandoned at `x2`)",
@@ -223,6 +234,19 @@ export const parse = (raw) => {
         HINT,
       ],
     };
+  // bug bounty: deleting the hidden file squashes it too
+  if (/^rm( -\w+)* (\.\/)?\.bug$/.test(cmd) && !found().includes("terminal"))
+    return {
+      kind: "text",
+      lines: ["🐛 removed '.bug'. squashed."],
+      bug: "terminal",
+    };
+  if (/^rm( -\w+)* \S+$/.test(cmd) && !/^rm -(rf|fr) \//.test(cmd))
+    return text(
+      findFile(cmd.split(" ").pop())
+        ? `rm: ${cmd.split(" ").pop()}: Permission denied`
+        : `rm: ${cmd.split(" ").pop()}: No such file or directory`,
+    );
   if (/^rm -(rf|fr) \/\*?$/.test(cmd)) return { kind: "rm" };
   if (/^(n?vim?|vi)( |$)/.test(cmd)) return { kind: "vim" };
   if (/^git log( --oneline)?$/.test(cmd)) return { kind: "git" };
@@ -282,7 +306,7 @@ const COMMANDS = [
 ];
 const NAMES = FILES.map((f) => f.file);
 const ARGS = {
-  cat: [...NAMES, ".secret_side_projects"],
+  cat: [...NAMES, ".bug", ".secret_side_projects"],
   less: NAMES,
   more: NAMES,
   vim: NAMES,

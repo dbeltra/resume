@@ -17,6 +17,7 @@ import Vim from "./shell/Vim";
 import Clawd from "./claude/ClawdCanvas";
 import ClawdIcon from "../assets/icons/apps/clawd.svg";
 import { animate, hello, sceneFor } from "./claude/clawd";
+import { squash } from "../bugs";
 
 const STEP_MS = 650;
 const DOT = { Plan: "#e0a46e" };
@@ -244,6 +245,7 @@ const Terminal = ({ win, onSayHi, onCrash, onOpen }) => {
       if (typed) setPast((p) => [...p, typed]);
       setBack(0);
       const out = parse(cmd);
+      if (out?.bug) squash(out.bug);
       if (out?.kind === "open") setTimeout(() => onOpen(out.app, out.tab), 300);
       if (out?.kind === "exit") return win.onClose();
       if (out?.kind === "history")

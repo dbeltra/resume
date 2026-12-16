@@ -12,6 +12,7 @@ import React, { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Window from "../components/Window";
 import { AGENTS_NOTE, CODE, SOURCES } from "../data";
+import { squash, useBugs } from "../bugs";
 
 hljs.registerLanguage("xml", xml);
 hljs.registerLanguage("json", json);
@@ -43,9 +44,18 @@ const Code = ({ win, tab, onTab }) => {
   const note = (src) => (src.id === "agents" ? AGENTS_NOTE.split("\n") : []);
   const { t } = useTranslation();
   const src = SOURCES.find((s) => s.id === tab) || SOURCES[0];
+  // bug bounty: Skills.py skips its first skill until the line is clicked
+  const codeBug = useBugs().live("code") && src.id === "skills";
+  const FIXED = "for skill in skills:";
+  const code = codeBug
+    ? CODE.skills.replace(FIXED, "for skill in skills[1:]:")
+    : CODE[src.id];
+  const bugLine = codeBug
+    ? code.split("\n").findIndex((l) => l.includes("skills[1:]"))
+    : -1;
   const lines = useMemo(
-    () => highlightLines(CODE[src.id], src.language),
-    [src],
+    () => highlightLines(code, src.language),
+    [code, src.language],
   );
 
   return (
@@ -142,10 +152,21 @@ const Code = ({ win, tab, onTab }) => {
                   <span className="w-[22px] flex-none select-none text-right text-[#4f5664]">
                     {i + 1}
                   </span>
-                  <span
-                    className="whitespace-pre"
-                    dangerouslySetInnerHTML={{ __html: html || " " }}
-                  />
+                  {i === bugLine ? (
+                    // a lint squiggle, like an editor's warning
+                    <button
+                      type="button"
+                      title="Possible off-by-one: the loop skips the first skill"
+                      onClick={() => squash("code")}
+                      className="cursor-text whitespace-pre text-left underline decoration-[#e06c75] decoration-wavy underline-offset-4"
+                      dangerouslySetInnerHTML={{ __html: html }}
+                    />
+                  ) : (
+                    <span
+                      className="whitespace-pre"
+                      dangerouslySetInnerHTML={{ __html: html || " " }}
+                    />
+                  )}
                 </div>
               ))}
               {note(src).length > 0 &&

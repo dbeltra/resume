@@ -123,6 +123,7 @@ const resources = {
           dock: "Apps",
         },
         apps: {
+          bugs: "The Bug Collection",
           spotify: "Spotify",
           photos: "Photos",
           shelf: "Shelf",
@@ -135,7 +136,40 @@ const resources = {
           pdf: "Preview",
           mail: "Mail",
         },
+        bugs: {
+          intro:
+            "Six bugs are hiding around this desktop. Squash them all and you get a spot in the Hall of Fame.",
+          squashed: "Bug {{n}}/{{total}} squashed",
+          found: "Squashed",
+          hall: "Hall of Fame",
+          hallEmpty: "Nobody yet. Be the first.",
+          doneTitle: "You found every bug",
+          doneBody: "Email me and I'll add you to the Hall of Fame.",
+          email: "Email me",
+          close: "Close",
+          list: {
+            typo: { name: "The typo", hint: "Read the About page closely." },
+            clock: { name: "Time travel", hint: "Keep an eye on the clock." },
+            crawler: {
+              name: "The crawler",
+              hint: "Something crawls by now and then. Look down.",
+            },
+            terminal: {
+              name: "Hidden file",
+              hint: "Some files only show up with ls -a.",
+            },
+            offbyone: {
+              name: "Off by one",
+              hint: "One desktop icon isn't quite in line.",
+            },
+            code: {
+              name: "The linter",
+              hint: "The code editor has a warning nobody fixed.",
+            },
+          },
+        },
         dock: {
+          bugs: "The Bug Collection: bug bounty",
           spotify: "Spotify: what I'm listening to",
           photos: "Photos: from my Instagram",
           shelf: "Shelf: films and books",
@@ -462,6 +496,9 @@ const resources = {
           source: "Streams on stats.fm · stats.fm/dbeltra",
         },
         mail: {
+          bugsSubject: "Bug bounty: 6/6",
+          bugsBody:
+            "Hi David,\n\nI found all six bugs on your site. Add me to the Hall of Fame as: ",
           hiSubject: "Hi from your terminal",
           hiBody:
             "Hi David,\n\nI ran sudo say-hi on your site and it worked. Just stopping by to say hello.\n\n",
@@ -603,6 +640,7 @@ const resources = {
           dock: "Aplicaciones",
         },
         apps: {
+          bugs: "La colección de bugs",
           spotify: "Spotify",
           photos: "Fotos",
           shelf: "Estantería",
@@ -615,7 +653,43 @@ const resources = {
           pdf: "Vista previa",
           mail: "Correo",
         },
+        bugs: {
+          intro:
+            "Hay seis bugs escondidos en este escritorio. Aplástalos todos y entrarás en el Salón de la Fama.",
+          squashed: "Bug {{n}}/{{total}} aplastado",
+          found: "Aplastado",
+          hall: "Salón de la Fama",
+          hallEmpty: "Nadie todavía. Sé el primero.",
+          doneTitle: "Has encontrado todos los bugs",
+          doneBody: "Escríbeme y te añadiré al Salón de la Fama.",
+          email: "Escríbeme",
+          close: "Cerrar",
+          list: {
+            typo: {
+              name: "La errata",
+              hint: "Lee la página About con atención.",
+            },
+            clock: { name: "Viaje en el tiempo", hint: "Vigila el reloj." },
+            crawler: {
+              name: "El bicho",
+              hint: "De vez en cuando algo pasa reptando. Mira abajo.",
+            },
+            terminal: {
+              name: "Archivo oculto",
+              hint: "Algunos archivos solo salen con ls -a.",
+            },
+            offbyone: {
+              name: "Off by one",
+              hint: "Un icono del escritorio no está bien alineado.",
+            },
+            code: {
+              name: "El linter",
+              hint: "El editor de código tiene un aviso que nadie arregló.",
+            },
+          },
+        },
         dock: {
+          bugs: "La colección de bugs: caza de bugs",
           spotify: "Spotify: lo que estoy escuchando",
           photos: "Fotos: de mi Instagram",
           shelf: "Estantería: pelis y libros",
@@ -943,6 +1017,9 @@ const resources = {
           source: "Escuchas en stats.fm · stats.fm/dbeltra",
         },
         mail: {
+          bugsSubject: "Caza de bugs: 6/6",
+          bugsBody:
+            "Hola David,\n\nHe encontrado los seis bugs de tu web. Añádeme al Salón de la Fama como: ",
           hiSubject: "Hola desde tu terminal",
           hiBody:
             "Hola David,\n\nHe ejecutado sudo say-hi en tu web y ha funcionado. Solo pasaba a saludar.\n\n",
@@ -1086,6 +1163,7 @@ const resources = {
           dock: "Aplicacions",
         },
         apps: {
+          bugs: "La col·lecció de bugs",
           spotify: "Spotify",
           photos: "Fotos",
           shelf: "Prestatge",
@@ -1098,7 +1176,43 @@ const resources = {
           pdf: "Previsualització",
           mail: "Correu",
         },
+        bugs: {
+          intro:
+            "Hi ha sis bugs amagats en aquest escriptori. Aixafa'ls tots i entraràs al Saló de la Fama.",
+          squashed: "Bug {{n}}/{{total}} aixafat",
+          found: "Aixafat",
+          hall: "Saló de la Fama",
+          hallEmpty: "Ningú encara. Sigues el primer.",
+          doneTitle: "Has trobat tots els bugs",
+          doneBody: "Escriu-me i t'afegiré al Saló de la Fama.",
+          email: "Escriu-me",
+          close: "Tancar",
+          list: {
+            typo: {
+              name: "L'errata",
+              hint: "Llegeix la pàgina About amb atenció.",
+            },
+            clock: { name: "Viatge en el temps", hint: "Vigila el rellotge." },
+            crawler: {
+              name: "La bestiola",
+              hint: "De tant en tant alguna cosa hi passa arrossegant-se. Mira avall.",
+            },
+            terminal: {
+              name: "Fitxer ocult",
+              hint: "Alguns fitxers només surten amb ls -a.",
+            },
+            offbyone: {
+              name: "Off by one",
+              hint: "Una icona de l'escriptori no està ben alineada.",
+            },
+            code: {
+              name: "El linter",
+              hint: "L'editor de codi té un avís que ningú no ha arreglat.",
+            },
+          },
+        },
         dock: {
+          bugs: "La col·lecció de bugs: caça de bugs",
           spotify: "Spotify: el que estic escoltant",
           photos: "Fotos: del meu Instagram",
           shelf: "Prestatge: pel·lis i llibres",
@@ -1425,6 +1539,9 @@ const resources = {
           source: "Escoltes a stats.fm · stats.fm/dbeltra",
         },
         mail: {
+          bugsSubject: "Caça de bugs: 6/6",
+          bugsBody:
+            "Hola David,\n\nHe trobat els sis bugs de la teva web. Afegeix-me al Saló de la Fama com a: ",
           hiSubject: "Hola des del teu terminal",
           hiBody:
             "Hola David,\n\nHe executat sudo say-hi a la teva web i ha funcionat. Només passava a saludar.\n\n",

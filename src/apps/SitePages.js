@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { JOB_CASES, JOB_LOGOS, JOB_STACKS, SKILLS } from "../data";
 import { CASES } from "./Projects";
 import { pattern } from "./projects/pattern";
+import { squash, useBugs } from "../bugs";
 
 // The website shown inside the Browser app (and on phones). A spec sheet:
 // a dark band in the desktop's own dark, then a white sheet of numbered
@@ -138,6 +139,7 @@ const About = ({ onOpenProject, onOpenCv }) => {
     ["since", "2014"],
     ["now", "011h"],
   ];
+  const bugs = useBugs();
   const paragraphs = [
     ...t("aboutDescription", { returnObjects: true }),
     ...t("skillsDescription", { returnObjects: true }),
@@ -194,7 +196,21 @@ const About = ({ onOpenProject, onOpenCv }) => {
                     />
                   </span>
                 )}
-                {v}
+                {k === "role" && bugs.live("typo") ? (
+                  // bug bounty: a typo you can fix by clicking it
+                  <span>
+                    {v.replace(/Engineer$/, "")}
+                    <button
+                      type="button"
+                      onClick={() => squash("typo")}
+                      className="cursor-text"
+                    >
+                      Enginer
+                    </button>
+                  </span>
+                ) : (
+                  v
+                )}
               </dd>
             </div>
           ))}

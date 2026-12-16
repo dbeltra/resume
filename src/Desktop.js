@@ -14,6 +14,10 @@ import Shelf from "./apps/Shelf";
 import Projects from "./apps/Projects";
 import { useFeed } from "./desktop/feed";
 import Trash from "./apps/Trash";
+import Bugs from "./apps/Bugs";
+import BugCrawler from "./desktop/BugCrawler";
+import BugToast from "./desktop/BugToast";
+import { bounty, squash, useBugs } from "./bugs";
 import { desktopReducer, initialState, currentPage } from "./desktopState";
 import { useResponsive } from "./hooks/useResponsive";
 import { PAGES, SKILLS, CODE } from "./data";
@@ -70,6 +74,7 @@ const LINK_APPS = {
   claude: "claude",
   code: "code",
   trash: "trash",
+  bugs: "bugs",
 };
 
 const usePageParam = () => {
@@ -81,6 +86,8 @@ const usePageParam = () => {
 // phones an iOS-style home screen where each app opens full screen.
 const Desktop = ({ phone }) => {
   const { t } = useTranslation();
+  bounty.on = !phone; // the bug bounty lives on the desktop only
+  const bugs = useBugs();
   const navigate = useNavigate();
   const routePage = usePageParam();
   const param = useParams().page;
@@ -138,7 +145,7 @@ const Desktop = ({ phone }) => {
   // Photos only shows up once Instagram has been synced at least once
   const hasPhotos = useFeed("photos").items?.length > 0;
 
-  // n bumps to remount Mail with a fresh draft of that kind ("hi", "suggest")
+  // n bumps to remount Mail with a fresh draft of that kind ("hi", "suggest", "bugs")
   const [draft, setDraft] = useState({ n: 0 });
   const writeMail = (kind) => {
     setDraft((d) => ({ n: d.n + 1, kind }));
@@ -237,6 +244,7 @@ const Desktop = ({ phone }) => {
       "pdf",
       "projects",
       "mail",
+      "bugs",
       "trash",
     ].map((id) => ({
       id: `app-${id}`,
@@ -335,7 +343,10 @@ const Desktop = ({ phone }) => {
     onHover: (id, x, y) => setOverTrash(onTrash(x, y)),
     onDrop: (id, x, y) => {
       setOverTrash(false);
-      if (!onTrash(x, y)) return false;
+      if (!onTrash(x, y)) {
+        if (id === "agents") squash("offbyone"); // moved it: back in line
+        return false;
+      }
       // folders you made yourself really go; everything else is furniture
       if (id.startsWith("folder:"))
         setFolders((f) => f.filter((name) => `folder:${name}` !== id));
@@ -536,6 +547,7 @@ const Desktop = ({ phone }) => {
       )}
       {/* desktop only: phones have no Trash */}
       {!phone && state.open.trash && <Trash win={win("trash")} />}
+      {!phone && state.open.bugs && <Bugs win={win("bugs")} />}
     </>
   );
 
@@ -606,7 +618,12 @@ const Desktop = ({ phone }) => {
 
       <nav aria-label={t("desktop.labels.files")} className="contents">
         {files.map((f, i) => {
-          const { x, y } = icons.spot(f.id, i);
+          const { x: x0, y } = icons.spot(f.id, i);
+          // bug bounty: Agents.md sits 8px out of line until it's moved
+          const x =
+            f.id === "agents" && bugs.live("offbyone") && !icons.saved(f.id)
+              ? x0 - 8
+              : x0;
           return (
             <button
               key={f.id}
@@ -704,7 +721,13 @@ const Desktop = ({ phone }) => {
           onClose={() => setCtx(null)}
           items={[
             { label: t("desktop.ctx.newFolder"), act: newFolder },
-            { label: t("desktop.ctx.cleanUp"), act: icons.reset },
+            {
+              label: t("desktop.ctx.cleanUp"),
+              act: () => {
+                icons.reset();
+                squash("offbyone");
+              },
+            },
             "-",
             { label: t("desktop.ctx.getInfo"), act: () => setAbout(true) },
             { label: t("desktop.ctx.wallpaper"), act: nextWall },
@@ -716,6 +739,8 @@ const Desktop = ({ phone }) => {
       )}
       <ShakeCursor />
       <Notifications onOpen={open} />
+      <BugCrawler />
+      <BugToast onEmail={() => writeMail("bugs")} />
       {spot && <Spotlight items={spotItems()} onClose={() => setSpot(false)} />}
       {about && (
         <AboutDialog

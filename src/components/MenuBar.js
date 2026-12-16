@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import OsIcon from "../assets/icons/icon-d.png";
+import { bugsNow, squash, useBugs } from "../bugs";
 
 const LANGS = { en: "English", es: "Español", ca: "Català" };
 
@@ -18,6 +19,28 @@ const MenuBar = ({
 }) => {
   const { t, i18n } = useTranslation();
   const lang = i18n.resolvedLanguage || i18n.language;
+
+  // the clock ticks; now and then (bug bounty) it shows an impossible time
+  const [, setTick] = useState(0);
+  const [glitch, setGlitch] = useState(false);
+  const clockBug = useBugs().live("clock");
+  useEffect(() => {
+    const id = setInterval(() => setTick((n) => n + 1), 15000);
+    return () => clearInterval(id);
+  }, []);
+  useEffect(() => {
+    if (!clockBug) return setGlitch(false);
+    if (bugsNow()) return setGlitch(true);
+    let off;
+    const id = setInterval(() => {
+      setGlitch(true);
+      off = setTimeout(() => setGlitch(false), 6000);
+    }, 75000);
+    return () => {
+      clearInterval(id);
+      clearTimeout(off);
+    };
+  }, [clockBug]);
 
   const menus = [
     {
@@ -156,15 +179,26 @@ const MenuBar = ({
             </i>
           </button>
           <span className="font-semibold uppercase">{lang}</span>
-          <span>
-            {new Date().toLocaleString(lang, {
-              weekday: "short",
-              day: "numeric",
-              month: "short",
-              hour: "2-digit",
-              minute: "2-digit",
-            })}
-          </span>
+          {glitch ? (
+            <button type="button" onClick={() => squash("clock")}>
+              {new Date().toLocaleString(lang, {
+                weekday: "short",
+                day: "numeric",
+                month: "short",
+              })}{" "}
+              25:61
+            </button>
+          ) : (
+            <span>
+              {new Date().toLocaleString(lang, {
+                weekday: "short",
+                day: "numeric",
+                month: "short",
+                hour: "2-digit",
+                minute: "2-digit",
+              })}
+            </span>
+          )}
         </div>
       </header>
       {menu && (

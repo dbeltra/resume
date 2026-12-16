@@ -7,6 +7,7 @@ import MailIcon from "../assets/icons/apps/mail.png";
 import ClaudeIcon from "../assets/icons/apps/claude.png";
 import CaseIcon from "../assets/icons/apps/case.png";
 import SpotifyIcon from "../assets/icons/apps/spotify.png"; // Spotify brand asset
+import BugsIcon from "../assets/icons/apps/bugs.svg"; // drawn for the site
 
 // App icons: Flaticon, free licence with attribution (see the credit link).
 // Every app sits on the same rounded-square tile, like macOS/iOS.
@@ -30,6 +31,12 @@ export const APPS = {
     img: "h-[78%] w-[78%]",
   },
   mail: { icon: MailIcon, tile: "bg-white", img: "h-[76%] w-[76%]" },
+  // the bug bounty: a magnifier over a bug, on the specimen case's cream
+  bugs: {
+    icon: BugsIcon,
+    tile: "bg-[linear-gradient(155deg,#fbf5e8,#eadcbd_55%,#d4bd8e)]",
+    img: "h-[94%] w-[94%]",
+  },
 };
 
 // size: tailwind classes for the tile box, e.g. "h-12 w-12 rounded-[11px]"
@@ -46,9 +53,9 @@ const AppTile = ({
     <span
       className={`flex flex-none items-center justify-center overflow-hidden shadow-[0_2px_6px_rgba(0,0,0,0.25),inset_0_0_0_0.5px_rgba(0,0,0,0.12)] ${size} ${a.tile}`}
     >
-      {emoji ? (
+      {emoji || a.emoji ? (
         <span aria-hidden="true" className="text-[34px] leading-none">
-          {emoji}
+          {emoji || a.emoji}
         </span>
       ) : (
         <img src={a.icon} alt="" className={`object-contain ${a.img}`} />
