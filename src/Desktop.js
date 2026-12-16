@@ -77,6 +77,17 @@ const LINK_APPS = {
   bugs: "bugs",
 };
 
+// the share pages in public/<slug>/ that carry each app's link preview
+const SHARE = {
+  projects: "projects",
+  photos: "photos",
+  shelf: "shelf",
+  spotify: "music",
+  bugs: "bugs",
+  term: "terminal",
+  claude: "claude",
+};
+
 const usePageParam = () => {
   const { page } = useParams();
   return PAGES.includes(page) ? page : "about";
@@ -593,6 +604,7 @@ const Desktop = ({ phone }) => {
       )}
       <MenuBar
         appName={front ? t(`desktop.apps.${front}`) : "David Beltrà"}
+        shareUrl={`https://davidbeltra.com/${SHARE[front] || ""}`}
         menu={state.menu}
         onMenu={(id) => dispatch({ type: "menu", id })}
         onOpen={open}

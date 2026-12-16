@@ -16,6 +16,7 @@ const MenuBar = ({
   onRestart,
   onShutDown,
   onSpotlight,
+  shareUrl,
 }) => {
   const { t, i18n } = useTranslation();
   const lang = i18n.resolvedLanguage || i18n.language;
@@ -70,6 +71,15 @@ const MenuBar = ({
           label: t("desktop.menu.newMessage"),
           hint: "Mail",
           act: () => onOpen("mail"),
+        },
+        {
+          // the link with the front window's preview card (see public/og)
+          label: t("desktop.menu.copyLink"),
+          hint: shareUrl.replace("https://", ""),
+          act: () => {
+            navigator.clipboard?.writeText(shareUrl);
+            onMenu(null);
+          },
         },
         { label: t("desktop.menu.closeAll"), act: onCloseAll },
       ],
