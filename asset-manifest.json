@@ -1,8 +1,8 @@
 {
   "files": {
-    "main.css": "/static/css/main.5e5b6639.css",
-    "main.js": "/static/js/main.7e992736.js",
-    "static/js/453.f19e9853.chunk.js": "/static/js/453.f19e9853.chunk.js",
+    "main.css": "/static/css/main.5ed36b01.css",
+    "main.js": "/static/js/main.95ec38cb.js",
+    "static/js/453.90c38bfe.chunk.js": "/static/js/453.90c38bfe.chunk.js",
     "static/media/shore.jpg": "/static/media/shore.7821c11cd7e56209aca0.jpg",
     "static/media/forest.jpg": "/static/media/forest.744466f8dbbdba140ec5.jpg",
     "static/media/stars.jpg": "/static/media/stars.822d7efac88b8d3b6a58.jpg",
@@ -33,23 +33,30 @@
     "static/media/spotify.png": "/static/media/spotify.85ded5affd3ece67e3dc.png",
     "static/media/claude.png": "/static/media/claude.12f31736474092f83a62.png",
     "static/media/adobe.png": "/static/media/adobe.27596779793046c19109.png",
+    "static/media/crawler.png": "/static/media/crawler.af13aad37a8141f68399.png",
+    "static/media/typo.png": "/static/media/typo.383b9ee5e98d4191f7fe.png",
+    "static/media/terminal.png": "/static/media/terminal.e927803eed8f5c2cd56b.png",
+    "static/media/clock.png": "/static/media/clock.8e58d925d9989207f75c.png",
     "static/media/puzzle.png": "/static/media/puzzle.cb202ddd8ed2e5207e8a.png",
     "static/media/git.png": "/static/media/git.7f54640113ee8f7463bd.png",
     "static/media/rust.png": "/static/media/rust.c83e4e2e3eb246b69495.png",
+    "static/media/offbyone.png": "/static/media/offbyone.4bb27b840679620f8e34.png",
+    "static/media/code.png": "/static/media/code.63789f1ba1190a27f111.png",
     "static/media/planck.png": "/static/media/planck.0c56106d26d77ee0cbfb.png",
     "index.html": "/index.html",
+    "static/media/bugs.svg": "/static/media/bugs.aaac3f1db0d8000e61eb53d771b442de.svg",
     "static/media/clawd.svg": "/static/media/clawd.96c4081d5c08bb0922497e8aa8ab02da.svg",
     "static/media/code.svg": "/static/media/code.b41105e38b1454fff1e7eb4bd7e08919.svg",
     "static/media/doc-txt.svg": "/static/media/doc-txt.055efe5a85cd954bbe285e693a4bfdcd.svg",
     "static/media/doc-md.svg": "/static/media/doc-md.8f31c6b3422b87822b28d58a4be40ec2.svg",
     "static/media/doc-pdf.svg": "/static/media/doc-pdf.9f27d30bf423c9140a156d0689ef1cb7.svg",
     "static/media/icon-d.svg": "/static/media/icon-d.defa5c7a62b98606991729cd54f81dc0.svg",
-    "main.5e5b6639.css.map": "/static/css/main.5e5b6639.css.map",
-    "main.7e992736.js.map": "/static/js/main.7e992736.js.map",
-    "453.f19e9853.chunk.js.map": "/static/js/453.f19e9853.chunk.js.map"
+    "main.5ed36b01.css.map": "/static/css/main.5ed36b01.css.map",
+    "main.95ec38cb.js.map": "/static/js/main.95ec38cb.js.map",
+    "453.90c38bfe.chunk.js.map": "/static/js/453.90c38bfe.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.5e5b6639.css",
-    "static/js/main.7e992736.js"
+    "static/css/main.5ed36b01.css",
+    "static/js/main.95ec38cb.js"
   ]
 }

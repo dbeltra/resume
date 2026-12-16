@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- handle -->
+  <g transform="rotate(-45 46 46)">
+    <rect x="42.5" y="34" width="7" height="8" rx="1.5" fill="#b9a27a"/>
+    <rect x="41" y="41" width="10" height="20" rx="5" fill="#5c4630"/>
+    <rect x="46" y="41" width="5" height="20" rx="2.5" fill="#46351f"/>
+  </g>
+  <!-- lens ring, glass with a soft shade -->
+  <circle cx="27" cy="27" r="19" fill="#5c4630"/>
+  <path d="M27 8 A19 19 0 0 1 40.4 40.4 L27 27 Z" fill="#46351f"/>
+  <circle cx="27" cy="27" r="14.5" fill="#fbf7ee"/>
+  <path d="M37.3 16.7 A14.5 14.5 0 0 1 16.7 37.3 A16 16 0 0 0 37.3 16.7 Z" fill="#e9dfca"/>
+  <!-- the bug -->
+  <g stroke="#3b2f22" stroke-width="1.8" stroke-linecap="round" fill="none">
+    <path d="M24.5 19.5 L22.5 16.5 M29.5 19.5 L31.5 16.5"/>
+    <path d="M21.5 24 L17.5 22.5 M21 28.5 L16.5 28.5 M21.5 33 L17.5 35"/>
+    <path d="M32.5 24 L36.5 22.5 M33 28.5 L37.5 28.5 M32.5 33 L36.5 35"/>
+  </g>
+  <circle cx="27" cy="21.5" r="3.2" fill="#3b2f22"/>
+  <ellipse cx="27" cy="29" rx="6.5" ry="7.5" fill="#e5534b"/>
+  <path d="M27 21.5 A6.5 7.5 0 0 1 27 36.5 Z" fill="#c63d36"/>
+  <circle cx="24.3" cy="27" r="1.1" fill="#3b2f22"/>
+  <circle cx="29.7" cy="31" r="1.1" fill="#3b2f22"/>
+</svg>
