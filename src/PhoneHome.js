@@ -4,6 +4,7 @@ import AppTile from "./components/AppTile";
 import NowPlaying from "./desktop/NowPlaying";
 import FolderIcon from "./assets/icons/apps/folder.png";
 import FileIcon from "./assets/icons/apps/doc-md.svg";
+import { AboutFace } from "./season";
 import PhotosIcon from "./assets/icons/apps/photos.png";
 import BooksIcon from "./assets/icons/apps/books.png";
 import GithubIcon from "./assets/icons/mono/github.png";
@@ -26,7 +27,7 @@ const PhoneHome = ({ onOpen, onGo, page, hasPhotos }) => {
     // the CV is a tap away from About (Contact's CV.pdf link)
     {
       label: t("aboutTitle"),
-      emoji: "👨🏻‍💻",
+      emoji: <AboutFace />,
       tile: "bg-[linear-gradient(155deg,#9dbcf0,#7094db_55%,#3f5fa8)]", // the site's blue (secondary)
       act: () => onGo("about"),
     },
