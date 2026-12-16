@@ -6,6 +6,7 @@
 // so the Action stops before deploying and the live site keeps its last data.
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
+import sharp from "sharp";
 
 const OUT = new URL("../public/feeds/", import.meta.url);
 const LETTERBOXD_USER = process.env.LETTERBOXD_USER || "dbeltra";
@@ -146,7 +147,9 @@ const get = async (url, opts = {}, retries = 2) => {
 };
 
 // download each item's image next to the JSON; the site links the local copy
-const save = async (name, items) => {
+// thumbs: also write a 480px copy for grids, so a phone doesn't pull every
+// full-size image just to show a tile
+const save = async (name, items, { thumbs = false } = {}) => {
   const dir = new URL(`${name}/`, OUT);
   await rm(dir, { recursive: true, force: true });
   await mkdir(dir, { recursive: true });
@@ -161,7 +164,17 @@ const save = async (name, items) => {
     const file = `${name}/${String(i).padStart(2, "0")}.${ext}`;
     const buf = Buffer.from(await (await get(image)).arrayBuffer());
     await writeFile(new URL(file, OUT), buf);
-    out.push({ ...it, src: `feeds/${file}` });
+    const thumb = file.replace(/\.\w+$/, ".thumb.jpg");
+    if (thumbs)
+      await sharp(buf)
+        .resize({ width: 480, withoutEnlargement: true })
+        .jpeg({ quality: 78, progressive: true })
+        .toFile(new URL(thumb, OUT).pathname);
+    out.push({
+      ...it,
+      src: `feeds/${file}`,
+      ...(thumbs && { thumb: `feeds/${thumb}` }),
+    });
   }
   await writeFile(
     new URL(`${name}.json`, OUT),
@@ -433,7 +446,8 @@ const main = async () => {
   ];
   await save("shelf", shelf);
 
-  if (INSTAGRAM_TOKEN) await save("photos", await instagram(INSTAGRAM_TOKEN));
+  if (INSTAGRAM_TOKEN)
+    await save("photos", await instagram(INSTAGRAM_TOKEN), { thumbs: true });
   else console.log("instagram: no INSTAGRAM_TOKEN, skipped");
 };
 

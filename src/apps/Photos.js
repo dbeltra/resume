@@ -72,13 +72,18 @@ const Photos = ({ win }) => {
                     type="button"
                     aria-label={p.caption || t("desktop.photos.photo")}
                     onClick={() => setOpen(i)}
-                    className="block aspect-square w-full overflow-hidden"
+                    className="block aspect-square w-full overflow-hidden bg-white/5"
                   >
+                    {/* fades in whole instead of painting in strips */}
                     <img
-                      src={feedSrc(p.src)}
+                      src={feedSrc(p.thumb || p.src)}
                       alt=""
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.04]"
+                      decoding="async"
+                      onLoad={(e) =>
+                        e.currentTarget.classList.remove("opacity-0")
+                      }
+                      className="size-full object-cover opacity-0 transition duration-300 hover:scale-[1.04]"
                     />
                   </button>
                 </li>
