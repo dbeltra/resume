@@ -710,6 +710,8 @@ const API =
     ? "https://api.davidbeltra.com"
     : process.env.REACT_APP_STATS_API;
 
+const posting = new Set(); // days whose total is on its way
+
 const NextIn = () => {
   const { t } = useTranslation();
   const [now, setNow] = useState(Date.now);
@@ -911,9 +913,11 @@ const PixelPerfect = ({ win }) => {
   const [stats, setStats] = useState(null);
   useEffect(() => {
     if (!done || !API) return;
-    const key = `pixel:sent:${n}`;
+    // marked only once the service has it, so a failed send is retried
+    const key = `pixel:posted:${n}`;
     const sent = localStorage.getItem(key);
-    localStorage.setItem(key, "1"); // before the request: dev runs effects twice
+    if (!sent && posting.has(n)) return; // dev runs effects twice
+    if (!sent) posting.add(n);
     const sum = Math.round(total * 10) / 10;
     fetch(
       sent ? `${API}/pixel?day=${n}&total=${sum}` : `${API}/pixel`,
@@ -925,9 +929,14 @@ const PixelPerfect = ({ win }) => {
             body: JSON.stringify({ day: n, total: sum }),
           },
     )
-      .then((res) => (res.ok ? res.json() : null))
+      .then((res) => {
+        if (!res.ok) return null;
+        if (!sent) localStorage.setItem(key, "1");
+        return res.json();
+      })
       .then(setStats)
-      .catch(() => {}); // offline or over the free limit: no stats today
+      .catch(() => {}) // offline or over the free limit: no stats today
+      .finally(() => posting.delete(n));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [done, n]);
 
@@ -1044,7 +1053,7 @@ const PixelPerfect = ({ win }) => {
                 {total.toFixed(1)}
                 <span className="text-[#e63312]">px</span>
               </p>
-              {stats && <Stats s={stats} />}
+              {stats?.players > 0 && <Stats s={stats} />}
             </div>
             <p className="mt-2 text-[20px] font-bold tracking-tight">
               {t(`desktop.pixel.rating.${rating < 0 ? 3 : rating}`)}

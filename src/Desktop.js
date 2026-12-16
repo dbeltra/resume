@@ -760,7 +760,7 @@ const Desktop = ({ phone }) => {
         />
       )}
       <ShakeCursor />
-      <Notifications onOpen={open} />
+      <Notifications onOpen={open} quiet={covered && frontId === "pixel"} />
       <BugCrawler />
       <BugToast onEmail={() => writeMail("bugs")} />
       {spot && <Spotlight items={spotItems()} onClose={() => setSpot(false)} />}

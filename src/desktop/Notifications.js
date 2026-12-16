@@ -20,7 +20,8 @@ const seen = () => {
   }
 };
 
-const Notifications = ({ onOpen }) => {
+// quiet: do not disturb (the game full screen); ones due meanwhile are skipped
+const Notifications = ({ onOpen, quiet = false }) => {
   const { t } = useTranslation();
   const [now, setNow] = useState(null);
 
@@ -46,7 +47,7 @@ const Notifications = ({ onOpen }) => {
     return () => clearTimeout(id);
   }, [now]);
 
-  if (!now) return null;
+  if (!now || quiet) return null;
   const act = {
     mail: () => onOpen("mail"),
     term: () => onOpen("term"),
