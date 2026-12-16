@@ -563,7 +563,7 @@ const Desktop = ({ phone }) => {
       {/* desktop only: phones have no Trash */}
       {!phone && state.open.trash && <Trash win={win("trash")} />}
       {!phone && state.open.bugs && <Bugs win={win("bugs")} />}
-      {!phone && state.open.pixel && (
+      {state.open.pixel && (
         // davidbeltra.com/pixel lands straight in the game, full size
         <PixelPerfect
           win={{ ...win("pixel"), startMaximized: linkedApp === "pixel" }}

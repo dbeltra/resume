@@ -54,6 +54,11 @@ const PhoneHome = ({ onOpen, onGo, page, hasPhotos }) => {
       act: () => onOpen("projects"),
     },
     {
+      label: t("desktop.apps.pixel"),
+      app: "pixel",
+      act: () => onOpen("pixel"),
+    },
+    {
       label: "Agents.md",
       icon: FileIcon,
       tile: "bg-[#262932]", // dark, so the white page icon stands out

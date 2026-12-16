@@ -735,6 +735,7 @@ const NextIn = () => {
 
 // Pixel Perfect: four judge-by-eye rounds a day, scored in pixels off.
 const PixelPerfect = ({ win }) => {
+  const phone = !!win.phone; // a full-screen sheet on phones
   const { t } = useTranslation();
   const { n, done, streak, finish } = useDaily("pixel");
   const [rounds] = useState(() => makeRounds(n));
@@ -826,11 +827,14 @@ const PixelPerfect = ({ win }) => {
   const down = (e) => {
     if (locked || done) return;
     e.currentTarget.setPointerCapture(e.pointerId);
-    drag.current = { x: e.clientX, y: e.clientY, v };
+    // the canvas shrinks to fit a phone: scale the drag back to canvas units
+    const k = W / e.currentTarget.getBoundingClientRect().width;
+    drag.current = { x: e.clientX, y: e.clientY, v, k };
   };
   const onMove = (e) => {
     const d = drag.current;
-    if (d) setV(move(round, d.v, e.clientX - d.x, e.clientY - d.y));
+    if (d)
+      setV(move(round, d.v, (e.clientX - d.x) * d.k, (e.clientY - d.y) * d.k));
   };
   const lock = () => {
     drag.current = null;
@@ -902,6 +906,8 @@ const PixelPerfect = ({ win }) => {
     ],
   ];
   const [copied, setCopied] = useState(false);
+  // phones have a share sheet that knows the user's own apps
+  const sheet = phone && !!navigator.share;
   const share = () => {
     copy(`${text}\n${URL}`);
     setCopied(true);
@@ -950,6 +956,19 @@ const PixelPerfect = ({ win }) => {
       rect={{ w: 580, h: 500 }}
       className="border border-[#141414] bg-[#f2efe8] text-[#141414]"
       barClassName="h-11 border-b border-[#141414] bg-[#f2efe8]"
+      phoneToolbar={
+        <button
+          type="button"
+          onClick={() => {
+            localStorage.setItem(MUTE, muted ? "0" : "1");
+            setMuted(!muted);
+          }}
+          aria-pressed={!muted}
+          className="px-2 text-[11px] font-bold uppercase tracking-[0.12em] text-white/70"
+        >
+          {t(muted ? "desktop.pixel.muted" : "desktop.pixel.sound")}
+        </button>
+      }
       toolbar={
         <span
           style={{ fontFamily: SANS }}
@@ -990,7 +1009,11 @@ const PixelPerfect = ({ win }) => {
       <div
         style={{ fontFamily: SANS }}
         // one window-sized column, centred when maximized
-        className="m-auto flex max-h-[460px] w-full max-w-[580px] flex-1 flex-col px-[30px] pb-6 pt-5"
+        className={
+          phone
+            ? "flex w-full flex-1 flex-col overflow-y-auto px-5 pb-5 pt-4"
+            : "m-auto flex max-h-[460px] w-full max-w-[580px] flex-1 flex-col px-[30px] pb-6 pt-5"
+        }
       >
         {!done && !started ? (
           <>
@@ -1048,8 +1071,14 @@ const PixelPerfect = ({ win }) => {
                 </span>
               )}
             </p>
-            <div className="mt-1 flex items-end justify-between">
-              <p className="text-[88px] font-bold leading-[0.95] tracking-[-0.04em] tabular-nums">
+            <div
+              className={
+                phone
+                  ? "mt-1 flex flex-col gap-3"
+                  : "mt-1 flex items-end justify-between"
+              }
+            >
+              <p className="text-[72px] font-bold sm:text-[88px] leading-[0.95] tracking-[-0.04em] tabular-nums">
                 {total.toFixed(1)}
                 <span className="text-[#e63312]">px</span>
               </p>
@@ -1065,7 +1094,8 @@ const PixelPerfect = ({ win }) => {
                     type="button"
                     disabled={!done.vs}
                     onClick={() => openReview(k)}
-                    className="group flex w-full items-baseline gap-4 px-3 py-2 text-left text-[14px] enabled:hover:bg-[#141414] enabled:hover:text-[#f2efe8]"
+                    // phones keep :hover after a tap, so the highlight is desktop only
+                    className={`group flex w-full items-baseline gap-4 px-3 py-2 text-left text-[14px] ${phone ? "" : "enabled:hover:bg-[#141414] enabled:hover:text-[#f2efe8]"}`}
                   >
                     <span className="w-6 font-bold tabular-nums">
                       {String(k + 1).padStart(2, "0")}
@@ -1075,7 +1105,7 @@ const PixelPerfect = ({ win }) => {
                     </span>
                     <span
                       style={{ color: scoreInk(all[k]) }}
-                      className="font-bold tabular-nums group-enabled:group-hover:!text-[#f2efe8]"
+                      className={`font-bold tabular-nums ${phone ? "" : "group-enabled:group-hover:!text-[#f2efe8]"}`}
                     >
                       {px(all[k])}
                     </span>
@@ -1090,21 +1120,37 @@ const PixelPerfect = ({ win }) => {
                 </span>
                 <NextIn />
               </p>
-              <div className="grid grid-cols-5 gap-2">
+              <div
+                className={`grid gap-2 ${sheet ? "grid-cols-2" : phone ? "grid-cols-3" : "grid-cols-5"}`}
+              >
                 <button type="button" onClick={share} className={btn}>
                   {t(copied ? "desktop.pixel.copied" : "desktop.pixel.copy")}
                 </button>
-                {SHARE_TO.map(([name, href]) => (
-                  <a
-                    key={name}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`${label} border border-[#141414] py-[7px] text-center hover:bg-[#141414] hover:text-[#f2efe8]`}
+                {sheet && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      navigator
+                        .share({ text: `${text}\n${URL}` })
+                        .catch(() => {})
+                    }
+                    className={`${label} border border-[#141414] py-[7px]`}
                   >
-                    {name}
-                  </a>
-                ))}
+                    {t("desktop.pixel.shareTo")}
+                  </button>
+                )}
+                {!sheet &&
+                  SHARE_TO.map(([name, href]) => (
+                    <a
+                      key={name}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`${label} border border-[#141414] py-[7px] text-center hover:bg-[#141414] hover:text-[#f2efe8]`}
+                    >
+                      {name}
+                    </a>
+                  ))}
               </div>
             </div>
           </>
@@ -1124,11 +1170,12 @@ const PixelPerfect = ({ win }) => {
                 width={W}
                 height={H}
                 viewBox={viewBox}
+                // fills the column, down to a phone's width; same aspect
                 onPointerDown={down}
                 onPointerMove={onMove}
                 onPointerUp={() => (drag.current = null)}
                 style={{ background: "#faf8f3" }}
-                className={`block touch-none select-none outline outline-1 outline-[#141414] ${locked ? "" : "cursor-grab active:cursor-grabbing"}`}
+                className={`block h-auto w-full touch-none select-none outline outline-1 outline-[#141414] ${locked ? "" : "cursor-grab active:cursor-grabbing"}`}
                 fontFamily={SANS}
               >
                 <Scene round={round} v={v} locked={locked && !hidden} />
@@ -1147,7 +1194,7 @@ const PixelPerfect = ({ win }) => {
                 />
               )}
             </div>
-            <div className="mt-4 flex items-center justify-between">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
               <span className="flex items-baseline gap-3">
                 {hidden ? null : locked ? (
                   <span
