@@ -492,6 +492,51 @@ const Scene = ({ round, v, locked }) => {
 };
 
 // time left until local midnight, when the next puzzle comes out
+// everyone's totals today in 2.5px bins up to 40px+, yours in red
+const BINS = 16;
+const binOf = (band) => Math.min(BINS - 1, Math.floor(band / 5)); // band = 0.5px
+const Stats = ({ s }) => {
+  const { t, i18n } = useTranslation();
+  const bins = Array(BINS).fill(0);
+  s.bands.forEach(([b, k]) => (bins[binOf(b)] += k));
+  const max = Math.max(...bins);
+  return (
+    <div className="w-[230px] pb-1.5">
+      <div className="flex h-[30px] items-end gap-[2px] border-b border-[#141414]">
+        {bins.map((k, i) => (
+          <span
+            key={i}
+            className="flex-1"
+            style={{
+              height: `${(k / max) * 100}%`,
+              minHeight: k ? 2 : 0,
+              background: i === binOf(s.band) ? RED : INK,
+            }}
+          />
+        ))}
+      </div>
+      <p className="mt-2 whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.12em]">
+        {t("desktop.pixel.played", {
+          count: s.players,
+          n: s.players.toLocaleString(i18n.language),
+        })}{" "}
+        · {t("desktop.pixel.avg", { px: px(s.avg) })}
+      </p>
+      <p className="text-[13px] text-[#141414]/60">
+        {s.beat === null
+          ? t("desktop.pixel.first")
+          : t("desktop.pixel.beat", { p: s.beat })}
+      </p>
+    </div>
+  );
+};
+
+// the stats service; off locally unless REACT_APP_STATS_API points at one
+const API =
+  window.location.hostname === "davidbeltra.com"
+    ? "https://api.davidbeltra.com"
+    : process.env.REACT_APP_STATS_API;
+
 const NextIn = () => {
   const { t } = useTranslation();
   const [now, setNow] = useState(Date.now);
@@ -689,6 +734,30 @@ const PixelPerfect = ({ win }) => {
   };
   const rating = RATINGS.findIndex((x) => total < x);
 
+  // send today's total once, then read the day's numbers back
+  const [stats, setStats] = useState(null);
+  useEffect(() => {
+    if (!done || !API) return;
+    const key = `pixel:sent:${n}`;
+    const sent = localStorage.getItem(key);
+    localStorage.setItem(key, "1"); // before the request: dev runs effects twice
+    const sum = Math.round(total * 10) / 10;
+    fetch(
+      sent ? `${API}/pixel?day=${n}&total=${sum}` : `${API}/pixel`,
+      sent
+        ? undefined
+        : {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ day: n, total: sum }),
+          },
+    )
+      .then((res) => (res.ok ? res.json() : null))
+      .then(setStats)
+      .catch(() => {}); // offline or over the free limit: no stats today
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [done, n]);
+
   const label = "text-[11px] font-bold uppercase tracking-[0.12em]";
   const btn = `${label} bg-[#141414] px-4 py-2 text-[#f2efe8] hover:bg-[#e63312]`;
 
@@ -791,10 +860,13 @@ const PixelPerfect = ({ win }) => {
                 <span>{t("desktop.pixel.streak", { count: streak })}</span>
               )}
             </p>
-            <p className="mt-1 text-[88px] font-bold leading-[0.95] tracking-[-0.04em] tabular-nums">
-              {total.toFixed(1)}
-              <span className="text-[#e63312]">px</span>
-            </p>
+            <div className="mt-1 flex items-end justify-between">
+              <p className="text-[88px] font-bold leading-[0.95] tracking-[-0.04em] tabular-nums">
+                {total.toFixed(1)}
+                <span className="text-[#e63312]">px</span>
+              </p>
+              {stats && <Stats s={stats} />}
+            </div>
             <p className="mt-2 text-[20px] font-bold tracking-tight">
               {t(`desktop.pixel.rating.${rating < 0 ? 3 : rating}`)}
             </p>

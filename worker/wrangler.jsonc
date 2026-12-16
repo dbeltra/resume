@@ -1,0 +1,9 @@
+{
+  "name": "pixel-stats",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "api.davidbeltra.com", "custom_domain": true }],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "pixel-stats", "database_id": "cd685e50-09ec-481a-9ce4-d3948482c131" }
+  ]
+}
