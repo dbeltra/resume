@@ -174,7 +174,8 @@ const About = ({ onOpenProject, onOpenCv }) => {
           {facts.map(([k, v], i) => (
             <div
               key={k}
-              className={`reveal pb-5 pt-4 ${i ? "border-white/10 sm:border-l sm:pl-4" : ""} pr-4`}
+              // phones keep role and place, so the strip stays shorter than the name
+              className={`reveal pb-5 pt-4 ${i ? "border-white/10 sm:border-l sm:pl-4" : ""} ${i > 1 ? "hidden sm:block" : ""} pr-4`}
               style={{ "--d": `${150 + i * 80}ms` }}
             >
               <dt>
