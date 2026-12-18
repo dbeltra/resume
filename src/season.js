@@ -25,7 +25,7 @@ export const AboutFace = () => {
     <span className="relative inline-flex">
       {/* clipped at the laptop's base: some platforms draw the body lower,
           and it showed under the laptop */}
-      <span className="[clip-path:inset(0_0_4%_0)]">{costume}</span>
+      <span className="[clip-path:inset(-50%_-50%_4%_-50%)]">{costume}</span>
       <svg
         viewBox="0 0 100 50"
         aria-hidden="true"
