@@ -736,7 +736,7 @@ const NextIn = () => {
 // Pixel Perfect: four judge-by-eye rounds a day, scored in pixels off.
 const PixelPerfect = ({ win }) => {
   const phone = !!win.phone; // a full-screen sheet on phones
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { n, done, streak, finish } = useDaily("pixel");
   const [rounds] = useState(() => makeRounds(n));
   const [errs, setErrs] = useState([]);
@@ -892,7 +892,8 @@ const PixelPerfect = ({ win }) => {
     resetZoom();
   };
   const total = all.reduce((a, b) => a + b, 0);
-  const URL = "https://davidbeltra.com/pixel";
+  const lang = i18n.resolvedLanguage;
+  const URL = `https://davidbeltra.com/${lang === "en" ? "" : `${lang}/`}pixel`;
   const text = `Pixel Perfect #${n}\n${all.map((e) => (e < 2 ? "🟩" : e < 6 ? "🟨" : "🟥")).join("")} ${px(total)}\n${all.map(px).join(" · ")}`;
   const q = encodeURIComponent(`${text}\n${URL}`);
   const SHARE_TO = [

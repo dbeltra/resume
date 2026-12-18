@@ -1725,9 +1725,21 @@ const resources = {
   },
 };
 
+// /es/ and /ca/ serve the app in that language (scripts/lang-pages.mjs),
+// so a shared link opens in it
+const fromPath = window.location.pathname.split("/")[1];
+
+// keep the address bar in step, so copying it keeps the language too
+i18n.on("languageChanged", (lng) => {
+  document.documentElement.lang = lng;
+  const { search, hash } = window.location;
+  const path = lng === "en" ? "/" : `/${lng}/`;
+  window.history.replaceState(window.history.state, "", path + search + hash);
+});
+
 i18n.use(initReactI18next).init({
   resources,
-  lng: "en", // Default language
+  lng: resources[fromPath] ? fromPath : "en",
   fallbackLng: "en", // Fallback language
   interpolation: {
     escapeValue: false, // React already escapes by default
