@@ -25,6 +25,12 @@ export const APPS = {
   claude: { icon: ClaudeIcon, tile: "bg-[#faf9f5]", img: "h-[100%] w-[100%]" },
   spotify: { icon: SpotifyIcon, tile: "bg-black", img: "h-[72%] w-[72%]" },
   pdf: { icon: AdobeIcon, tile: "", img: "h-[102%] w-[102%] max-w-none" },
+  // the bug bounty: a magnifier over a bug, on the specimen case's cream
+  bugs: {
+    icon: BugsIcon,
+    tile: "bg-[linear-gradient(155deg,#fbf5e8,#eadcbd_55%,#d4bd8e)]",
+    img: "h-[94%] w-[94%]",
+  },
   // the briefcase on the Projects wall's warm white
   projects: {
     icon: CaseIcon,
@@ -32,12 +38,6 @@ export const APPS = {
     img: "h-[78%] w-[78%]",
   },
   mail: { icon: MailIcon, tile: "bg-white", img: "h-[76%] w-[76%]" },
-  // the bug bounty: a magnifier over a bug, on the specimen case's cream
-  bugs: {
-    icon: BugsIcon,
-    tile: "bg-[linear-gradient(155deg,#fbf5e8,#eadcbd_55%,#d4bd8e)]",
-    img: "h-[94%] w-[94%]",
-  },
   // the daily game, in its Swiss print look: a red square on its guides
   pixel: {
     icon: PixelIcon,

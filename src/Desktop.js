@@ -256,9 +256,9 @@ const Desktop = ({ phone }) => {
       "claude",
       "spotify",
       "pdf",
+      "bugs",
       "projects",
       "mail",
-      "bugs",
       "pixel",
       "trash",
     ].map((id) => ({
