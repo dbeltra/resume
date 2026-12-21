@@ -25,6 +25,7 @@ import { PAGES, SKILLS, CODE } from "./data";
 import AppTile, { APPS } from "./components/AppTile";
 import PhoneHome from "./PhoneHome";
 import Crash from "./components/Crash";
+import IntroCursor from "./desktop/IntroCursor";
 import ShakeCursor from "./desktop/ShakeCursor";
 import AboutDialog from "./desktop/AboutDialog";
 import Notifications from "./desktop/Notifications";
@@ -108,10 +109,20 @@ const Desktop = ({ phone }) => {
   const linkedPage = PAGES.includes(param);
   // a shared link can also name an app: davidbeltra.com/#/photos
   const linkedApp = LINK_APPS[param];
-  // land on the bare desktop (about-me.html opens the site) unless the link
-  // points at a page or an app; either window is just there on load
+  // a bare davidbeltra.com on a computer boots, then a pointer clicks the
+  // browser open on About me (once a session; a reload just shows it). A link
+  // to a page or an app skips all that: its window is just there on load.
+  const [intro, setIntro] = useState(
+    () =>
+      !phone &&
+      !param &&
+      !sessionStorage.getItem("booted") &&
+      !prefersReducedMotion(),
+  );
   const [state, dispatch] = useReducer(desktopReducer, null, () => {
-    const s = initialState(routePage, { browserOpen: linkedPage });
+    const s = initialState(routePage, {
+      browserOpen: linkedPage || (!phone && !param && !intro),
+    });
     // phones hand the CV to the browser's own viewer, which a page load can't do
     return linkedApp && !(phone && linkedApp === "pdf")
       ? desktopReducer(s, { type: "open", id: linkedApp })
@@ -172,7 +183,24 @@ const Desktop = ({ phone }) => {
 
   // rm -rf /: glitch -> kernel panic -> boot screen -> fresh desktop.
   // Restart / Shut Down in the system menu reuse the same screens.
-  const [crash, setCrash] = useState(null);
+  const [crash, setCrash] = useState(intro ? "boot" : null);
+  // the boot screen stays until the page has loaded, and the bar has filled
+  useEffect(() => {
+    if (!intro) return;
+    sessionStorage.setItem("booted", "1");
+    let live = true;
+    Promise.all([
+      new Promise((r) =>
+        document.readyState === "complete"
+          ? r()
+          : window.addEventListener("load", r, { once: true }),
+      ),
+      document.fonts?.ready,
+      new Promise((r) => setTimeout(r, 2400)),
+    ]).then(() => live && setCrash(null));
+    return () => (live = false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const later = (fn, ms) => setTimeout(fn, ms);
   const restart = () => {
     setCrash("boot");
@@ -753,6 +781,12 @@ const Desktop = ({ phone }) => {
         />
       )}
       <ShakeCursor />
+      {intro && !crash && (
+        <IntroCursor
+          onClick={() => go("about")}
+          onDone={() => setIntro(false)}
+        />
+      )}
       <Notifications onOpen={open} quiet={covered && frontId === "pixel"} />
       <BugCrawler />
       <BugToast onEmail={() => writeMail("bugs")} />
