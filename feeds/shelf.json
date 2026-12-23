@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T23:10:48.946Z",
+ "updated": "2026-12-23T06:05:29.838Z",
  "items": [
   {
    "kind": "show",
@@ -42,7 +42,7 @@
    "rating": 4,
    "at": "2026-12-13",
    "url": "https://letterboxd.com/dbeltra/film/feels-like-home-2025/",
-   "about": "John Candy: I Like Me is a 2025 American documentary film, directed by Colin Hanks, and stars a portrait of the Canadian actor John Candy. It premiered as the opening night film of the Toronto International Film Festival on September 4, 2025, followed by its digital release on Amazon Prime Video on October 10.",
+   "about": "What It Feels Like for a Girl is a British coming of age television series that is adapted by Paris Lees from her memoir of the same name. The series premiered on 3 June 2025 on BBC Three. It received five nominations at the 2026 TV BAFTAs, including Best Limited Drama, Leading Actor for Ellis Howard and Best Writer, Drama for Paris Lees.",
    "src": "feeds/shelf/03.jpg"
   },
   {
@@ -101,8 +101,8 @@
    "at": "2026-12-11",
    "about": "Fifty years after the events of Blade Runner 2049, Los Angeles has been reborn, just not by humanity. Cora, a fugitive in a final bid to stop running, takes on one last identity: a Blade Runner. Forced to partner with Olwen, a Replicant days from dying, she hunts down a runaway hiding a truth that could collapse their fragile city.",
    "genres": [
-    "fantasy",
-    "science-fiction"
+    "science-fiction",
+    "drama"
    ],
    "url": "https://trakt.tv/shows/blade-runner-2099",
    "src": "feeds/shelf/08.webp"
