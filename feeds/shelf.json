@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-23T13:53:31.283Z",
+ "updated": "2026-12-23T23:00:18.727Z",
  "items": [
   {
    "kind": "show",
    "title": "Beast Games",
    "year": 2024,
-   "by": "S3 · E2",
-   "at": "2026-12-22",
+   "by": "S3 · E3",
+   "at": "2026-12-23",
    "about": "I gathered 1,000 people to fight for $5,000,000, the LARGEST cash prize in TV history! We're also giving away a private island, Lamborghinis, and millions more in cash throughout the competition! Go watch to see the greatest show ever made!",
    "genres": [
     "game-show",
@@ -16,6 +16,20 @@
    "src": "feeds/shelf/00.webp"
   },
   {
+   "kind": "show",
+   "title": "Blade Runner 2099",
+   "year": 2026,
+   "by": "S1 · E3",
+   "at": "2026-12-23",
+   "about": "Fifty years after the events of Blade Runner 2049, Los Angeles has been reborn, just not by humanity. Cora, a fugitive in a final bid to stop running, takes on one last identity: a Blade Runner. Forced to partner with Olwen, a Replicant days from dying, she hunts down a runaway hiding a truth that could collapse their fragile city.",
+   "genres": [
+    "science-fiction",
+    "drama"
+   ],
+   "url": "https://trakt.tv/shows/blade-runner-2099",
+   "src": "feeds/shelf/01.webp"
+  },
+  {
    "kind": "film",
    "title": "Sorry to Bother You",
    "year": 2018,
@@ -23,7 +37,7 @@
    "at": "2026-12-20",
    "url": "https://letterboxd.com/dbeltra/film/sorry-to-bother-you/",
    "about": "Sorry to Bother You is a 2018 American science fiction black comedy film written and directed by musician Boots Riley in his directorial debut. It stars LaKeith Stanfield, Tessa Thompson, Jermaine Fowler, Omari Hardwick, Terry Crews, Patton Oswalt, David Cross, Danny Glover, Steven Yeun, and Armie Hammer.",
-   "src": "feeds/shelf/01.jpg"
+   "src": "feeds/shelf/02.jpg"
   },
   {
    "kind": "film",
@@ -33,7 +47,7 @@
    "at": "2026-12-19",
    "url": "https://letterboxd.com/dbeltra/film/crawlers-2026/",
    "about": "Crawlers is a 2026 American horror-thriller film directed by Ángel Gómez Hernández starring Matilda Lutz, Gregg Sulkin, William Miller and Melina Matthews. Directed by Ángel Gómez Hernández and written by Jayson Rothwell, the story follows an outbreak of venomous spiders at an apartment complex under quarantine. It was released in the United States by Roadside Attractions and Saban Films on October 16, 2026.",
-   "src": "feeds/shelf/02.jpg"
+   "src": "feeds/shelf/03.jpg"
   },
   {
    "kind": "film",
@@ -42,8 +56,8 @@
    "rating": 4,
    "at": "2026-12-13",
    "url": "https://letterboxd.com/dbeltra/film/feels-like-home-2025/",
-   "about": "John Candy: I Like Me is a 2025 American documentary film, directed by Colin Hanks, and stars a portrait of the Canadian actor John Candy. It premiered as the opening night film of the Toronto International Film Festival on September 4, 2025, followed by its digital release on Amazon Prime Video on October 10.",
-   "src": "feeds/shelf/03.jpg"
+   "about": "What It Feels Like for a Girl is a British coming of age television series that is adapted by Paris Lees from her memoir of the same name. The series premiered on 3 June 2025 on BBC Three. It received five nominations at the 2026 TV BAFTAs, including Best Limited Drama, Leading Actor for Ellis Howard and Best Writer, Drama for Paris Lees.",
+   "src": "feeds/shelf/04.jpg"
   },
   {
    "kind": "book",
@@ -55,7 +69,7 @@
    "about": "A lush jungle teeming with danger. Savage dinosaurs seeking blood. A fallen princess intent on vengeance. A mysterious, end-of-floor celebration for the top crawlers, dubbed “The Butcher's Masquerade.” The sixth floor. The Hunting Grounds. As the remaining crawlers battle for their lives, a new, terrible threat looms. Outside tourists are finally allowed to enter the game, and they are here and ready to hunt.",
    "pages": 707,
    "url": "https://hardcover.app/books/the-butchers-masquerade",
-   "src": "feeds/shelf/04.jpeg"
+   "src": "feeds/shelf/05.jpeg"
   },
   {
    "kind": "book",
@@ -68,7 +82,7 @@
    "about": "New Achievement! Total, Utter Failure. You failed a quest less than five minutes after you received it. Now that’s talent. A floating fortress occupied by warrior gnomes. A castle made of sand. A derelict submarine guarded by malfunctioning machines. A haunted crypt surrounded by lethal traps. It was supposed to be easy. One bubble. Four castles. Fifteen days. Capture each one, and the stairwell is unlocked.",
    "pages": 589,
    "url": "https://hardcover.app/books/the-gate-of-the-feral-gods",
-   "src": "feeds/shelf/05.jpg"
+   "src": "feeds/shelf/06.jpg"
   },
   {
    "kind": "book",
@@ -81,7 +95,7 @@
    "about": "The top ten list is populated. The sponsorship program is open. The difficulty is ramping up. The first three floors were nothing compared to what Carl and Donut now face. The Iron Tangle. An impossibly-complicated subway system built out of the world's subterranean railway systems, all combined and then tied together into a knot. Up is down. Down is up. Close is far.",
    "pages": 532,
    "url": "https://hardcover.app/books/the-dungeon-anarchists-cookbook",
-   "src": "feeds/shelf/06.jpg"
+   "src": "feeds/shelf/07.jpg"
   },
   {
    "kind": "film",
@@ -91,21 +105,7 @@
    "at": "2026-12-12",
    "url": "https://letterboxd.com/dbeltra/film/mag-mag/",
    "about": "The .44 Auto Mag pistol (AMP) is a large caliber semi-automatic pistol. It was designed between 1966 and 1971 by the Auto Mag Corporation to make a semi-automatic pistol chambered in .44 AMP. The pistol's reputation and looks have made it popular in cinema and novels. Several versions are listed as \"Curios and Relics\" by the ATF.",
-   "src": "feeds/shelf/07.jpg"
-  },
-  {
-   "kind": "show",
-   "title": "Blade Runner 2099",
-   "year": 2026,
-   "by": "S1 · E2",
-   "at": "2026-12-11",
-   "about": "Fifty years after the events of Blade Runner 2049, Los Angeles has been reborn, just not by humanity. Cora, a fugitive in a final bid to stop running, takes on one last identity: a Blade Runner. Forced to partner with Olwen, a Replicant days from dying, she hunts down a runaway hiding a truth that could collapse their fragile city.",
-   "genres": [
-    "science-fiction",
-    "drama"
-   ],
-   "url": "https://trakt.tv/shows/blade-runner-2099",
-   "src": "feeds/shelf/08.webp"
+   "src": "feeds/shelf/08.jpg"
   },
   {
    "kind": "show",
@@ -169,7 +169,6 @@
    "rating": 4,
    "at": "2026-11-28",
    "url": "https://letterboxd.com/dbeltra/film/flow-2024/",
-   "about": "Flow (Latvian: Straume) is a 2024 independent animated dystopian adventure film directed by Gints Zilbalodis, written and produced by Zilbalodis and Matīss Kaža. A Latvian, French, and Belgian co-production, it features no dialogue and follows a cat trying to survive along with other animals in a seemingly post-apocalyptic world as the water level dramatically rises.",
    "src": "feeds/shelf/14.jpg"
   },
   {
