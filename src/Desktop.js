@@ -24,7 +24,7 @@ import { useResponsive } from "./hooks/useResponsive";
 import { PAGES, SKILLS, CODE } from "./data";
 import AppTile, { APPS } from "./components/AppTile";
 import PhoneHome from "./PhoneHome";
-import Crash from "./components/Crash";
+import Crash, { BOOT_MS, LOGIN_MS, playLogin } from "./components/Crash";
 import IntroCursor from "./desktop/IntroCursor";
 import ShakeCursor from "./desktop/ShakeCursor";
 import AboutDialog from "./desktop/AboutDialog";
@@ -196,8 +196,13 @@ const Desktop = ({ phone }) => {
           : window.addEventListener("load", r, { once: true }),
       ),
       document.fonts?.ready,
-      new Promise((r) => setTimeout(r, 2400)),
-    ]).then(() => live && setCrash(null));
+      new Promise((r) => setTimeout(r, BOOT_MS)),
+    ]).then(() => {
+      if (!live) return;
+      setCrash("login");
+      playLogin();
+      later(() => setCrash(null), LOGIN_MS);
+    });
     return () => (live = false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -208,9 +213,11 @@ const Desktop = ({ phone }) => {
       booted.current = false; // windows just appear after a reboot
       dispatch({ type: "closeAll" });
       go("about");
-      setCrash(null);
+      setCrash("login");
+      playLogin();
+      later(() => setCrash(null), LOGIN_MS);
       later(() => (booted.current = true));
-    }, 2600);
+    }, BOOT_MS);
   };
   const rmrf = () => {
     const glitch = prefersReducedMotion() ? 0 : 1400; // straight to the panic

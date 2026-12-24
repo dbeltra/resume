@@ -366,6 +366,8 @@ const resources = {
         },
         credits: "Icons from Flaticon",
         photoBy: "Photo: {{name}} / Unsplash",
+        soundBy: "Sound: ebcrosby / Freesound",
+        videoBy: "Video: Kling AI",
         trashApp: {
           quickLook: "Quick Look",
           close: "Close",
@@ -942,6 +944,8 @@ const resources = {
         },
         credits: "Iconos de Flaticon",
         photoBy: "Foto: {{name}} / Unsplash",
+        soundBy: "Sonido: ebcrosby / Freesound",
+        videoBy: "Vídeo: Kling AI",
         trashApp: {
           quickLook: "Vista rápida",
           close: "Cerrar",
@@ -1519,6 +1523,8 @@ const resources = {
         },
         credits: "Icones de Flaticon",
         photoBy: "Foto: {{name}} / Unsplash",
+        soundBy: "So: ebcrosby / Freesound",
+        videoBy: "Vídeo: Kling AI",
         trashApp: {
           quickLook: "Visualització ràpida",
           close: "Tanca",
