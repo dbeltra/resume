@@ -6,6 +6,7 @@
 @import "styles/caroussel.css";
 @import "styles/code.css";
 @import "styles/material-icons.css";
+@import "styles/about.css";
 
 html {
   scroll-behavior: smooth;

@@ -162,7 +162,7 @@ const Browser = ({
       <div
         ref={scroller}
         onScroll={onScroll}
-        className="min-h-0 flex-1 overflow-auto bg-white font-sans text-[#17151f]"
+        className="min-h-0 flex-1 overflow-auto bg-[#0b0c0e] font-sans text-[#e6e6e1]"
       >
         <SiteNav page={seen} onGo={goTo} />
         <SitePage

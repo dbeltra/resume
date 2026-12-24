@@ -1,0 +1,616 @@
+/* The website (apps/SitePages.js, apps/about/Stack.js): dark, monospace,
+   one purple accent, faint scanlines. Sized by its own width (container
+   queries), since it lives in a window that can be any size. */
+.site-term {
+  --ink: #e6e6e1;
+  --dim: rgba(230, 230, 225, 0.5);
+  --bg: #0b0c0e;
+  --hi: #b98ab9;
+  position: relative;
+  container-type: inline-size;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    400 15px/1.6 "JetBrains Mono",
+    ui-monospace,
+    monospace;
+}
+.site-term::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    transparent 0 2px,
+    rgba(0, 0, 0, 0.18) 2px 3px
+  );
+}
+.site-term h1,
+.site-term h2 {
+  margin: 12px 0 0;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: pre-line;
+  color: var(--ink);
+}
+.site-term h1 {
+  font-size: clamp(44px, 6.4cqw, 92px);
+}
+.site-term h2 {
+  font-size: clamp(34px, 4.4cqw, 64px);
+}
+.at-eyebrow {
+  margin: 0;
+  font-size: 13px;
+  color: var(--hi);
+}
+
+/* the stage: tall, with a sticky frame the 3D and the words live in */
+.at-stage {
+  position: relative;
+  height: 760vh;
+}
+.at-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+.at-sticky canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.at-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--dim);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    color 0.3s,
+    opacity 0.3s;
+}
+.at-label[data-hot="true"] {
+  color: var(--hi);
+}
+.at-panel {
+  position: absolute;
+  left: 6cqw;
+  top: 50%;
+  width: min(430px, 34cqw);
+  z-index: 2;
+}
+.at-step {
+  position: absolute;
+  inset: auto 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-44%);
+  transition:
+    opacity 0.35s ease,
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.at-step.at-on {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%);
+}
+.at-step.at-after {
+  transform: translateY(-56%);
+}
+.at-step.at-on :is(h1, h2)::after {
+  content: "▌";
+  color: var(--hi);
+  font-weight: 400;
+  animation: at-blink 1s step-end infinite;
+}
+@keyframes at-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.at-body {
+  margin: 18px 0 0;
+  color: var(--dim);
+  white-space: pre-line;
+}
+.at-tree {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+.at-tree li {
+  display: grid;
+  grid-template-columns: 2.4em 11em 1fr;
+}
+.at-tree li::before {
+  content: "├─";
+  color: var(--dim);
+}
+.at-tree li:last-child::before {
+  content: "└─";
+}
+.at-tree b {
+  color: var(--hi);
+  font-weight: 500;
+}
+.at-progress {
+  position: absolute;
+  right: 28px;
+  top: 50%;
+  z-index: 2;
+  margin: 0;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  font-size: 12px;
+  color: var(--dim);
+}
+.at-progress b {
+  color: var(--hi);
+  font-weight: 500;
+}
+.at-hint {
+  position: absolute;
+  left: 6cqw;
+  bottom: 40px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--dim);
+  transition: opacity 0.4s;
+}
+
+/* after the stage: the month grid, the proud list, the buttons */
+.at-rest {
+  position: relative;
+  padding: 110px 6cqw 120px;
+  border-top: 1px dashed var(--dim);
+}
+.at-sec + .at-sec {
+  margin-top: 130px;
+}
+.at-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+.at-head small {
+  font-size: 13px;
+  color: var(--dim);
+}
+.at-months {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 14px;
+}
+.at-year {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.at-year span {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--dim);
+}
+/* they light up in order, like a run of commits */
+.at-year i {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: #16171c;
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.35s;
+  transition-delay: calc(var(--n) * 6ms);
+}
+.at-months.in .at-year i {
+  opacity: 1;
+  transform: none;
+}
+.at-year i:hover {
+  outline: 1px solid var(--ink);
+}
+.at-year i.now {
+  animation: at-blink 1s step-end infinite;
+}
+.site-term i.a {
+  background: #3a3b46;
+}
+.site-term i.p {
+  background: #6a4f6a;
+}
+.site-term i.h {
+  background: var(--hi);
+}
+.at-tip {
+  min-height: 1.6em;
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--hi);
+}
+.at-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+.at-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 2px;
+}
+.at-proud {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px dashed var(--dim);
+}
+.at-proud button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+  gap: 24px;
+  align-items: baseline;
+  width: 100%;
+  padding: 30px 0;
+  border-bottom: 1px dashed var(--dim);
+  text-align: left;
+  transition:
+    background 0.2s,
+    padding 0.2s;
+}
+.at-proud small {
+  font-size: 13px;
+  color: var(--dim);
+}
+.at-proud b {
+  font-size: clamp(20px, 2.2cqw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.at-proud em {
+  font-style: normal;
+  color: var(--hi);
+  transition: transform 0.2s;
+}
+.at-proud button:hover {
+  padding-inline: 16px;
+  background: color-mix(in srgb, var(--hi) 8%, transparent);
+}
+.at-proud button:hover b {
+  color: var(--hi);
+}
+.at-proud button:hover em {
+  transform: translateX(6px);
+}
+.site-term button:focus-visible {
+  outline: 2px solid var(--hi);
+  outline-offset: 4px;
+}
+.at-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 64px;
+}
+.at-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--hi);
+  color: var(--hi);
+  font-size: 14px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.at-btn.solid,
+.at-btn:hover {
+  background: var(--hi);
+  color: var(--bg);
+}
+.at-btn.solid:hover {
+  background: transparent;
+  color: var(--hi);
+}
+
+/* the other pages: experience, skills, contact (apps/SitePages.js) */
+.st-head {
+  padding: clamp(64px, 10cqw, 110px) 6cqw 40px;
+  border-top: 1px dashed var(--dim);
+}
+.st-hidden {
+  visibility: hidden;
+}
+.st-typed::after {
+  content: "▌";
+  color: var(--hi);
+  font-weight: 400;
+  animation: at-blink 1s step-end infinite;
+}
+.st-lead {
+  max-width: 640px;
+  font-size: 16px;
+}
+.st-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  padding: 36px 6cqw;
+  border-top: 1px dashed rgba(230, 230, 225, 0.18);
+}
+.st-label {
+  flex: 1 1 180px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--dim);
+}
+.st-content {
+  flex: 4 1 480px;
+  min-width: 0;
+}
+.st-list {
+  padding: 0 6cqw 40px;
+}
+.st-job {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr) 170px;
+  gap: 16px 40px;
+  padding: 34px 0;
+  border-top: 1px dashed rgba(230, 230, 225, 0.18);
+}
+.st-when {
+  font-size: 13px;
+  color: var(--dim);
+}
+.st-when .st-now {
+  color: var(--hi);
+}
+.st-when .st-now::before {
+  content: "● ";
+  animation: at-blink 2s step-end infinite;
+}
+/* logos, whatever their colours, as one light mark */
+.st-when img {
+  display: block;
+  max-width: 130px;
+  max-height: 30px;
+  margin-top: 16px;
+  object-fit: contain;
+  filter: brightness(0) invert(0.85);
+}
+.st-what h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.st-what h3 span {
+  color: var(--hi);
+  font-weight: 400;
+}
+.st-what ul {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  color: rgba(230, 230, 225, 0.75);
+  font-size: 14.5px;
+}
+.st-what li {
+  position: relative;
+  padding-left: 1.6em;
+}
+.st-what li + li {
+  margin-top: 8px;
+}
+.st-what li::before {
+  content: ">";
+  position: absolute;
+  left: 0;
+  color: var(--hi);
+}
+.st-cases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 16px 0 0;
+  font-size: 13.5px;
+}
+.st-cases span {
+  color: var(--dim);
+}
+.st-cases button {
+  color: var(--hi);
+  text-decoration: underline dashed;
+  text-underline-offset: 4px;
+}
+.st-cases button:hover {
+  color: var(--ink);
+}
+.st-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+.st-stack li {
+  padding: 2px 8px;
+  border: 1px solid rgba(230, 230, 225, 0.22);
+  color: rgba(230, 230, 225, 0.8);
+}
+.st-skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px dashed rgba(230, 230, 225, 0.18);
+  border-top: 1px dashed rgba(230, 230, 225, 0.18);
+}
+.st-skills li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 10px 16px;
+  font-size: 14px;
+  border-right: 1px dashed rgba(230, 230, 225, 0.18);
+  border-bottom: 1px dashed rgba(230, 230, 225, 0.18);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.st-skills li:hover {
+  background: color-mix(in srgb, var(--hi) 8%, transparent);
+  color: var(--hi);
+}
+.st-skills img {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  object-fit: contain;
+}
+.st-skills img.st-mono {
+  filter: brightness(0) invert(0.9);
+}
+.st-skills .material-symbols-outlined {
+  width: 20px;
+  flex: none;
+  font-size: 20px !important;
+  color: var(--dim);
+}
+.st-tight {
+  margin-top: 0;
+}
+.st-note {
+  margin-top: 14px;
+  font-size: 13px;
+}
+.st-link {
+  font-size: 17px;
+  color: var(--ink);
+  text-decoration: underline dashed var(--hi);
+  text-underline-offset: 5px;
+}
+.st-link:hover {
+  color: var(--hi);
+}
+.st-value {
+  font-size: 17px;
+}
+.st-eof {
+  margin: 0;
+  padding: 40px 6cqw 80px;
+  color: var(--hi);
+  border-top: 1px dashed rgba(230, 230, 225, 0.18);
+}
+.st-eof i {
+  font-style: normal;
+  animation: at-blink 1s step-end infinite;
+}
+
+/* narrow windows and phones: words at the bottom over the 3D, no labels */
+@container (max-width: 760px) {
+  .at-sticky::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 62%;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(transparent, var(--bg) 45%);
+  }
+  .at-panel {
+    left: 20px;
+    right: 20px;
+    top: auto;
+    bottom: 9%;
+    width: auto;
+  }
+  .at-step,
+  .at-step.at-on,
+  .at-step.at-after {
+    top: auto;
+    bottom: 0;
+    transform: none;
+  }
+  .site-term h1 {
+    font-size: 44px;
+  }
+  .site-term h2 {
+    font-size: 32px;
+  }
+  .at-label,
+  .at-progress {
+    display: none;
+  }
+  .at-hint {
+    left: 20px;
+    bottom: 16px;
+  }
+  .at-tree li {
+    grid-template-columns: 2.4em 1fr;
+  }
+  .at-tree li span {
+    grid-column: 2;
+  }
+  .at-months {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .at-proud button {
+    grid-template-columns: 1fr auto;
+  }
+  .at-proud small {
+    grid-column: 1 / -1;
+  }
+  .st-job {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .st-when {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .st-when img {
+    margin-top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-step,
+  .at-year i {
+    transition: none;
+  }
+  .at-step.at-on :is(h1, h2)::after,
+  .at-year i.now {
+    animation: none;
+  }
+}

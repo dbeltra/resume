@@ -297,6 +297,90 @@ const resources = {
           years_other: "{{count}} years of experience",
           cv: "CV (PDF)",
         },
+        // the About page: an exploded view of the stack (about/Stack.js)
+        stack: {
+          hint: "> scroll --explode ↓",
+          intro:
+            "I build web products end to end, and I own whether they work. Here is the whole stack, taken apart.",
+          since: "since 2014",
+          layer: "layer",
+          layers: [
+            {
+              name: "interface",
+              what: "What people touch. Layouts, states, and the details that make it feel finished.",
+              where: [
+                ["Ancora Dual", "web design and build"],
+                ["p≡p", "the website, static HTML to a CMS"],
+              ],
+            },
+            {
+              name: "react",
+              what: "Components that stay honest as the product grows.",
+              where: [
+                ["Planck", "Security Hub settings"],
+                ["011h", "Builder planning"],
+              ],
+            },
+            {
+              name: "api",
+              what: "Django, then FastAPI: the contract between the screen and the truth.",
+              where: [
+                ["Ancora Dual", "a configurable CRUD platform"],
+                ["011h", "the planning API"],
+              ],
+            },
+            {
+              name: "services",
+              what: "Python CLIs, then Rust where it has to be fast and safe.",
+              where: [
+                ["p≡p", "a decryption toolchain"],
+                ["Planck", "the Rust Security Hub"],
+              ],
+            },
+            {
+              name: "data",
+              what: "Money, contracts and plans: the parts that can't be wrong.",
+              where: [
+                ["p≡p", "licence shop with EU invoicing"],
+                ["011h", "Procurement: offers to e-signature"],
+              ],
+            },
+            {
+              name: "infra & ai",
+              what: "Containers, mail filters, and agents with a person approving every step.",
+              where: [
+                ["Planck", "Docker and a Postfix filter"],
+                ["011h", "voice notes → lessons, sprint agents"],
+              ],
+            },
+          ],
+          ownerTitle: "six layers,\none owner",
+          ownerBody:
+            "With agents writing much of the code, the layer matters less than whether it works for the person using it. That's the part I own.",
+          logTitle: "twelve years,\nmonth by month",
+          logNote: "// each square is a month",
+          legend: [
+            "Ancora Dual · full stack",
+            "p≡p → Planck · web & Python, then Rust",
+            "011h · product engineer",
+          ],
+          notYet: "not started yet",
+          proudTitle: "things I'm proud of",
+          proud: [
+            {
+              meta: "Planck · Rust",
+              title: "The Security Hub, so antivirus can read encrypted email",
+            },
+            {
+              meta: "011h · React, FastAPI",
+              title: "Builder planning: the Look-Ahead and trains of trades",
+            },
+            {
+              meta: "011h · AI",
+              title: "Site voice notes that become lessons learned",
+            },
+          ],
+        },
         claude: {
           greeting: "What do you want to know about David?",
           placeholder: "Ask about David…",
@@ -873,6 +957,93 @@ const resources = {
           years_one: "{{count}} año de experiencia",
           years_other: "{{count}} años de experiencia",
           cv: "CV (PDF)",
+        },
+        // the About page: an exploded view of the stack (about/Stack.js)
+        stack: {
+          hint: "> scroll --explode ↓",
+          intro:
+            "Construyo productos web de principio a fin, y me hago responsable de que funcionen. Aquí tienes todo el stack, desmontado.",
+          since: "desde 2014",
+          layer: "capa",
+          layers: [
+            {
+              name: "interfaz",
+              what: "Lo que la gente toca. Layouts, estados y los detalles que lo hacen sentir acabado.",
+              where: [
+                ["Ancora Dual", "diseño y desarrollo web"],
+                ["p≡p", "la web, de HTML estático a un CMS"],
+              ],
+            },
+            {
+              name: "react",
+              what: "Componentes que siguen siendo claros a medida que el producto crece.",
+              where: [
+                ["Planck", "ajustes del Security Hub"],
+                ["011h", "la planificación de Builder"],
+              ],
+            },
+            {
+              name: "api",
+              what: "Django y después FastAPI: el contrato entre la pantalla y la verdad.",
+              where: [
+                ["Ancora Dual", "una plataforma CRUD configurable"],
+                ["011h", "la API de planificación"],
+              ],
+            },
+            {
+              name: "servicios",
+              what: "CLIs en Python, y Rust donde tiene que ser rápido y seguro.",
+              where: [
+                ["p≡p", "una cadena de descifrado"],
+                ["Planck", "el Security Hub en Rust"],
+              ],
+            },
+            {
+              name: "datos",
+              what: "Dinero, contratos y planes: lo que no puede fallar.",
+              where: [
+                ["p≡p", "tienda de licencias con facturación UE"],
+                ["011h", "Compras: de ofertas a firma electrónica"],
+              ],
+            },
+            {
+              name: "infra e ia",
+              what: "Contenedores, filtros de correo y agentes con una persona aprobando cada paso.",
+              where: [
+                ["Planck", "Docker y un filtro de Postfix"],
+                ["011h", "notas de voz → lecciones, agentes de sprint"],
+              ],
+            },
+          ],
+          ownerTitle: "seis capas,\nun responsable",
+          ownerBody:
+            "Con agentes escribiendo buena parte del código, la capa importa menos que si funciona para quien lo usa. Esa es la parte de la que me hago cargo.",
+          logTitle: "doce años,\nmes a mes",
+          logNote: "// cada cuadrado es un mes",
+          legend: [
+            "Ancora Dual · full stack",
+            "p≡p → Planck · web y Python, después Rust",
+            "011h · product engineer",
+          ],
+          notYet: "aún no había empezado",
+          proudTitle: "cosas de las que estoy orgulloso",
+          proud: [
+            {
+              meta: "Planck · Rust",
+              title:
+                "El Security Hub, para que el antivirus lea correo cifrado",
+            },
+            {
+              meta: "011h · React, FastAPI",
+              title:
+                "La planificación de Builder: el Look-Ahead y los trenes de oficios",
+            },
+            {
+              meta: "011h · IA",
+              title:
+                "Notas de voz de obra que se convierten en lecciones aprendidas",
+            },
+          ],
         },
         claude: {
           greeting: "¿Qué quieres saber de David?",
@@ -1453,6 +1624,93 @@ const resources = {
           years_one: "{{count}} any d'experiència",
           years_other: "{{count}} anys d'experiència",
           cv: "CV (PDF)",
+        },
+        // the About page: an exploded view of the stack (about/Stack.js)
+        stack: {
+          hint: "> scroll --explode ↓",
+          intro:
+            "Construeixo productes web de principi a fi, i em faig responsable que funcionin. Aquí tens tot l'stack, desmuntat.",
+          since: "des de 2014",
+          layer: "capa",
+          layers: [
+            {
+              name: "interfície",
+              what: "El que la gent toca. Layouts, estats i els detalls que el fan sentir acabat.",
+              where: [
+                ["Ancora Dual", "disseny i desenvolupament web"],
+                ["p≡p", "la web, d'HTML estàtic a un CMS"],
+              ],
+            },
+            {
+              name: "react",
+              what: "Components que continuen sent clars a mesura que el producte creix.",
+              where: [
+                ["Planck", "ajustos del Security Hub"],
+                ["011h", "la planificació de Builder"],
+              ],
+            },
+            {
+              name: "api",
+              what: "Django i després FastAPI: el contracte entre la pantalla i la veritat.",
+              where: [
+                ["Ancora Dual", "una plataforma CRUD configurable"],
+                ["011h", "l'API de planificació"],
+              ],
+            },
+            {
+              name: "serveis",
+              what: "CLIs en Python, i Rust on ha de ser ràpid i segur.",
+              where: [
+                ["p≡p", "una cadena de desxifratge"],
+                ["Planck", "el Security Hub en Rust"],
+              ],
+            },
+            {
+              name: "dades",
+              what: "Diners, contractes i plans: el que no pot fallar.",
+              where: [
+                ["p≡p", "botiga de llicències amb facturació UE"],
+                ["011h", "Compres: d'ofertes a signatura electrònica"],
+              ],
+            },
+            {
+              name: "infra i ia",
+              what: "Contenidors, filtres de correu i agents amb una persona aprovant cada pas.",
+              where: [
+                ["Planck", "Docker i un filtre de Postfix"],
+                ["011h", "notes de veu → lliçons, agents d'sprint"],
+              ],
+            },
+          ],
+          ownerTitle: "sis capes,\nun responsable",
+          ownerBody:
+            "Amb agents escrivint bona part del codi, la capa importa menys que si funciona per a qui l'utilitza. Aquesta és la part de què em faig càrrec.",
+          logTitle: "dotze anys,\nmes a mes",
+          logNote: "// cada quadrat és un mes",
+          legend: [
+            "Ancora Dual · full stack",
+            "p≡p → Planck · web i Python, després Rust",
+            "011h · product engineer",
+          ],
+          notYet: "encara no havia començat",
+          proudTitle: "coses de què estic orgullós",
+          proud: [
+            {
+              meta: "Planck · Rust",
+              title:
+                "El Security Hub, perquè l'antivirus llegeixi correu xifrat",
+            },
+            {
+              meta: "011h · React, FastAPI",
+              title:
+                "La planificació de Builder: el Look-Ahead i els trens d'oficis",
+            },
+            {
+              meta: "011h · IA",
+              title:
+                "Notes de veu d'obra que es converteixen en lliçons apreses",
+            },
+          ],
         },
         claude: {
           greeting: "Què vols saber d'en David?",
