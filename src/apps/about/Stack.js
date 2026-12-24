@@ -26,7 +26,7 @@ const menuHeight = (sc) => {
 };
 
 // a heading that types itself in when its step comes up
-export const Typed = ({ as: Tag, on, text, className }) => {
+export const Typed = ({ as: Tag, on, text, className, id }) => {
   const [shown, setShown] = useState(text);
   useEffect(() => {
     if (!on || prefersReducedMotion()) return setShown(text);
@@ -39,9 +39,34 @@ export const Typed = ({ as: Tag, on, text, className }) => {
     return () => clearInterval(id);
   }, [on, text]);
   return (
-    <Tag className={className} aria-label={text}>
+    <Tag id={id} className={className} aria-label={text}>
       <span aria-hidden="true">{shown}</span>
     </Tag>
+  );
+};
+
+// an h2 that types itself in the first time it scrolls into view
+export const TypedOnView = ({ text, id }) => {
+  const ref = useRef(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      ([e]) => e.isIntersecting && (setSeen(true), io.disconnect()),
+      { threshold: 0.4 },
+    );
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div ref={ref}>
+      <Typed
+        as="h2"
+        id={id}
+        on={seen}
+        text={text}
+        className={seen ? "st-typed" : "st-hidden"}
+      />
+    </div>
   );
 };
 
@@ -260,7 +285,7 @@ const Months = () => {
       <div className="at-head">
         <div>
           <p className="at-eyebrow">$ git log --since=2014</p>
-          <h2 id="at-log">{s.logTitle}</h2>
+          <TypedOnView id="at-log" text={s.logTitle} />
         </div>
         <small>{s.logNote}</small>
       </div>
@@ -316,7 +341,7 @@ const Proud = ({ onOpenProject }) => {
       <div className="at-head">
         <div>
           <p className="at-eyebrow">$ ls ~/proud-of</p>
-          <h2 id="at-proud">{s.proudTitle}</h2>
+          <TypedOnView id="at-proud" text={s.proudTitle} />
         </div>
       </div>
       <ul className="at-proud">

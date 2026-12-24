@@ -1,8 +1,8 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { JOB_CASES, JOB_LOGOS, JOB_STACKS, SKILLS } from "../data";
 import { CASES } from "./Projects";
-import About, { Typed } from "./about/Stack";
+import About, { TypedOnView } from "./about/Stack";
 
 // The website shown inside the Browser app (and on phones), in a
 // terminal's voice: dark, monospace, one purple accent, every page opening
@@ -13,33 +13,16 @@ const ACCENT = "#b98ab9";
 const num = (p) => `0${PAGES.indexOf(p) + 1}`;
 
 // a page's top: its command, then its title typing in once you reach it
-const Head = ({ page, cmd, title, children }) => {
-  const ref = useRef(null);
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      ([e]) => e.isIntersecting && (setSeen(true), io.disconnect()),
-      { threshold: 0.4 },
-    );
-    io.observe(ref.current);
-    return () => io.disconnect();
-  }, []);
-  return (
-    <header ref={ref} className="st-head">
-      <p className="at-eyebrow">
-        {`// ${num(page)} · `}
-        {cmd}
-      </p>
-      <Typed
-        as="h2"
-        on={seen}
-        text={title.toLowerCase()}
-        className={seen ? "st-typed" : "st-hidden"}
-      />
-      {children}
-    </header>
-  );
-};
+const Head = ({ page, cmd, title, children }) => (
+  <header className="st-head">
+    <p className="at-eyebrow">
+      {`// ${num(page)} · `}
+      {cmd}
+    </p>
+    <TypedOnView text={title.toLowerCase()} />
+    {children}
+  </header>
+);
 
 // one row: a comment-style label on the left, content on the right
 const Section = ({ label, children }) => (
