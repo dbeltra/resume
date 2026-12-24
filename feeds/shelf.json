@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T13:57:38.573Z",
+ "updated": "2026-12-24T22:58:53.007Z",
  "items": [
   {
    "kind": "show",
@@ -329,7 +329,8 @@
    "kind": "game",
    "title": "The Legend of Zelda: Ocarina of Time",
    "by": "Nintendo Switch",
-   "src": null
+   "about": "The Legend of Zelda: Ocarina of Time is a 2026 action-adventure game developed by Nintendo EPD for the Nintendo Switch 2. It is a remake of the 1998 game released for the Nintendo 64. As in the original, the player controls Link as he explores the kingdom of Hyrule on a quest to stop the evil Gerudo king Ganondorf. The remake features updated visuals, revised controls and an expanded story.",
+   "src": "feeds/shelf/27.jpeg"
   },
   {
    "kind": "game",
@@ -371,7 +372,8 @@
    "kind": "game",
    "title": "Donkey Kong Bananza",
    "by": "Nintendo Switch",
-   "src": null
+   "about": "Donkey Kong Bananza is a 2025 platform game developed by Nintendo EPD for the Nintendo Switch 2. The player controls the gorilla Donkey Kong, who ventures to the planetary core with the teenage Pauline. Similar to EPD's Super Mario Odyssey (2017), the player explores sandbox-like levels while completing objectives, battling enemies, and collecting objects.",
+   "src": "feeds/shelf/32.png"
   },
   {
    "kind": "game",
