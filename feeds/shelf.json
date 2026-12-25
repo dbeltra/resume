@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T06:07:05.535Z",
+ "updated": "2026-12-25T13:53:10.145Z",
  "items": [
   {
    "kind": "show",
@@ -169,7 +169,6 @@
    "rating": 4,
    "at": "2026-11-28",
    "url": "https://letterboxd.com/dbeltra/film/flow-2024/",
-   "about": "Flow (Latvian: Straume) is a 2024 independent animated dystopian adventure film directed by Gints Zilbalodis, written and produced by Zilbalodis and Matīss Kaža. A Latvian, French, and Belgian co-production, it features no dialogue and follows a cat trying to survive along with other animals in a seemingly post-apocalyptic world as the water level dramatically rises.",
    "src": "feeds/shelf/14.jpg"
   },
   {
@@ -329,8 +328,7 @@
    "kind": "game",
    "title": "The Legend of Zelda: Ocarina of Time",
    "by": "Nintendo Switch",
-   "about": "The Legend of Zelda: Ocarina of Time is a 2026 action-adventure game developed by Nintendo EPD for the Nintendo Switch 2. It is a remake of the 1998 game released for the Nintendo 64. As in the original, the player controls Link as he explores the kingdom of Hyrule on a quest to stop the evil Gerudo king Ganondorf. The remake features updated visuals, revised controls and an expanded story.",
-   "src": "feeds/shelf/27.jpeg"
+   "src": null
   },
   {
    "kind": "game",
@@ -379,8 +377,7 @@
    "kind": "game",
    "title": "Mario Kart World",
    "by": "Nintendo Switch",
-   "about": "Mario Kart World is a 2025 kart racing game developed and published by Nintendo for the Nintendo Switch 2. As in previous Mario Kart games, players control Mario characters as they race against opponents. World introduces an open-world design and mode, off-roading techniques, an elimination rally mode, and unlockable costumes for the playable characters.",
-   "src": "feeds/shelf/33.png"
+   "src": null
   },
   {
    "kind": "game",
