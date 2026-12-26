@@ -1,6 +1,30 @@
 {
- "updated": "2026-12-26T13:11:14.493Z",
+ "updated": "2026-12-26T21:54:00.220Z",
  "items": [
+  {
+   "kind": "film",
+   "title": "Clayface",
+   "year": 2026,
+   "rating": 3.5,
+   "at": "2026-12-26",
+   "url": "https://letterboxd.com/dbeltra/film/clayface/",
+   "about": "Clayface is a 2026 American body horror film based on the eponymous character from DC Comics. Directed by James Watkins from a screenplay by Mike Flanagan and Hossein Amini, it is the third film in the DC Universe (DCU). Tom Rhys Harries stars as Matt Hagen / Clayface, alongside Naomi Ackie, David Dencik, Max Minghella, and Eddie Marsan.",
+   "src": "feeds/shelf/00.jpg"
+  },
+  {
+   "kind": "show",
+   "title": "Beast Games",
+   "year": 2024,
+   "by": "S3 · E4",
+   "at": "2026-12-26",
+   "about": "I gathered 1,000 people to fight for $5,000,000, the LARGEST cash prize in TV history! We're also giving away a private island, Lamborghinis, and millions more in cash throughout the competition! Go watch to see the greatest show ever made!",
+   "genres": [
+    "reality",
+    "game-show"
+   ],
+   "url": "https://trakt.tv/shows/beast-games",
+   "src": "feeds/shelf/01.webp"
+  },
   {
    "kind": "film",
    "title": "Wildwood",
@@ -9,21 +33,7 @@
    "at": "2026-12-25",
    "url": "https://letterboxd.com/dbeltra/film/wildwood-2026/",
    "about": "Wildwood is a 2026 American stop-motion animated epic fantasy film directed by Travis Knight and written by Chris Butler, based on the first novel of The Wildwood Chronicles trilogy written by Colin Meloy and illustrated by Carson Ellis. Produced by Laika, the film stars Carey Mulligan, Peyton Elizabeth Lee, Jacob Tremblay, Richard E.",
-   "src": "feeds/shelf/00.jpg"
-  },
-  {
-   "kind": "show",
-   "title": "Beast Games",
-   "year": 2024,
-   "by": "S3 · E3",
-   "at": "2026-12-23",
-   "about": "I gathered 1,000 people to fight for $5,000,000, the LARGEST cash prize in TV history! We're also giving away a private island, Lamborghinis, and millions more in cash throughout the competition! Go watch to see the greatest show ever made!",
-   "genres": [
-    "reality",
-    "game-show"
-   ],
-   "url": "https://trakt.tv/shows/beast-games",
-   "src": "feeds/shelf/01.webp"
+   "src": "feeds/shelf/02.jpg"
   },
   {
    "kind": "show",
@@ -37,7 +47,7 @@
     "drama"
    ],
    "url": "https://trakt.tv/shows/blade-runner-2099",
-   "src": "feeds/shelf/02.webp"
+   "src": "feeds/shelf/03.webp"
   },
   {
    "kind": "film",
@@ -47,7 +57,7 @@
    "at": "2026-12-20",
    "url": "https://letterboxd.com/dbeltra/film/sorry-to-bother-you/",
    "about": "Sorry to Bother You is a 2018 American science fiction black comedy film written and directed by musician Boots Riley in his directorial debut. It stars LaKeith Stanfield, Tessa Thompson, Jermaine Fowler, Omari Hardwick, Terry Crews, Patton Oswalt, David Cross, Danny Glover, Steven Yeun, and Armie Hammer.",
-   "src": "feeds/shelf/03.jpg"
+   "src": "feeds/shelf/04.jpg"
   },
   {
    "kind": "film",
@@ -57,7 +67,7 @@
    "at": "2026-12-19",
    "url": "https://letterboxd.com/dbeltra/film/crawlers-2026/",
    "about": "Crawlers is a 2026 American horror-thriller film directed by Ángel Gómez Hernández starring Matilda Lutz, Gregg Sulkin, William Miller and Melina Matthews. Directed by Ángel Gómez Hernández and written by Jayson Rothwell, the story follows an outbreak of venomous spiders at an apartment complex under quarantine. It was released in the United States by Roadside Attractions and Saban Films on October 16, 2026.",
-   "src": "feeds/shelf/04.jpg"
+   "src": "feeds/shelf/05.jpg"
   },
   {
    "kind": "film",
@@ -67,7 +77,7 @@
    "at": "2026-12-13",
    "url": "https://letterboxd.com/dbeltra/film/feels-like-home-2025/",
    "about": "What It Feels Like for a Girl is a British coming of age television series that is adapted by Paris Lees from her memoir of the same name. The series premiered on 3 June 2025 on BBC Three. It received five nominations at the 2026 TV BAFTAs, including Best Limited Drama, Leading Actor for Ellis Howard and Best Writer, Drama for Paris Lees.",
-   "src": "feeds/shelf/05.jpg"
+   "src": "feeds/shelf/06.jpg"
   },
   {
    "kind": "book",
@@ -79,7 +89,7 @@
    "about": "A lush jungle teeming with danger. Savage dinosaurs seeking blood. A fallen princess intent on vengeance. A mysterious, end-of-floor celebration for the top crawlers, dubbed “The Butcher's Masquerade.” The sixth floor. The Hunting Grounds. As the remaining crawlers battle for their lives, a new, terrible threat looms. Outside tourists are finally allowed to enter the game, and they are here and ready to hunt.",
    "pages": 707,
    "url": "https://hardcover.app/books/the-butchers-masquerade",
-   "src": "feeds/shelf/06.jpeg"
+   "src": "feeds/shelf/07.jpeg"
   },
   {
    "kind": "book",
@@ -92,7 +102,7 @@
    "about": "New Achievement! Total, Utter Failure. You failed a quest less than five minutes after you received it. Now that’s talent. A floating fortress occupied by warrior gnomes. A castle made of sand. A derelict submarine guarded by malfunctioning machines. A haunted crypt surrounded by lethal traps. It was supposed to be easy. One bubble. Four castles. Fifteen days. Capture each one, and the stairwell is unlocked.",
    "pages": 589,
    "url": "https://hardcover.app/books/the-gate-of-the-feral-gods",
-   "src": "feeds/shelf/07.jpg"
+   "src": "feeds/shelf/08.jpg"
   },
   {
    "kind": "book",
@@ -105,7 +115,7 @@
    "about": "The top ten list is populated. The sponsorship program is open. The difficulty is ramping up. The first three floors were nothing compared to what Carl and Donut now face. The Iron Tangle. An impossibly-complicated subway system built out of the world's subterranean railway systems, all combined and then tied together into a knot. Up is down. Down is up. Close is far.",
    "pages": 532,
    "url": "https://hardcover.app/books/the-dungeon-anarchists-cookbook",
-   "src": "feeds/shelf/08.jpg"
+   "src": "feeds/shelf/09.jpg"
   },
   {
    "kind": "film",
@@ -115,7 +125,7 @@
    "at": "2026-12-12",
    "url": "https://letterboxd.com/dbeltra/film/mag-mag/",
    "about": "The .44 Auto Mag pistol (AMP) is a large caliber semi-automatic pistol. It was designed between 1966 and 1971 by the Auto Mag Corporation to make a semi-automatic pistol chambered in .44 AMP. The pistol's reputation and looks have made it popular in cinema and novels. Several versions are listed as \"Curios and Relics\" by the ATF.",
-   "src": "feeds/shelf/09.jpg"
+   "src": "feeds/shelf/10.jpg"
   },
   {
    "kind": "show",
@@ -130,7 +140,7 @@
     "drama"
    ],
    "url": "https://trakt.tv/shows/the-lord-of-the-rings-the-rings-of-power",
-   "src": "feeds/shelf/10.webp"
+   "src": "feeds/shelf/11.webp"
   },
   {
    "kind": "film",
@@ -140,7 +150,7 @@
    "at": "2026-12-07",
    "url": "https://letterboxd.com/dbeltra/film/moon-garden/",
    "about": "Moon Garden is a 2022 American dark fantasy horror film written and directed by Ryan Stevens Harris, and starring Haven Lee Harris in her feature film debut, Augie Duke, Brionne Davis, Maria Olsen, Timothy Lee DePriest, Philip E. Walker, and Morgana Ignis.",
-   "src": "feeds/shelf/11.jpg"
+   "src": "feeds/shelf/12.jpg"
   },
   {
    "kind": "film",
@@ -150,7 +160,7 @@
    "at": "2026-12-06",
    "url": "https://letterboxd.com/dbeltra/film/disclosure-day/",
    "about": "Disclosure Day is a 2026 American science fiction film directed and produced by Steven Spielberg from a screenplay by David Koepp, based on a story by Spielberg. It stars an ensemble cast, including Emily Blunt, Josh O'Connor, Colin Firth, Eve Hewson, and Colman Domingo.",
-   "src": "feeds/shelf/12.jpg"
+   "src": "feeds/shelf/13.jpg"
   },
   {
    "kind": "film",
@@ -160,7 +170,7 @@
    "at": "2026-12-04",
    "url": "https://letterboxd.com/dbeltra/film/28-years-later-the-bone-temple/",
    "about": "28 Years Later: The Bone Temple is a 2026 post-apocalyptic horror film directed by Nia DaCosta and written by Alex Garland. It is the direct sequel to 28 Years Later (2025) and the fourth instalment in the 28 Days Later film series. It stars Ralph Fiennes, Jack O'Connell, Alfie Williams, Erin Kellyman, and Chi Lewis-Parry.",
-   "src": "feeds/shelf/13.jpg"
+   "src": "feeds/shelf/14.jpg"
   },
   {
    "kind": "film",
@@ -170,16 +180,6 @@
    "at": "2026-11-28",
    "url": "https://letterboxd.com/dbeltra/film/deadstream/",
    "about": "Deadstream is a 2022 American supernatural horror comedy film directed, written, produced and edited by married filmmakers Vanessa and Joseph Winter in their feature directorial debut, with Joseph also starring and composing the film's music.",
-   "src": "feeds/shelf/14.jpg"
-  },
-  {
-   "kind": "film",
-   "title": "Flow",
-   "year": 2024,
-   "rating": 4,
-   "at": "2026-11-28",
-   "url": "https://letterboxd.com/dbeltra/film/flow-2024/",
-   "about": "Flow (Latvian: Straume) is a 2024 independent animated dystopian adventure film directed by Gints Zilbalodis, written and produced by Zilbalodis and Matīss Kaža. A Latvian, French, and Belgian co-production, it features no dialogue and follows a cat trying to survive along with other animals in a seemingly post-apocalyptic world as the water level dramatically rises.",
    "src": "feeds/shelf/15.jpg"
   },
   {
