@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-28T06:43:11.227Z",
+ "updated": "2026-12-28T22:32:00.866Z",
  "items": [
+  {
+   "kind": "show",
+   "title": "Blade Runner 2099",
+   "year": 2026,
+   "by": "S1 · E4",
+   "at": "2026-12-28",
+   "about": "Fifty years after the events of Blade Runner 2049, Los Angeles has been reborn, just not by humanity. Cora, a fugitive in a final bid to stop running, takes on one last identity: a Blade Runner. Forced to partner with Olwen, a Replicant days from dying, she hunts down a runaway hiding a truth that could collapse their fragile city.",
+   "genres": [
+    "science-fiction",
+    "drama"
+   ],
+   "url": "https://trakt.tv/shows/blade-runner-2099",
+   "src": "feeds/shelf/00.webp"
+  },
   {
    "kind": "film",
    "title": "You Can See Everything",
@@ -9,7 +23,7 @@
    "at": "2026-12-27",
    "url": "https://letterboxd.com/dbeltra/film/you-can-see-everything/",
    "about": "You Can See Everything is a 2026 American documentary film directed and produced by Nathan Fielder and Lance Oppenheim. It follows the businesswoman Elizabeth Holmes and her partner, Billy Evans, in the days leading up to and during Holmes's 11-year prison sentence for defrauding investors through her defunct blood test start-up company, Theranos. A24 distributed and co-produced the film.",
-   "src": "feeds/shelf/00.jpg"
+   "src": "feeds/shelf/01.jpg"
   },
   {
    "kind": "show",
@@ -23,7 +37,7 @@
     "game-show"
    ],
    "url": "https://trakt.tv/shows/beast-games",
-   "src": "feeds/shelf/01.webp"
+   "src": "feeds/shelf/02.webp"
   },
   {
    "kind": "film",
@@ -33,7 +47,7 @@
    "at": "2026-12-26",
    "url": "https://letterboxd.com/dbeltra/film/clayface/",
    "about": "Clayface is a 2026 American body horror film based on the eponymous character from DC Comics. Directed by James Watkins from a screenplay by Mike Flanagan and Hossein Amini, it is the third film in the DC Universe (DCU). Tom Rhys Harries stars as Matt Hagen / Clayface, alongside Naomi Ackie, David Dencik, Max Minghella, and Eddie Marsan.",
-   "src": "feeds/shelf/02.jpg"
+   "src": "feeds/shelf/03.jpg"
   },
   {
    "kind": "film",
@@ -43,21 +57,7 @@
    "at": "2026-12-25",
    "url": "https://letterboxd.com/dbeltra/film/wildwood-2026/",
    "about": "Wildwood is a 2026 American stop-motion animated epic fantasy film directed by Travis Knight and written by Chris Butler, based on the first novel of The Wildwood Chronicles trilogy written by Colin Meloy and illustrated by Carson Ellis. Produced by Laika, the film stars Carey Mulligan, Peyton Elizabeth Lee, Jacob Tremblay, Richard E.",
-   "src": "feeds/shelf/03.jpg"
-  },
-  {
-   "kind": "show",
-   "title": "Blade Runner 2099",
-   "year": 2026,
-   "by": "S1 · E3",
-   "at": "2026-12-23",
-   "about": "Fifty years after the events of Blade Runner 2049, Los Angeles has been reborn, just not by humanity. Cora, a fugitive in a final bid to stop running, takes on one last identity: a Blade Runner. Forced to partner with Olwen, a Replicant days from dying, she hunts down a runaway hiding a truth that could collapse their fragile city.",
-   "genres": [
-    "science-fiction",
-    "drama"
-   ],
-   "url": "https://trakt.tv/shows/blade-runner-2099",
-   "src": "feeds/shelf/04.webp"
+   "src": "feeds/shelf/04.jpg"
   },
   {
    "kind": "film",
@@ -134,6 +134,7 @@
    "rating": 3.5,
    "at": "2026-12-12",
    "url": "https://letterboxd.com/dbeltra/film/mag-mag/",
+   "about": "The .44 Auto Mag pistol (AMP) is a large caliber semi-automatic pistol. It was designed between 1966 and 1971 by the Auto Mag Corporation to make a semi-automatic pistol chambered in .44 AMP. The pistol's reputation and looks have made it popular in cinema and novels. Several versions are listed as \"Curios and Relics\" by the ATF.",
    "src": "feeds/shelf/11.jpg"
   },
   {
