@@ -9,9 +9,9 @@ const resources = {
       aboutRole: "Product Engineer",
       aboutDescription: [
         "I'm a product engineer in Barcelona, building web products end to end since 2014: Django sites and payment systems, Rust email security, and now construction software at 011h.",
-        "I start from the problem, not the language. With agents writing much of the code, whether a change lands in React, FastAPI or Rust matters less than whether it works for the person using it, so that's what I own: what we build, how it behaves, and checking that it does.",
-        "Six years at p≡p and Planck made security and privacy second nature. I took their website from static HTML to a CMS, built the licence shop with its EU invoicing, and was the main author of the Rust Security Hub, which lets antivirus scanners read encrypted email.",
-        "At 011h I've built large parts of two services, Procurement and then Builder's planning, and I put AI to work: WhatsApp voice notes that become lessons learned on site, and a Claude Code plugin that runs our sprints with a person approving every step.",
+        "Agents write a lot of my code now, so I care less about whether a change is in React, FastAPI or Rust. Most of my work is deciding what to build and checking that people can use it.",
+        "I spent six years on email encryption at p≡p and Planck. I took their website from static HTML to a CMS, built the licence shop with its EU invoicing, and was the main author of the Rust Security Hub, which lets antivirus scanners read encrypted email.",
+        "At 011h I've built large parts of two services, Procurement and then Builder's planning. I also built the WhatsApp channel that turns site voice notes into lessons learned, and a Claude Code plugin that runs our sprints with a person approving every step.",
       ],
       experienceTitle: "My Experience",
       experienceExperiences: [
@@ -51,7 +51,7 @@ const resources = {
           company: "011h",
           dates: "2025 - Present",
           responsibilities: [
-            "I joined as a full stack developer and I'm moving into product engineering: with AI working across the whole stack, I own features from the problem to the shipped change, whatever the layer.",
+            "I joined as a full stack developer and I'm moving into product engineering. I help decide what a feature should do, build it with AI agents in whichever part of the stack it needs, and ship it.",
             "My team is in charge of the Builder, a React and FastAPI web application that allows construction workers to organize schedules and tasks for people working on a construction site.",
             "Since July 2026 I've worked on its API, the planning service behind it: trains of trades, multi-day bars, the Look-Ahead, and snapshots to measure delays against. Before that I built much of the Procurement service: offer comparisons, approvals, contracts with e-signature, and the monthly finance that follows.",
             "I also build AI features and tools: the WhatsApp channel that turns site voice notes into lessons learned, and a Claude Code plugin with its own dashboard that runs our sprints.",
@@ -301,13 +301,13 @@ const resources = {
         stack: {
           hint: "> scroll --explode ↓",
           intro:
-            "I build web products end to end, and I own whether they work. Here is the whole stack, taken apart.",
+            "I build web products, from the database to the buttons. Here's the stack, taken apart.",
           since: "since 2014",
           layer: "layer",
           layers: [
             {
               name: "interface",
-              what: "What people touch. Layouts, states, and the details that make it feel finished.",
+              what: "Layouts, plus the loading, empty and error states.",
               where: [
                 ["Ancora Dual", "web design and build"],
                 ["p≡p", "the website, static HTML to a CMS"],
@@ -315,7 +315,7 @@ const resources = {
             },
             {
               name: "react",
-              what: "Components that stay honest as the product grows.",
+              what: "Forms, tables and planning boards, mostly for internal tools.",
               where: [
                 ["Planck", "Security Hub settings"],
                 ["011h", "Builder planning"],
@@ -323,7 +323,7 @@ const resources = {
             },
             {
               name: "api",
-              what: "Django, then FastAPI: the contract between the screen and the truth.",
+              what: "Django first, FastAPI these days. Endpoints, permissions and business rules.",
               where: [
                 ["Ancora Dual", "a configurable CRUD platform"],
                 ["011h", "the planning API"],
@@ -339,7 +339,7 @@ const resources = {
             },
             {
               name: "data",
-              what: "Money, contracts and plans: the parts that can't be wrong.",
+              what: "Invoices, contracts and schedules. Mistakes here cost someone money.",
               where: [
                 ["p≡p", "licence shop with EU invoicing"],
                 ["011h", "Procurement: offers to e-signature"],
@@ -347,16 +347,16 @@ const resources = {
             },
             {
               name: "infra & ai",
-              what: "Containers, mail filters, and agents with a person approving every step.",
+              what: "Containers, mail filters and, lately, AI agents.",
               where: [
                 ["Planck", "Docker and a Postfix filter"],
                 ["011h", "voice notes → lessons, sprint agents"],
               ],
             },
           ],
-          ownerTitle: "six layers,\none owner",
+          ownerTitle: "I work on\nall six",
           ownerBody:
-            "With agents writing much of the code, the layer matters less than whether it works for the person using it. That's the part I own.",
+            "Agents write a lot of my code now, so I spend more time deciding what to build and checking that it works.",
           logTitle: "twelve years,\nmonth by month",
           logNote: "// each square is a month",
           legend: [
@@ -663,9 +663,9 @@ const resources = {
       aboutRole: "Product Engineer",
       aboutDescription: [
         "Soy product engineer en Barcelona y construyo productos web de principio a fin desde 2014: webs en Django y sistemas de pago, seguridad de correo en Rust y, ahora, software para la construcción en 011h.",
-        "Empiezo por el problema, no por el lenguaje. Con agentes escribiendo buena parte del código, que un cambio acabe en React, FastAPI o Rust importa menos que si funciona para quien lo usa, así que eso es lo que llevo yo: qué construimos, cómo se comporta y comprobar que lo hace.",
-        "Seis años en p≡p y Planck me hicieron pensar siempre en seguridad y privacidad. Pasé su web de HTML estático a un CMS, construí la tienda de licencias con su facturación europea y fui el autor principal del Security Hub en Rust, que permite a los antivirus leer correo cifrado.",
-        "En 011h he construido buena parte de dos servicios, Procurement y después la planificación de Builder, y pongo la IA a trabajar: notas de voz de WhatsApp que se convierten en lecciones aprendidas en obra, y un plugin de Claude Code que lleva nuestros sprints con una persona aprobando cada paso.",
+        "Ahora los agentes escriben gran parte de mi código, así que me importa menos si un cambio va en React, FastAPI o Rust. Casi todo mi trabajo es decidir qué construir y comprobar que la gente puede usarlo.",
+        "Pasé seis años trabajando en cifrado de correo en p≡p y Planck. Migré su web de HTML estático a un CMS, construí la tienda de licencias con su facturación europea y fui el autor principal del Security Hub en Rust, que permite a los antivirus leer correo cifrado.",
+        "En 011h he construido buena parte de dos servicios, Procurement y después la planificación de Builder. También he hecho el canal de WhatsApp que convierte notas de voz de obra en lecciones aprendidas, y un plugin de Claude Code que lleva nuestros sprints con una persona aprobando cada paso.",
       ],
       experienceTitle: "Mi Experiencia",
       experienceExperiences: [
@@ -705,7 +705,7 @@ const resources = {
           company: "011h",
           dates: "2025 - Actualidad",
           responsibilities: [
-            "Entré como desarrollador full stack y estoy pasando a product engineer: con la IA trabajando en todo el stack, llevo cada funcionalidad desde el problema hasta el cambio en producción, sea cual sea la capa.",
+            "Entré como desarrollador full stack y estoy pasando a product engineer. Ayudo a decidir qué tiene que hacer cada funcionalidad, la construyo con agentes de IA en la parte del stack que haga falta y la llevo a producción.",
             "Mi equipo se encarga del Builder, una aplicación web con React y FastAPI que permite a los trabajadores de la construcción organizar horarios y tareas para las personas que trabajan en una obra.",
             "Desde julio de 2026 he trabajado en su API, el servicio de planificación que hay detrás: trenes de oficios, barras de varios días, el Look-Ahead e instantáneas para medir los retrasos. Antes construí buena parte del servicio de Procurement: comparativos de ofertas, aprobaciones, contratos con firma electrónica y la gestión financiera mensual que viene después.",
             "También construyo funcionalidades y herramientas con IA: el canal de WhatsApp que convierte notas de voz de obra en lecciones aprendidas, y un plugin de Claude Code con su propio dashboard que lleva nuestros sprints.",
@@ -962,13 +962,13 @@ const resources = {
         stack: {
           hint: "> scroll --explode ↓",
           intro:
-            "Construyo productos web de principio a fin, y me hago responsable de que funcionen. Aquí tienes todo el stack, desmontado.",
+            "Construyo productos web, de la base de datos a los botones. Aquí tienes el stack, desmontado.",
           since: "desde 2014",
           layer: "capa",
           layers: [
             {
               name: "interfaz",
-              what: "Lo que la gente toca. Layouts, estados y los detalles que lo hacen sentir acabado.",
+              what: "Layouts, y también los estados de carga, vacío y error.",
               where: [
                 ["Ancora Dual", "diseño y desarrollo web"],
                 ["p≡p", "la web, de HTML estático a un CMS"],
@@ -976,7 +976,7 @@ const resources = {
             },
             {
               name: "react",
-              what: "Componentes que siguen siendo claros a medida que el producto crece.",
+              what: "Formularios, tablas y tableros de planificación, sobre todo para herramientas internas.",
               where: [
                 ["Planck", "ajustes del Security Hub"],
                 ["011h", "la planificación de Builder"],
@@ -984,7 +984,7 @@ const resources = {
             },
             {
               name: "api",
-              what: "Django y después FastAPI: el contrato entre la pantalla y la verdad.",
+              what: "Primero Django, ahora FastAPI. Endpoints, permisos y reglas de negocio.",
               where: [
                 ["Ancora Dual", "una plataforma CRUD configurable"],
                 ["011h", "la API de planificación"],
@@ -1000,7 +1000,7 @@ const resources = {
             },
             {
               name: "datos",
-              what: "Dinero, contratos y planes: lo que no puede fallar.",
+              what: "Facturas, contratos y calendarios. Aquí un error le cuesta dinero a alguien.",
               where: [
                 ["p≡p", "tienda de licencias con facturación UE"],
                 ["011h", "Compras: de ofertas a firma electrónica"],
@@ -1008,16 +1008,16 @@ const resources = {
             },
             {
               name: "infra e ia",
-              what: "Contenedores, filtros de correo y agentes con una persona aprobando cada paso.",
+              what: "Contenedores, filtros de correo y, últimamente, agentes de IA.",
               where: [
                 ["Planck", "Docker y un filtro de Postfix"],
                 ["011h", "notas de voz → lecciones, agentes de sprint"],
               ],
             },
           ],
-          ownerTitle: "seis capas,\nun responsable",
+          ownerTitle: "trabajo en\nlas seis",
           ownerBody:
-            "Con agentes escribiendo buena parte del código, la capa importa menos que si funciona para quien lo usa. Esa es la parte de la que me hago cargo.",
+            "Ahora los agentes escriben gran parte de mi código, así que dedico más tiempo a decidir qué construir y a comprobar que funciona.",
           logTitle: "doce años,\nmes a mes",
           logNote: "// cada cuadrado es un mes",
           legend: [
@@ -1328,9 +1328,9 @@ const resources = {
       aboutRole: "Product Engineer",
       aboutDescription: [
         "Soc product engineer a Barcelona i construeixo productes web de cap a peus des del 2014: webs en Django i sistemes de pagament, seguretat de correu en Rust i, ara, programari per a la construcció a 011h.",
-        "Començo pel problema, no pel llenguatge. Amb agents escrivint bona part del codi, que un canvi acabi a React, FastAPI o Rust importa menys que si funciona per a qui l'utilitza, així que això és el que porto jo: què construïm, com es comporta i comprovar que ho fa.",
-        "Sis anys a p≡p i Planck em van fer pensar sempre en seguretat i privadesa. Vaig passar el seu web d'HTML estàtic a un CMS, vaig construir la botiga de llicències amb la seva facturació europea i vaig ser l'autor principal del Security Hub en Rust, que permet als antivirus llegir correu xifrat.",
-        "A 011h he construït bona part de dos serveis, Procurement i després la planificació de Builder, i poso la IA a treballar: notes de veu de WhatsApp que es converteixen en lliçons apreses a l'obra, i un plugin de Claude Code que porta els nostres sprints amb una persona aprovant cada pas.",
+        "Ara els agents escriuen gran part del meu codi, així que m'importa menys si un canvi va en React, FastAPI o Rust. Gairebé tota la meva feina és decidir què construir i comprovar que la gent ho pot fer servir.",
+        "Vaig passar sis anys treballant en xifratge de correu a p≡p i Planck. Vaig migrar el seu web d'HTML estàtic a un CMS, vaig construir la botiga de llicències amb la seva facturació europea i vaig ser l'autor principal del Security Hub en Rust, que permet als antivirus llegir correu xifrat.",
+        "A 011h he construït bona part de dos serveis, Procurement i després la planificació de Builder. També he fet el canal de WhatsApp que converteix notes de veu d'obra en lliçons apreses, i un plugin de Claude Code que porta els nostres sprints amb una persona aprovant cada pas.",
       ],
       experienceTitle: "La Meva Experiència",
       experienceExperiences: [
@@ -1370,7 +1370,7 @@ const resources = {
           company: "011h",
           dates: "2025 - Actualitat",
           responsibilities: [
-            "Vaig entrar com a desenvolupador full stack i estic passant a product engineer: amb la IA treballant a tot l'stack, porto cada funcionalitat des del problema fins al canvi en producció, sigui quina sigui la capa.",
+            "Vaig entrar com a desenvolupador full stack i estic passant a product engineer. Ajudo a decidir què ha de fer cada funcionalitat, la construeixo amb agents d'IA a la part de l'stack que calgui i la porto a producció.",
             "El meu equip s'encarrega del Builder, una aplicació web amb React i FastAPI que permet als treballadors de la construcció organitzar horaris i tasques per a les persones que treballen en una obra.",
             "Des del juliol del 2026 he treballat a la seva API, el servei de planificació que hi ha al darrere: trens d'oficis, barres de diversos dies, el Look-Ahead i instantànies per mesurar els retards. Abans vaig construir bona part del servei de Procurement: comparatius d'ofertes, aprovacions, contractes amb signatura electrònica i la gestió financera mensual que ve després.",
             "També construeixo funcionalitats i eines amb IA: el canal de WhatsApp que converteix notes de veu d'obra en lliçons apreses, i un plugin de Claude Code amb el seu propi dashboard que porta els nostres sprints.",
@@ -1629,13 +1629,13 @@ const resources = {
         stack: {
           hint: "> scroll --explode ↓",
           intro:
-            "Construeixo productes web de principi a fi, i em faig responsable que funcionin. Aquí tens tot l'stack, desmuntat.",
+            "Construeixo productes web, de la base de dades als botons. Aquí tens l'stack, desmuntat.",
           since: "des de 2014",
           layer: "capa",
           layers: [
             {
               name: "interfície",
-              what: "El que la gent toca. Layouts, estats i els detalls que el fan sentir acabat.",
+              what: "Layouts, i també els estats de càrrega, buit i error.",
               where: [
                 ["Ancora Dual", "disseny i desenvolupament web"],
                 ["p≡p", "la web, d'HTML estàtic a un CMS"],
@@ -1643,7 +1643,7 @@ const resources = {
             },
             {
               name: "react",
-              what: "Components que continuen sent clars a mesura que el producte creix.",
+              what: "Formularis, taules i taulers de planificació, sobretot per a eines internes.",
               where: [
                 ["Planck", "ajustos del Security Hub"],
                 ["011h", "la planificació de Builder"],
@@ -1651,7 +1651,7 @@ const resources = {
             },
             {
               name: "api",
-              what: "Django i després FastAPI: el contracte entre la pantalla i la veritat.",
+              what: "Primer Django, ara FastAPI. Endpoints, permisos i regles de negoci.",
               where: [
                 ["Ancora Dual", "una plataforma CRUD configurable"],
                 ["011h", "l'API de planificació"],
@@ -1667,7 +1667,7 @@ const resources = {
             },
             {
               name: "dades",
-              what: "Diners, contractes i plans: el que no pot fallar.",
+              what: "Factures, contractes i calendaris. Aquí un error costa diners a algú.",
               where: [
                 ["p≡p", "botiga de llicències amb facturació UE"],
                 ["011h", "Compres: d'ofertes a signatura electrònica"],
@@ -1675,16 +1675,16 @@ const resources = {
             },
             {
               name: "infra i ia",
-              what: "Contenidors, filtres de correu i agents amb una persona aprovant cada pas.",
+              what: "Contenidors, filtres de correu i, últimament, agents d'IA.",
               where: [
                 ["Planck", "Docker i un filtre de Postfix"],
                 ["011h", "notes de veu → lliçons, agents d'sprint"],
               ],
             },
           ],
-          ownerTitle: "sis capes,\nun responsable",
+          ownerTitle: "treballo en\ntotes sis",
           ownerBody:
-            "Amb agents escrivint bona part del codi, la capa importa menys que si funciona per a qui l'utilitza. Aquesta és la part de què em faig càrrec.",
+            "Ara els agents escriuen gran part del meu codi, així que dedico més temps a decidir què construir i a comprovar que funciona.",
           logTitle: "dotze anys,\nmes a mes",
           logNote: "// cada quadrat és un mes",
           legend: [
